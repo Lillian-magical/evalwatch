@@ -534,6 +534,11 @@ def _load_schema(path: str) -> dict[str, Any]:
     return dict(data)
 
 
+def tag_safe(text: str) -> str:
+    """Escape ``<`` and ``>`` so untrusted text can't close the tag it is wrapped in."""
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def _as_text(output: Any) -> str:
     if output is None:
         return ""
