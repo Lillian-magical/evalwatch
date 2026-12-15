@@ -23,7 +23,7 @@ Golden set: 50 questions over a 24-article help center (`examples/demo/golden.ya
 
 ## Latency
 
-- main: p50 0.06 ms, p95 0.08 ms, 0 errors
-- pr: p50 0.04 ms, p95 0.06 ms, 0 errors
+- main: p50 0.06 ms, p95 0.09 ms, 0 errors
+- pr: p50 0.04 ms, p95 0.07 ms, 0 errors
 
 LLM-judge and groundedness results are not included: this run used no judge model. Run with `--judge-model` to add them.

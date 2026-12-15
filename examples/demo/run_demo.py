@@ -42,6 +42,7 @@ from examples.demo import helpbot  # noqa: E402
 DEMO = Path(__file__).resolve().parent
 OUT = DEMO / "results"
 VERSIONS = {"main": helpbot.answer, "pr": helpbot.answer_pr}
+TITLES = {"main": "Help bot: main branch", "pr": "Help bot: pull request"}
 
 
 def main() -> int:
@@ -66,7 +67,7 @@ def main() -> int:
         scores = score(result, dataset, scorers, concurrency=4 if args.judge_model else 1)
         scores.metadata["run"] = _summary(result)
         scores.save(OUT / f"{version}.scores.json")
-        report = build_report(scores, run=result, dataset=dataset, title=f"Demo: {version}")
+        report = build_report(scores, run=result, dataset=dataset, title=TITLES[version])
         (OUT / f"{version}.html").write_text(report.to_html(), encoding="utf-8")
         reports[version] = report
         print(f"{version}: {scores.format().splitlines()[1:]}")

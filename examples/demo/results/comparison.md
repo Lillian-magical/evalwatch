@@ -8,6 +8,8 @@
 | `contains-any` | 50 | 52% | 42% | -10 pts | 0.06 | worse, within noise |
 
 - **Note:** with 50 paired cases, a drop needs at least 6 more regressions than improvements to count (about 12% of the set) at alpha 0.05
+- **Run:** latency_p50_ms: 0.06 ms -> 0.04 ms
+- **Run:** latency_p95_ms: 0.09 ms -> 0.07 ms
 
 <details><summary>19 regressed cases</summary>
 

@@ -1,12 +1,12 @@
 {
   "format_version": 1,
   "dataset": "cedar-trail-help",
-  "started_at": "2026-12-15T05:54:38+00:00",
+  "started_at": "2026-12-15T05:55:30+00:00",
   "results": [
     {
       "case_id": "q01",
       "output": "Refunds are issued to the original payment method within 7 business days after the warehouse receives your return.",
-      "latency_ms": 0.5368748679757118,
+      "latency_ms": 0.5493750795722008,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -27,7 +27,7 @@
     {
       "case_id": "q02",
       "output": "Final sale items can still be repaired under warranty.",
-      "latency_ms": 0.05783303640782833,
+      "latency_ms": 0.052625080570578575,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -48,7 +48,7 @@
     {
       "case_id": "q03",
       "output": "Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
-      "latency_ms": 0.03958400338888168,
+      "latency_ms": 0.041833147406578064,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -69,7 +69,7 @@
     {
       "case_id": "q04",
       "output": "Most hiking boots need 10 to 20 miles of walking to break in.",
-      "latency_ms": 0.05495804361999035,
+      "latency_ms": 0.05816691555082798,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -90,7 +90,7 @@
     {
       "case_id": "q05",
       "output": "Gear damaged by misuse, such as a tent burned by a stove, is not covered.",
-      "latency_ms": 0.035125063732266426,
+      "latency_ms": 0.03791693598031998,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -111,7 +111,7 @@
     {
       "case_id": "q06",
       "output": "This includes clearance items with a price ending in .97, gift cards, and opened fuel canisters.",
-      "latency_ms": 0.047042034566402435,
+      "latency_ms": 0.05058315582573414,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -132,7 +132,7 @@
     {
       "case_id": "q07",
       "output": "Canister stoves use isobutane-propane fuel canisters, which lose pressure in cold weather below about minus 5 degrees Celsius.",
-      "latency_ms": 0.04633399657905102,
+      "latency_ms": 0.04945788532495499,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -152,7 +152,7 @@
     {
       "case_id": "q08",
       "output": "Members also get free return shipping and early access to sales.",
-      "latency_ms": 0.0350000336766243,
+      "latency_ms": 0.037582824006676674,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -173,7 +173,7 @@
     {
       "case_id": "q09",
       "output": "Final sale items can still be repaired under warranty.",
-      "latency_ms": 0.052957795560359955,
+      "latency_ms": 0.05645817145705223,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -194,7 +194,7 @@
     {
       "case_id": "q10",
       "output": "Store credit refunds appear in your account immediately.",
-      "latency_ms": 0.03316695801913738,
+      "latency_ms": 0.03474997356534004,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -215,7 +215,7 @@
     {
       "case_id": "q11",
       "output": "Exchanges for a different size or color of the same item are free, including shipping both ways.",
-      "latency_ms": 0.0391670037060976,
+      "latency_ms": 0.04141614772379398,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -236,7 +236,7 @@
     {
       "case_id": "q12",
       "output": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
-      "latency_ms": 0.03850017674267292,
+      "latency_ms": 0.04095816984772682,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -255,7 +255,7 @@
     {
       "case_id": "q13",
       "output": "Standard shipping takes 3 to 6 business days and is free on orders over 75 dollars.",
-      "latency_ms": 0.03574998117983341,
+      "latency_ms": 0.038125086575746536,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -276,7 +276,7 @@
     {
       "case_id": "q14",
       "output": "We do not accept cash on delivery or cheques.",
-      "latency_ms": 0.035499921068549156,
+      "latency_ms": 0.03774999640882015,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -297,7 +297,7 @@
     {
       "case_id": "q15",
       "output": "Express shipping takes 1 to 2 business days and costs 18 dollars on any order.",
-      "latency_ms": 0.03337487578392029,
+      "latency_ms": 0.03595813177525997,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -317,7 +317,7 @@
     {
       "case_id": "q16",
       "output": "After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
-      "latency_ms": 0.04541710950434208,
+      "latency_ms": 0.04766695201396942,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -338,7 +338,7 @@
     {
       "case_id": "q17",
       "output": "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates.",
-      "latency_ms": 0.026208115741610527,
+      "latency_ms": 0.028542010113596916,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -357,7 +357,7 @@
     {
       "case_id": "q18",
       "output": "After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
-      "latency_ms": 0.04087504930794239,
+      "latency_ms": 0.04287483170628548,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -378,7 +378,7 @@
     {
       "case_id": "q19",
       "output": "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates.",
-      "latency_ms": 0.035041943192481995,
+      "latency_ms": 0.037499936297535896,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -397,7 +397,7 @@
     {
       "case_id": "q20",
       "output": "International orders take 7 to 14 business days.",
-      "latency_ms": 0.032667070627212524,
+      "latency_ms": 0.03458396531641483,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -418,7 +418,7 @@
     {
       "case_id": "q21",
       "output": "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays.",
-      "latency_ms": 0.03550015389919281,
+      "latency_ms": 0.06274995394051075,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -439,7 +439,7 @@
     {
       "case_id": "q22",
       "output": "Rentals are priced per day, with a weekend rate covering Friday to Monday.",
-      "latency_ms": 0.03912486135959625,
+      "latency_ms": 0.042665982618927956,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -458,7 +458,7 @@
     {
       "case_id": "q23",
       "output": "You should be able to slide one finger behind your heel when your toes touch the front.",
-      "latency_ms": 0.04875008016824722,
+      "latency_ms": 0.05133310332894325,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -479,7 +479,7 @@
     {
       "case_id": "q24",
       "output": "You can change or cancel an order within 1 hour of placing it, from the Orders page.",
-      "latency_ms": 0.03024982288479805,
+      "latency_ms": 0.03233412280678749,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -500,7 +500,7 @@
     {
       "case_id": "q25",
       "output": "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays.",
-      "latency_ms": 0.04575005732476711,
+      "latency_ms": 0.049582915380597115,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -521,7 +521,7 @@
     {
       "case_id": "q26",
       "output": "We match the price of an identical item sold new by a major retailer within 14 days of your purchase.",
-      "latency_ms": 0.03070780076086521,
+      "latency_ms": 0.03270898014307022,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -541,7 +541,7 @@
     {
       "case_id": "q27",
       "output": "If the new size costs more, you pay the difference; if it costs less, we refund the difference.",
-      "latency_ms": 0.07229088805615902,
+      "latency_ms": 0.051666051149368286,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -562,7 +562,7 @@
     {
       "case_id": "q28",
       "output": "The warranty does not cover normal wear, accidents or misuse.",
-      "latency_ms": 0.026292167603969574,
+      "latency_ms": 0.0278339721262455,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -582,7 +582,7 @@
     {
       "case_id": "q29",
       "output": "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship.",
-      "latency_ms": 0.040624989196658134,
+      "latency_ms": 0.043082982301712036,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -603,7 +603,7 @@
     {
       "case_id": "q30",
       "output": "Your bank may take another 3 to 5 days to show it.",
-      "latency_ms": 0.031084055081009865,
+      "latency_ms": 0.0355839729309082,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -620,7 +620,7 @@
     {
       "case_id": "q31",
       "output": "We repair zippers, seams and tent poles at our repair center.",
-      "latency_ms": 0.018916092813014984,
+      "latency_ms": 0.020209001377224922,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -637,7 +637,7 @@
     {
       "case_id": "q32",
       "output": "Always dry your tent completely before storing it, to prevent mildew.",
-      "latency_ms": 0.035708071663975716,
+      "latency_ms": 0.038624973967671394,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -658,7 +658,7 @@
     {
       "case_id": "q33",
       "output": "Repairs under warranty are free.",
-      "latency_ms": 0.04820898175239563,
+      "latency_ms": 0.042458996176719666,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -678,7 +678,7 @@
     {
       "case_id": "q34",
       "output": "Trail Club is our free membership program.",
-      "latency_ms": 0.04245806485414505,
+      "latency_ms": 0.04187482409179211,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -699,7 +699,7 @@
     {
       "case_id": "q35",
       "output": "Members earn 1 point per dollar spent, and every 100 points becomes a 5 dollar reward.",
-      "latency_ms": 0.0338749960064888,
+      "latency_ms": 0.03416603431105614,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -719,7 +719,7 @@
     {
       "case_id": "q36",
       "output": "Final sale items can still be repaired under warranty.",
-      "latency_ms": 0.04212488420307636,
+      "latency_ms": 0.04287506453692913,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -740,7 +740,7 @@
     {
       "case_id": "q37",
       "output": "Gift cards are sold in amounts from 25 to 500 dollars and never expire.",
-      "latency_ms": 0.038665952160954475,
+      "latency_ms": 0.03791600465774536,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -761,7 +761,7 @@
     {
       "case_id": "q38",
       "output": "A lost gift card can be replaced only if you have the original receipt or the card number.",
-      "latency_ms": 0.025124987587332726,
+      "latency_ms": 0.026624882593750954,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -778,7 +778,7 @@
     {
       "case_id": "q39",
       "output": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
-      "latency_ms": 0.019333092495799065,
+      "latency_ms": 0.01950003206729889,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -795,7 +795,7 @@
     {
       "case_id": "q40",
       "output": "A lost gift card can be replaced only if you have the original receipt or the card number.",
-      "latency_ms": 0.043667154386639595,
+      "latency_ms": 0.04358310252428055,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -816,7 +816,7 @@
     {
       "case_id": "q41",
       "output": "Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer.",
-      "latency_ms": 0.03466685302555561,
+      "latency_ms": 0.15962496399879456,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -837,7 +837,7 @@
     {
       "case_id": "q42",
       "output": "Points expire after 24 months without a purchase.",
-      "latency_ms": 0.049084192141890526,
+      "latency_ms": 0.05483301356434822,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -858,7 +858,7 @@
     {
       "case_id": "q43",
       "output": "Wash down gear in a front-loading machine on a gentle cycle with a down-specific detergent.",
-      "latency_ms": 0.02804095856845379,
+      "latency_ms": 0.02891593612730503,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -876,7 +876,7 @@
     {
       "case_id": "q44",
       "output": "Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer.",
-      "latency_ms": 0.04749977961182594,
+      "latency_ms": 0.04675006493926048,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -897,7 +897,7 @@
     {
       "case_id": "q45",
       "output": "Most hiking boots need 10 to 20 miles of walking to break in.",
-      "latency_ms": 0.030166935175657272,
+      "latency_ms": 0.029250048100948334,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -915,7 +915,7 @@
     {
       "case_id": "q46",
       "output": "Choose a bag with a comfort rating at least 5 degrees below the coldest night you expect.",
-      "latency_ms": 0.043082982301712036,
+      "latency_ms": 0.04254188388586044,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -935,7 +935,7 @@
     {
       "case_id": "q47",
       "output": "Gear damaged by misuse, such as a tent burned by a stove, is not covered.",
-      "latency_ms": 0.026708003133535385,
+      "latency_ms": 0.02645794302225113,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -954,7 +954,7 @@
     {
       "case_id": "q48",
       "output": "Our stores are open Monday to Saturday from 9 am to 8 pm, and on Sunday from 11 am to 6 pm.",
-      "latency_ms": 0.04000007174909115,
+      "latency_ms": 0.04016701132059097,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -975,7 +975,7 @@
     {
       "case_id": "q49",
       "output": "Choose Pick Up In Store at checkout and your order is free of shipping charges.",
-      "latency_ms": 0.04358380101621151,
+      "latency_ms": 0.07462501525878906,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -996,7 +996,7 @@
     {
       "case_id": "q50",
       "output": "Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
-      "latency_ms": 0.04433305002748966,
+      "latency_ms": 0.05537504330277443,
       "model": "bm25-extractive-pr",
       "input_tokens": null,
       "output_tokens": null,
@@ -1015,6 +1015,6 @@
       "error": null
     }
   ],
-  "duration_s": 0.0025132079608738422,
+  "duration_s": 0.0027749999426305294,
   "metadata": {}
 }

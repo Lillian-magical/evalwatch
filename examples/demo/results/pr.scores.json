@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "dataset": "cedar-trail-help",
-  "run_started_at": "2026-12-15T05:54:38+00:00",
+  "run_started_at": "2026-12-15T05:55:30+00:00",
   "scorers": [
     "recall@3",
     "mrr",
@@ -1314,8 +1314,8 @@
     "run": {
       "cases": 50,
       "errors": 0,
-      "latency_p50_ms": 0.038665952160954475,
-      "latency_p95_ms": 0.05783303640782833,
+      "latency_p50_ms": 0.04141614772379398,
+      "latency_p95_ms": 0.07462501525878906,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost_usd": null,
