@@ -34,7 +34,7 @@ from evalwatch.scorers import (
 from evalwatch.target import CallableTarget, HttpTarget, Response
 
 try:
-    __version__ = version("evalwatch")
+    __version__ = version("evalwatch-ci")
 except PackageNotFoundError:  # running from a source tree without an install
     __version__ = "0.0.0"
 

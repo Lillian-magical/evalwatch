@@ -75,8 +75,8 @@ wheels = [
 ]
 
 [[package]]
-name = "evalwatch"
-version = "0.0.1"
+name = "evalwatch-ci"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "pyyaml" },

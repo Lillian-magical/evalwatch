@@ -1,6 +1,6 @@
 [project]
-name = "evalwatch"
-version = "0.0.1"
+name = "evalwatch-ci"
+version = "0.1.0"
 description = "Regression tests for RAG and agent apps: golden sets, LLM-as-judge, claim-level groundedness, cost and latency tracking, and a CI gate with paired statistics."
 readme = "README.md"
 license = "MIT"
@@ -57,3 +57,9 @@ testpaths = ["tests"]
 pythonpath = ["src", "."]
 addopts = "-ra -m 'not live'"
 markers = ["live: calls a real model provider; skipped by default"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evalwatch"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["CLAUDE.md", ".github", "dist", ".evalwatch"]
