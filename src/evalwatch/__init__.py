@@ -16,6 +16,7 @@ from evalwatch.llm import (
     OpenAIModel,
 )
 from evalwatch.pricing import ModelPrice, PricingTable, load_pricing
+from evalwatch.report import Report, build_report
 from evalwatch.runner import CaseResult, RunResult, load_run, run
 from evalwatch.scorers import (
     Contains,
@@ -62,6 +63,7 @@ __all__ = [
     "RecallAtK",
     "ReciprocalRank",
     "Regex",
+    "Report",
     "Response",
     "Rubric",
     "RunResult",
@@ -70,6 +72,7 @@ __all__ = [
     "TestCase",
     "__version__",
     "agreement",
+    "build_report",
     "compare",
     "load_dataset",
     "load_labels",
