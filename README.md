@@ -14,7 +14,7 @@ The [demo](examples/demo/) is a help-center bot over 24 articles, tested on 50 q
 | `mrr` (right article ranked first) | 74% | 56% | -18 pts | 0.004 | **regressed (significant)** |
 | `contains-any` (answer states the key fact) | 52% | 42% | -10 pts | 0.062 | worse, within noise |
 
-The gate fails the pull request (exit code 1) on the drop that is clearly real, and reports the others without blocking on them. The per-tag breakdown shows where the bot was already weak: it answers 75% of questions phrased like the help pages, but only 23% of paraphrased ones, and the pull request takes that to 9%. Every number here is produced by [`examples/demo/run_demo.py`](examples/demo/run_demo.py) and [`RESULTS.md`](examples/demo/results/RESULTS.md), and a test re-checks them on every push.
+The gate fails the pull request (exit code 1) on the drop that is clearly real, and reports the others without blocking on them. The per-tag breakdown shows where the bot was already weak: it answers 75% of questions phrased like the help pages, but only 23% of paraphrased ones, and the pull request takes that to 9%. Every number here is produced by [`examples/demo/run_demo.py`](examples/demo/run_demo.py) and [`RESULTS.md`](examples/demo/results/RESULTS.md), and a test re-checks them on every push. The [case study](docs/case-study.md) walks through why the change broke retrieval.
 
 ![HTML report for the pull request: pass rate and score distribution per scorer, and pass rates per tag](docs/demo-report.png)
 
