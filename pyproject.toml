@@ -1,7 +1,7 @@
 [project]
 name = "evalwatch"
 version = "0.0.1"
-description = "Regression tests, LLM-as-judge scoring, hallucination checks, and cost/latency tracking for RAG and agent pipelines."
+description = "Regression tests for RAG and agent apps: golden sets, LLM-as-judge, claim-level groundedness, cost and latency tracking, and a CI gate with paired statistics."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = [
     "pyyaml>=6",
 ]
-keywords = ["llm", "evaluation", "rag", "agents", "llmops", "monitoring"]
+keywords = ["llm", "evaluation", "rag", "agents", "llmops", "monitoring", "llm-as-judge", "hallucination", "ci"]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Intended Audience :: Developers",
@@ -21,6 +21,8 @@ classifiers = [
 
 [project.urls]
 Repository = "https://github.com/noora-ekramy/evalwatch"
+Issues = "https://github.com/noora-ekramy/evalwatch/issues"
+Changelog = "https://github.com/noora-ekramy/evalwatch/blob/main/CHANGELOG.md"
 
 [project.scripts]
 evalwatch = "evalwatch.cli:main"

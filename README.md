@@ -48,7 +48,8 @@ For your own app, write a few cases (below), point `evalwatch run` at your funct
 | Production monitoring: `@tracer.trace` to SQLite, `evalwatch traces summary` / `export` | Done |
 | Demo with published results (deterministic scorers) | Done |
 | Demo results for the LLM judge and groundedness | Not yet run: needs an API key |
-| Docs, contributor guide, release on PyPI | Next |
+| Contributor guide, changelog, issue templates | Done |
+| Release 0.1.0 on PyPI | Next |
 
 ## Test sets
 
@@ -346,6 +347,8 @@ uv run pytest                 # never calls a paid API
 uv run pytest -m live         # optional: real judge calls, needs a provider key
 uv run evalwatch --version
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a scorer and what a pull request needs, and [CHANGELOG.md](CHANGELOG.md) for what has changed.
 
 evalwatch sends no telemetry. The only network calls are to your app and, if you use a judge, to the model provider you choose.
 
