@@ -18,6 +18,17 @@ The gate fails the pull request (exit code 1) on the drop that is clearly real, 
 
 ![HTML report for the pull request: pass rate and score distribution per scorer, and pass rates per tag](docs/demo-report.png)
 
+### Judged by a free local model
+
+The same comparison with an LLM judge and the claim-level groundedness check added, judged by Qwen3.5-9B running locally under llama.cpp: no API key, no cost, about 16 minutes on an M1 Pro laptop ([results](examples/demo/results/judged/RESULTS.md)).
+
+| scorer | main | pull request | change | p |
+|---|--:|--:|--:|--:|
+| `judge:key-facts` (answer states the key fact, judged) | 54% | 44% | -10 pts | 0.062 |
+| `groundedness` (every claim supported by the retrieved text) | 98% | 86% | -11 pts | 0.062 |
+
+The judge agreed with the plain key-fact check on 49 of 50 main-branch answers. Because this bot copies its answers word for word from the retrieved passages, every groundedness failure is a judge mistake, which gives the local judge's false-alarm rate directly: 1 in 44 answers. Its weak spot was different: it skipped some answers as making "no factual claims" when they plainly did, and the gate counts those as regressions rather than letting them pass. Check any judge against your own labels with `evalwatch agreement` before you rely on it.
+
 ## Quickstart
 
 No API key needed. With [uv](https://docs.astral.sh/uv/):
@@ -47,7 +58,7 @@ For your own app, write a few cases (below), point `evalwatch run` at your funct
 | Reports: single-file HTML, Markdown, JUnit XML (`evalwatch report`) | Done |
 | Production monitoring: `@tracer.trace` to SQLite, `evalwatch traces summary` / `export` | Done |
 | Demo with published results (deterministic scorers) | Done |
-| Demo results for the LLM judge and groundedness, with a free local model | Next |
+| Demo results for the LLM judge and groundedness, with a free local model | Done |
 | Contributor guide, changelog, issue templates | Done |
 | Release 0.1.0 on PyPI | Next |
 
