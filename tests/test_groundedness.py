@@ -111,6 +111,18 @@ def test_curly_quotes_in_evidence_still_match():
     assert Groundedness(model)(case(), result(context=context)).value == 1.0
 
 
+def test_quotes_shortened_with_an_ellipsis_count_when_the_pieces_are_in_order():
+    context = ("We ship to Canada, the United Kingdom, Egypt and Saudi Arabia.",)
+    for evidence, expected in [
+        ("We ship to ... Egypt", 1.0),
+        ("We ship to \u2026 Saudi Arabia", 1.0),
+        ("Egypt ... We ship to", 0.0),  # wrong order
+        ("We ship to ... Japan", 0.0),  # a piece that isn't there
+    ]:
+        model = FakeModel(["x"], [v("supported", evidence, 1)])
+        assert Groundedness(model)(case(), result(context=context)).value == expected, evidence
+
+
 def test_one_word_evidence_is_not_evidence():
     model = FakeModel(["x"], [v("supported", "days", 0)])
     assert Groundedness(model)(case(), result()).value == 0.0

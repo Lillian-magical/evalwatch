@@ -236,12 +236,27 @@ def _check_claims(data: dict[str, Any]) -> None:
 
 def _quoted_in(evidence: str, passages: Sequence[str], number: int) -> bool:
     """True if ``evidence`` appears in passage ``number`` (or any passage, if it's 0),
-    ignoring case, whitespace and surrounding punctuation."""
-    quote = _squash(evidence).strip(" .,;:\"'")
-    if len(quote.split()) < 2:
+    ignoring case, whitespace and surrounding punctuation.
+
+    Judges often shorten quotes with an ellipsis ("We ship to ... Egypt"); such a quote
+    counts when every piece appears in the passage, in order.
+    """
+    pieces = [piece.strip(" .,;:\"'") for piece in re.split(r"\.\.\.|\u2026", _squash(evidence))]
+    pieces = [piece for piece in pieces if piece]
+    if sum(len(piece.split()) for piece in pieces) < 2:
         return False  # a single word ("days", "a") is in almost any passage: not evidence
     candidates = passages if not 1 <= number <= len(passages) else [passages[number - 1]]
-    return any(quote in _squash(p) for p in candidates)
+    return any(_in_order(pieces, _squash(p)) for p in candidates)
+
+
+def _in_order(pieces: Sequence[str], text: str) -> bool:
+    start = 0
+    for piece in pieces:
+        found = text.find(piece, start)
+        if found < 0:
+            return False
+        start = found + len(piece)
+    return True
 
 
 def _squash(text: str) -> str:
