@@ -1,16 +1,43 @@
 # evalwatch
 
-Regression tests, LLM-as-judge scoring, hallucination checks, and cost and latency tracking for RAG and agent pipelines.
+Regression tests for RAG and agent apps: golden test sets, LLM-as-judge scoring, claim-level hallucination checks, cost and latency tracking, and a CI gate that blocks changes that made answers worse, without crying wolf on noise.
 
-You changed a prompt, swapped a model, or re-chunked your documents. Did answers get better or worse, and what does it cost now? evalwatch answers that on every commit, and keeps watching once the app is in production.
+You changed a prompt, swapped a model, or re-chunked your documents. Did answers get better or worse, and what does it cost now? evalwatch answers that on every pull request, and keeps watching once the app is in production. It is a Python library and CLI: no server, no account, no telemetry.
+
+## What it catches
+
+The [demo](examples/demo/) is a help-center bot over 24 articles, tested on 50 questions. A pull request "simplifies the retriever": it drops article titles from the indexed chunks and stops stemming words. It reads as harmless. evalwatch on the main branch vs the pull request:
+
+| scorer | main | pull request | change | p | gate |
+|---|--:|--:|--:|--:|---|
+| `recall@3` (right article in top 3) | 84% | 76% | -8 pts | 0.219 | worse, within noise |
+| `mrr` (right article ranked first) | 74% | 56% | -18 pts | 0.004 | **regressed (significant)** |
+| `contains-any` (answer states the key fact) | 52% | 42% | -10 pts | 0.062 | worse, within noise |
+
+The gate fails the pull request (exit code 1) on the drop that is clearly real, and reports the others without blocking on them. The per-tag breakdown shows where the bot was already weak: it answers 75% of questions phrased like the help pages, but only 23% of paraphrased ones, and the pull request takes that to 9%. Every number here is produced by [`examples/demo/run_demo.py`](examples/demo/run_demo.py) and [`RESULTS.md`](examples/demo/results/RESULTS.md), and a test re-checks them on every push.
+
+![HTML report for the pull request: pass rate and score distribution per scorer, and pass rates per tag](docs/demo-report.png)
+
+## Quickstart
+
+No API key needed. With [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/noora-ekramy/evalwatch.git && cd evalwatch
+uv sync
+uv run python examples/demo/run_demo.py          # runs, scores and compares both versions
+uv run evalwatch compare examples/demo/results/main.scores.json examples/demo/results/pr.scores.json
+# then open examples/demo/results/pr.html in a browser: the report above
+```
+
+For your own app, write a few cases (below), point `evalwatch run` at your function or endpoint, score, and compare. evalwatch is not on PyPI yet; install it from GitHub with `pip install "evalwatch @ git+https://github.com/noora-ekramy/evalwatch"` (add extras as `evalwatch[anthropic] @ git+...`).
 
 ## Status
 
-**In development — not ready for use yet.** Built in public, one step at a time.
+**Pre-release (0.0.x), built in public.** Everything below works and is tested (250+ tests, CI on Python 3.11 to 3.13); the API may still change before 0.1.0.
 
 | Piece | State |
 |---|---|
-| Project setup, CLI, tests, CI | Done |
 | Golden test-set format and `evalwatch validate` | Done |
 | Runner with per-request latency, tokens and cost (`evalwatch run`) | Done |
 | Deterministic scorers: exact, contains, regex, JSON / JSON Schema, recall@k, MRR (`evalwatch score`) | Done |
@@ -19,7 +46,9 @@ You changed a prompt, swapped a model, or re-chunked your documents. Did answers
 | Regression gate for CI with paired statistics (`evalwatch compare`) and an example GitHub Actions workflow | Done |
 | Reports: single-file HTML, Markdown, JUnit XML (`evalwatch report`) | Done |
 | Production monitoring: `@tracer.trace` to SQLite, `evalwatch traces summary` / `export` | Done |
-| Demo with published results | Next |
+| Demo with published results (deterministic scorers) | Done |
+| Demo results for the LLM judge and groundedness | Not yet run: needs an API key |
+| Docs, contributor guide, release on PyPI | Next |
 
 ## Test sets
 
@@ -137,7 +166,7 @@ regex:\d+ (business )?days       5        0        80%   0.80
 saved  runs/baseline.scores.json
 ```
 
-Scores are saved as JSON next to the run. `json-schema` needs `pip install 'evalwatch[jsonschema]'`.
+Scores are saved as JSON next to the run. `json-schema` needs the `jsonschema` extra.
 
 In Python, scorers take parameters the CLI doesn't expose, such as a pass threshold:
 
@@ -171,7 +200,7 @@ examples:            # optional, labelled by you
 ```
 
 ```bash
-pip install 'evalwatch[anthropic]'     # or 'evalwatch[openai]'
+uv sync --extra anthropic      # or --extra openai
 evalwatch score runs/baseline.json golden.yaml \
     -s judge:examples/rubrics/correct.yaml --judge-model anthropic:claude-sonnet-5-5
 ```
@@ -288,6 +317,24 @@ evalwatch report runs/live.scores.json --dataset runs/live.jsonl
 ```
 
 The export turns traffic into a run and a test set, so every scorer, report and gate works on real usage. Groundedness needs no reference answer, which makes it the natural check for live traffic. Add `expected` answers to the exported cases you care about and they become part of your golden set.
+
+## When to use something else
+
+evalwatch is deliberately small. Other tools are a better fit when:
+
+- you want a hosted dashboard, team review queues and experiment history: Braintrust, LangSmith or Langfuse;
+- you want side-by-side prompt and model matrices, or red-teaming: promptfoo;
+- you want dozens of ready-made metrics inside pytest: DeepEval;
+- you need RAG metrics as a library inside your own pipeline: RAGAS.
+
+evalwatch fits when you want a pip-installable gate that runs in your CI, keeps data on your machines, and gives you a verdict you can trust on a 50-case set.
+
+## Limitations
+
+- With few cases, small real drops can't be told apart from noise. The gate says so and tells you how big a drop the set can detect; `--gate any` suits deterministic checks.
+- Judges and groundedness are only as good as the model and the rubric. Measure agreement with your own labels before relying on them; the verbatim-evidence check catches some lenient "supported" verdicts, not all.
+- The lexical groundedness baseline can't see negations or swapped numbers.
+- Multi-turn conversations and agent trajectories are scored on the final output only, for now.
 
 ## Development
 
