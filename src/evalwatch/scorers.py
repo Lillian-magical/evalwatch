@@ -66,6 +66,7 @@ class Score:
     value: float | None
     passed: bool | None
     reason: str = ""
+    details: dict[str, Any] | None = None  # scorer-specific, e.g. per-claim verdicts
 
     @property
     def skipped(self) -> bool:
@@ -91,12 +92,14 @@ class _Base:
     def __call__(self, case: TestCase, result: CaseResult) -> Score:
         if not result.ok:
             return Score(self.name, 0.0, False, f"case errored: {result.error}")
-        value, reason = self._score(case, result)
+        value, reason, *rest = self._score(case, result)
+        details = rest[0] if rest else None
         if value is None:
-            return Score(self.name, None, None, reason)
-        return Score(self.name, value, value >= self.threshold, reason)
+            return Score(self.name, None, None, reason, details)
+        return Score(self.name, value, value >= self.threshold, reason, details)
 
-    def _score(self, case: TestCase, result: CaseResult) -> tuple[float | None, str]:
+    def _score(self, case: TestCase, result: CaseResult) -> tuple[Any, ...]:
+        """Return ``(value, reason)`` or ``(value, reason, details)``; value ``None`` skips."""
         raise NotImplementedError
 
     def __repr__(self) -> str:
@@ -479,7 +482,8 @@ def load_scores(path: str | Path) -> ScoreReport:
 
 
 _SPEC_HELP = (
-    "exact, contains, contains-any, regex:PATTERN, json, json-schema:FILE, recall@K, mrr, mrr@K"
+    "exact, contains, contains-any, regex:PATTERN, json, json-schema:FILE, recall@K, mrr, "
+    "mrr@K, lexical-groundedness"
 )
 
 
@@ -494,6 +498,12 @@ def parse_scorer(spec: str) -> Scorer:
         return Regex(arg)
     if sep and head == "json-schema":
         return JsonValid(_load_schema(arg), name=f"json-schema:{Path(arg).name}")
+    if spec in ("lexical-groundedness", "lexical-groundedness:reference"):
+        from evalwatch.groundedness import LexicalGroundedness
+
+        return LexicalGroundedness(
+            source="reference" if spec.endswith(":reference") else "retrieved"
+        )
     simple: dict[str, Any] = {
         "exact": ExactMatch,
         "contains": Contains,
