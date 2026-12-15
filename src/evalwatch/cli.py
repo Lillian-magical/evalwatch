@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from collections.abc import Sequence
+from dataclasses import asdict
 from pathlib import Path
 
 from evalwatch import __version__
 from evalwatch.agreement import agreement, load_labels
+from evalwatch.compare import GATES, compare
 from evalwatch.dataset import DatasetError, load_dataset
 from evalwatch.groundedness import Groundedness
 from evalwatch.judge import LLMJudge, load_rubric
@@ -127,6 +130,41 @@ def build_parser() -> argparse.ArgumentParser:
     agree.add_argument(
         "-s", "--scorer", help="scorer to check (default: the only judge in the report)"
     )
+
+    cmp = commands.add_parser(
+        "compare",
+        help="regression gate: compare a candidate's scores with a baseline's",
+        description=(
+            "Compare two score reports of the same test set case by case. Exits 1 if the "
+            "gate finds a regression, 0 otherwise, 2 on a usage error."
+        ),
+    )
+    cmp.add_argument("baseline", metavar="BASELINE", help="scores file of the known-good version")
+    cmp.add_argument("candidate", metavar="CANDIDATE", help="scores file of the change")
+    cmp.add_argument(
+        "--gate",
+        choices=GATES,
+        default="significant",
+        help=(
+            "significant: fail on a statistically significant drop (default); "
+            "any: fail on any regressed case; max-drop: fail past --max-drop"
+        ),
+    )
+    cmp.add_argument("--alpha", type=float, default=0.05, help="significance level (default 0.05)")
+    cmp.add_argument(
+        "--max-drop",
+        type=float,
+        default=5.0,
+        metavar="POINTS",
+        help="for --gate max-drop: largest allowed pass-rate drop in points (default 5)",
+    )
+    cmp.add_argument(
+        "-s", "--scorer", action="append", help="only gate on these scorers (repeatable)"
+    )
+    cmp.add_argument(
+        "--markdown", metavar="FILE", help="also write Markdown, e.g. $GITHUB_STEP_SUMMARY"
+    )
+    cmp.add_argument("--json", metavar="FILE", help="also write the comparison as JSON")
     return parser
 
 
@@ -141,6 +179,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _score(args)
     if args.command == "agreement":
         return _agreement(args)
+    if args.command == "compare":
+        return _compare(args)
     parser.print_help()
     return 0
 
@@ -224,6 +264,7 @@ def _score(args: argparse.Namespace) -> int:
     if not report.cases:
         print("error: no case in the run has an id from this test set", file=sys.stderr)
         return 2
+    report.metadata["run"] = asdict(run_result.summary())
     for j in judges:
         report.metadata.setdefault("judges", {})[j.name] = {
             "model": j.model.name,
@@ -290,6 +331,29 @@ def _agreement(args: argparse.Namespace) -> int:
         print(f"differ {case_id}: human {h}, judge {j}. {reason}")
     print(result.format())
     return 0
+
+
+def _compare(args: argparse.Namespace) -> int:
+    try:
+        result = compare(
+            load_scores(args.baseline),
+            load_scores(args.candidate),
+            gate=args.gate,
+            alpha=args.alpha,
+            max_drop=args.max_drop / 100,
+            scorers=args.scorer,
+        )
+    except (ValueError, OSError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(result.format())
+    if args.markdown:
+        # Append, so it works with $GITHUB_STEP_SUMMARY and other steps' output.
+        with open(args.markdown, "a", encoding="utf-8") as f:
+            f.write(result.to_markdown())
+    if args.json:
+        Path(args.json).write_text(json.dumps(result.as_dict(), indent=2) + "\n")
+    return 0 if result.passed else 1
 
 
 def _make_target(args: argparse.Namespace) -> Target:
