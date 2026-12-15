@@ -79,7 +79,7 @@ def test_significant_regression_fails_the_default_gate():
     assert (len(s.regressions), len(s.improvements), s.paired) == (8, 1, 50)
     assert s.status == "regressed (significant)"
     assert s.delta == pytest.approx(-7 / 50)
-    assert result.headline().startswith("FAIL: 8 regressions, 1 improvements")
+    assert result.headline().startswith("FAIL: 8 regressions, 1 improvement ")
 
 
 def test_small_drop_within_noise_passes_the_default_gate():
@@ -92,7 +92,8 @@ def test_small_drop_within_noise_passes_the_default_gate():
 def test_any_gate_fails_on_a_single_regression():
     result = compare(*flips(50, regress=1, improve=4), gate="any")
     assert not result.passed
-    assert result.scorers[0].status == "regressed (1 cases)"
+    assert result.scorers[0].status == "regressed (1 case)"
+    assert result.headline().startswith("FAIL: 1 regression, 4 improvements")
 
 
 def test_max_drop_gate():

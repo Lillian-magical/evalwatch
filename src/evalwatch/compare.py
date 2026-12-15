@@ -122,7 +122,7 @@ class Comparison:
         flips = sum(len(s.regressions) for s in self.scorers)
         gains = sum(len(s.improvements) for s in self.scorers)
         verdict = "FAIL" if regressed else "PASS"
-        text = f"{verdict}: {flips} regressions, {gains} improvements"
+        text = f"{verdict}: {_n(flips, 'regression')}, {_n(gains, 'improvement')}"
         if regressed:
             text += " (" + ", ".join(f"{s.scorer} {s.status}" for s in regressed) + ")"
         return text + f"; gate '{self.gate}'"
@@ -354,7 +354,7 @@ def _judge(d: ScorerDiff, gate: str, alpha: float, max_drop: float) -> tuple[boo
     if not d.regressions and not d.improvements:
         return False, "unchanged"
     if gate == "any" and d.regressions:
-        return True, f"regressed ({len(d.regressions)} cases)"
+        return True, f"regressed ({_n(len(d.regressions), 'case')})"
     if gate == "max-drop":
         drop = -(d.delta or 0.0)
         if drop > max_drop + 1e-12:
@@ -387,6 +387,10 @@ def _fmt(key: str, value: Any) -> str:
     if key == "cost_usd":
         return f"${value:.4f}"
     return str(value)
+
+
+def _n(count: int, noun: str) -> str:
+    return f"{count} {noun}" + ("" if count == 1 else "s")
 
 
 def _pct(v: float | None) -> str:
