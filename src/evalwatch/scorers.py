@@ -225,7 +225,7 @@ class JsonValid(_Base):
     """Output is valid JSON and, if ``schema`` is given, valid against that JSON Schema.
 
     Output that is already a dict or list counts as JSON. Schema checks need the
-    ``jsonschema`` package: ``pip install 'evalwatch[jsonschema]'``.
+    ``jsonschema`` package: ``pip install 'evalwatch-ci[jsonschema]'``.
     """
 
     def __init__(
@@ -244,7 +244,7 @@ class JsonValid(_Base):
             except ImportError:
                 raise ImportError(
                     "JSON Schema checks need the jsonschema package: "
-                    "pip install 'evalwatch[jsonschema]'"
+                    "pip install 'evalwatch-ci[jsonschema]'"
                 ) from None
             cls = validator_for(self.schema)
             cls.check_schema(self.schema)

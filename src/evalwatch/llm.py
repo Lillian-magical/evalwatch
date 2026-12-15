@@ -4,8 +4,8 @@ evalwatch talks to a model through one small interface, :class:`ChatModel`: send
 prompt and a user prompt, get back JSON that matches a schema. Two adapters ship with it,
 each an optional extra so the core install stays light:
 
-* :class:`AnthropicModel` — ``pip install 'evalwatch[anthropic]'``
-* :class:`OpenAIModel` — ``pip install 'evalwatch[openai]'``; also works with any
+* :class:`AnthropicModel` — ``pip install 'evalwatch-ci[anthropic]'``
+* :class:`OpenAIModel` — ``pip install 'evalwatch-ci[openai]'``; also works with any
   OpenAI-compatible server (vLLM, Ollama, LiteLLM) through ``base_url``
 
 Keys come from the providers' usual environment variables (``ANTHROPIC_API_KEY``,
@@ -156,7 +156,8 @@ class AnthropicModel:
                 import anthropic
             except ImportError:
                 raise ImportError(
-                    "AnthropicModel needs the anthropic package: pip install 'evalwatch[anthropic]'"
+                    "AnthropicModel needs the anthropic package: "
+                    "pip install 'evalwatch-ci[anthropic]'"
                 ) from None
             client = anthropic.Anthropic()
         self.client = client
@@ -210,7 +211,7 @@ class OpenAIModel:
                 import openai
             except ImportError:
                 raise ImportError(
-                    "OpenAIModel needs the openai package: pip install 'evalwatch[openai]'"
+                    "OpenAIModel needs the openai package: pip install 'evalwatch-ci[openai]'"
                 ) from None
             if base_url:
                 # Local servers (llama.cpp, Ollama, vLLM) need no key, but the SDK insists

@@ -45,7 +45,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # only needed for judge scorers
         run: |
-          uv pip install --system 'evalwatch[anthropic]'
+          uv pip install --system 'evalwatch-ci[anthropic] @ git+https://github.com/noora-ekramy/evalwatch@v0.1.0'
           evalwatch run "$DATASET" --target "$TARGET" --out runs/candidate.json
           evalwatch score runs/candidate.json "$DATASET" \
             -s recall@5 -s judge:evals/correct.yaml --judge-model anthropic:claude-sonnet-5-5 \
