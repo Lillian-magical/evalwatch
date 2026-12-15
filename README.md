@@ -41,18 +41,11 @@ uv run evalwatch compare examples/demo/results/main.scores.json examples/demo/re
 # then open examples/demo/results/pr.html in a browser: the report above
 ```
 
-For your own app, write a few cases (below), point `evalwatch run` at your function or endpoint, score, and compare. Install the release from GitHub (it is not on PyPI yet; the package name will be `evalwatch-ci`, because `evalwatch` there is an unrelated project):
-
-```bash
-pip install "evalwatch-ci @ git+https://github.com/noora-ekramy/evalwatch@v0.1.0"
-pip install "evalwatch-ci[openai] @ git+https://github.com/noora-ekramy/evalwatch@v0.1.0"   # judge with a local or OpenAI-compatible model
-```
-
-The command and the import are both `evalwatch`.
+For your own app, write a few cases (below), point `evalwatch run` at your function or endpoint, score, and compare. evalwatch is not on PyPI yet; install it from GitHub with `pip install "evalwatch @ git+https://github.com/noora-ekramy/evalwatch"` (add extras as `evalwatch[anthropic] @ git+...`).
 
 ## Status
 
-**Version 0.1.0, released on GitHub. Built in public.** Everything below works and is tested (260+ tests, CI on Python 3.11 to 3.13). Before 1.0, a minor version may still change the API; see the [changelog](CHANGELOG.md).
+**Pre-release (0.0.x), built in public.** Everything below works and is tested (250+ tests, CI on Python 3.11 to 3.13); the API may still change before 0.1.0.
 
 | Piece | State |
 |---|---|
@@ -67,8 +60,7 @@ The command and the import are both `evalwatch`.
 | Demo with published results (deterministic scorers) | Done |
 | Demo results for the LLM judge and groundedness, with a free local model | Done |
 | Contributor guide, changelog, issue templates | Done |
-| Release 0.1.0 on GitHub | Done |
-| Publish on PyPI as `evalwatch-ci` | Later |
+| Release 0.1.0 on PyPI | Next |
 
 ## Test sets
 
@@ -101,6 +93,10 @@ FAIL golden.jsonl: 3 problems
   - line 2: 'id' is required and must be a non-empty string
   - line 3: duplicate id 'a' (first used at line 1)
 ```
+
+Use `evalwatch validate --json FILE...` to get the same problems as a JSON list of
+`{file, line, case_id, message}` objects (location fields are `null` when unknown) for
+editors and CI to parse; the exit code is unchanged.
 
 In Python:
 
