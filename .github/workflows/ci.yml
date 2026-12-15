@@ -49,3 +49,11 @@ jobs:
           code=$?
           set -e
           test "$code" -eq 1 || { echo "expected the gate to exit 1, got $code"; exit 1; }
+      - name: HTML report of the regressed run
+        run: |
+          uv run evalwatch report runs/answer_top1.scores.json \
+            --dataset examples/datasets/support_faq.yaml --html report/answer_top1.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-report
+          path: report/

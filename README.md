@@ -17,7 +17,8 @@ You changed a prompt, swapped a model, or re-chunked your documents. Did answers
 | LLM-as-judge scoring with a judge-vs-human agreement check (`evalwatch agreement`) | Done |
 | Claim-level groundedness / hallucination check, plus a free lexical baseline | Done |
 | Regression gate for CI with paired statistics (`evalwatch compare`) and an example GitHub Actions workflow | Done |
-| HTML reports and production monitoring | Next |
+| Reports: single-file HTML, Markdown, JUnit XML (`evalwatch report`) | Done |
+| Production monitoring | Next |
 | Demo with published results | Planned |
 
 ## Test sets
@@ -246,6 +247,19 @@ Two things to notice. Five cases are too few for the statistical gate, and it sa
 Cost and latency changes are printed too, for information only; they never fail the gate. `--markdown` appends a report for a PR comment or the job summary (with a hidden marker so a bot can update one comment instead of adding new ones), and `--json` saves the comparison.
 
 A ready-to-copy GitHub Actions workflow that runs your golden set on every pull request, caches judge replies, gates, and keeps one PR comment up to date is in [`examples/ci/evalwatch.yml`](examples/ci/evalwatch.yml). To accept an intended change, commit its scores as the new baseline.
+
+## Reports
+
+```bash
+evalwatch report runs/candidate.scores.json --dataset golden.yaml          # -> runs/candidate.scores.html
+evalwatch report runs/candidate.scores.json --markdown "$GITHUB_STEP_SUMMARY" --junit junit.xml
+```
+
+- **HTML**: one self-contained file with no external CSS, fonts or scripts, so it opens offline and works as a CI artifact. It shows a card per scorer with its pass rate and score distribution, latency, tokens and cost, pass rates per tag, and every failing case with its input, reference answer, output, retrieved documents and each scorer's reason. Groundedness failures list every claim with its label and the quoted evidence. It follows the system's light or dark mode.
+- **Markdown**: the same summary for a job summary or PR comment.
+- **JUnit XML**: each case becomes a test, one suite per scorer, so GitLab, Jenkins and CircleCI show results in their own test views.
+
+The run file next to the scores file is picked up automatically, for the outputs and latency.
 
 ## Development
 
