@@ -33,6 +33,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from evalwatch.report import md_cell
 from evalwatch.runner import format_ms
 from evalwatch.scorers import Score, ScoreReport
 
@@ -428,5 +429,4 @@ def _points(v: float | None) -> str:
 
 
 def _cell(text: str, limit: int = 120) -> str:
-    text = " ".join(text.split()).replace("|", "\\|")
-    return text if len(text) <= limit else text[: limit - 1] + "…"
+    return md_cell(text, limit)

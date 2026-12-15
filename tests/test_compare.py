@@ -256,3 +256,19 @@ def test_run_changes_too_small_to_show_are_hidden():
     a = report({"a": True}, run={"latency_p50_ms": 0.041, "cost_usd": 0.1})
     b = report({"a": True}, run={"latency_p50_ms": 0.044, "cost_usd": 0.1})
     assert "latency" not in compare(a, b).format()
+
+
+def test_markdown_cells_cannot_inject_html_images_or_mentions():
+    base = report({"a": True})
+    evil = "@octocat </details><img src=x> ![t](http://e.x/p.png)"
+    cand = ScoreReport(
+        "ds",
+        "t0",
+        ("judge:correct",),
+        (CaseScores("a", (Score("judge:correct", 0.0, False, evil),)),),
+    )
+    md = compare(base, cand).to_markdown()
+    assert "</details><img" not in md
+    assert "@octocat" not in md
+    assert "![t]" not in md
+    assert "&lt;/details&gt;" in md

@@ -303,9 +303,21 @@ def _num(v: float | None) -> str:
     return "n/a" if v is None else f"{v:.2f}"
 
 
-def _cell(text: str, limit: int = 160) -> str:
-    text = " ".join(text.split()).replace("|", "\\|")
-    return text if len(text) <= limit else text[: limit - 1] + "…"
+def md_cell(text: str, limit: int = 160) -> str:
+    """Untrusted text made safe for one Markdown table cell in a PR comment or summary.
+
+    Model outputs and reasons end up here, so: no raw HTML (it could close a <details>
+    block), no images (they load remote URLs), no @mentions (they notify people), and no
+    pipes (they split the cell).
+    """
+    text = " ".join(text.split())
+    if len(text) > limit:
+        text = text[: limit - 1] + "…"
+    text = html.escape(text, quote=False).replace("|", "\\|").replace("![", "!\\[")
+    return text.replace("@", "@\u200b")
+
+
+_cell = md_cell
 
 
 _HTML_HEAD = """<!DOCTYPE html>
