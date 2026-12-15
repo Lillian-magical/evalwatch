@@ -33,6 +33,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from evalwatch.runner import format_ms
 from evalwatch.scorers import ScoreReport
 
 __all__ = ["GATES", "CaseFlip", "Comparison", "ScorerDiff", "compare", "mcnemar_exact"]
@@ -384,7 +385,7 @@ def _run_deltas(before: Any, after: Any) -> dict[str, tuple[Any, Any]]:
 
 def _fmt(key: str, value: Any) -> str:
     if key.startswith("latency"):
-        return f"{value:.0f} ms"
+        return format_ms(value)
     if key == "cost_usd":
         return f"${value:.4f}"
     return str(value)

@@ -21,7 +21,7 @@ from evalwatch.llm import AnthropicModel, CachedModel, ChatModel, OpenAIModel
 from evalwatch.monitor import load_traces, parse_since, summarize, traces_to_dataset, traces_to_run
 from evalwatch.pricing import PricingError, PricingTable, load_pricing
 from evalwatch.report import build_report
-from evalwatch.runner import load_run, run
+from evalwatch.runner import format_ms, load_run, run
 from evalwatch.scorers import Scorer, load_scores, parse_scorer, score
 from evalwatch.target import CallableTarget, HttpTarget, Target, TargetError, load_callable
 
@@ -450,7 +450,11 @@ def _traces(args: argparse.Namespace) -> int:
             p50, p95, cost = row["latency_p50_ms"], row["latency_p95_ms"], row["cost_usd"]
             print(
                 f"{row['name']}: {row['calls']} calls, {row['errors']} errors, "
-                + (f"latency p50 {p50:.0f} ms, p95 {p95:.0f} ms, " if p50 is not None else "")
+                + (
+                    f"latency p50 {format_ms(p50)}, p95 {format_ms(p95)}, "
+                    if p50 is not None
+                    else ""
+                )
                 + f"tokens in {row['input_tokens']}, out {row['output_tokens']}, "
                 + ("cost n/a" if cost is None else f"cost ${cost:.4f}")
             )

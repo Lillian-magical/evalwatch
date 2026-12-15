@@ -21,7 +21,7 @@ from evalwatch.dataset import Dataset, TestCase
 from evalwatch.pricing import PricingTable
 from evalwatch.target import Target
 
-__all__ = ["CaseResult", "RunResult", "RunSummary", "load_run", "run"]
+__all__ = ["CaseResult", "RunResult", "RunSummary", "format_ms", "load_run", "run"]
 
 RUN_FORMAT_VERSION = 1
 
@@ -60,8 +60,8 @@ class RunSummary:
         cost = "n/a" if self.cost_usd is None else f"${self.cost_usd:.4f}"
         if self.unpriced_cases and self.cost_usd is not None:
             cost += f" ({self.unpriced_cases} cases unpriced)"
-        p50 = "n/a" if self.latency_p50_ms is None else f"{self.latency_p50_ms:.0f} ms"
-        p95 = "n/a" if self.latency_p95_ms is None else f"{self.latency_p95_ms:.0f} ms"
+        p50 = "n/a" if self.latency_p50_ms is None else format_ms(self.latency_p50_ms)
+        p95 = "n/a" if self.latency_p95_ms is None else format_ms(self.latency_p95_ms)
         return (
             f"cases {self.cases}, errors {self.errors}\n"
             f"latency p50 {p50}, p95 {p95}\n"
@@ -188,6 +188,17 @@ def load_run(path: str | Path) -> RunResult:
         for r in data.pop("results")
     )
     return RunResult(results=results, **data)
+
+
+def format_ms(ms: float) -> str:
+    """Milliseconds for people: ``"840 ms"``, ``"4.2 ms"``, ``"0.06 ms"``, ``"2.1 s"``."""
+    if ms >= 10_000:
+        return f"{ms / 1000:.1f} s"
+    if ms >= 10:
+        return f"{ms:.0f} ms"
+    if ms >= 1:
+        return f"{ms:.1f} ms"
+    return f"{ms:.2f} ms"
 
 
 def _percentile(sorted_values: list[float], pct: float) -> float | None:

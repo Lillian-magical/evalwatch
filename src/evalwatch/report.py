@@ -22,7 +22,7 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from evalwatch.dataset import Dataset, TestCase
-from evalwatch.runner import CaseResult, RunResult
+from evalwatch.runner import CaseResult, RunResult, format_ms
 from evalwatch.scorers import Score, ScoreReport, ScorerSummary
 
 __all__ = ["Report", "build_report"]
@@ -228,7 +228,7 @@ def _summary_lines(run: dict[str, Any], *, markdown: bool) -> list[str]:
     lines = [f"{run.get('cases', 0)} cases, {run.get('errors', 0)} errors"]
     p50, p95 = run.get("latency_p50_ms"), run.get("latency_p95_ms")
     if p50 is not None and p95 is not None:
-        lines.append(f"latency p50 {p50:.0f} ms, p95 {p95:.0f} ms")
+        lines.append(f"latency p50 {format_ms(p50)}, p95 {format_ms(p95)}")
     cost = run.get("cost_usd")
     if cost is not None:
         lines.append(f"cost ${cost:.4f}")

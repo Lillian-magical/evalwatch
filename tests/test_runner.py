@@ -146,3 +146,14 @@ def test_example_app_on_example_dataset() -> None:
 )
 def test_percentile(values: list[float], pct: float, expected: float | None) -> None:
     assert _percentile(values, pct) == expected
+
+
+def test_format_ms():
+    from evalwatch.runner import format_ms
+
+    assert [format_ms(v) for v in (0.0612, 4.21, 840.4, 23_400)] == [
+        "0.06 ms",
+        "4.2 ms",
+        "840 ms",
+        "23.4 s",
+    ]
