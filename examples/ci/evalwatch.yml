@@ -1,0 +1,88 @@
+# Eval regression gate for pull requests. Copy to .github/workflows/evalwatch.yml in your
+# repo and change the three paths below.
+#
+# On every pull request it runs your golden set against the PR's code, scores it, and
+# compares the scores with a baseline committed to the repo. The comparison goes to the
+# job summary and to one PR comment that is updated on each push. The job fails only when
+# the gate finds a regression, so make it a required check in branch protection.
+#
+# To accept a new baseline after an intended change, run the same steps locally and
+# commit the new scores file:  cp runs/candidate.scores.json evals/baseline.scores.json
+
+name: evals
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write   # to post the comparison as a PR comment
+
+env:
+  DATASET: evals/golden.yaml              # your test set
+  TARGET: myapp.rag:answer                # your app: module:function (or use --url)
+  BASELINE: evals/baseline.scores.json    # scores of the known-good version
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      # Reuse judge replies across runs: unchanged answers are never paid for twice.
+      - uses: actions/cache@v4
+        with:
+          path: .evalwatch
+          key: evalwatch-${{ github.head_ref }}-${{ github.sha }}
+          restore-keys: |
+            evalwatch-${{ github.head_ref }}-
+            evalwatch-
+
+      - name: Run and score
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # only needed for judge scorers
+        run: |
+          uv pip install --system 'evalwatch[anthropic]'
+          evalwatch run "$DATASET" --target "$TARGET" --out runs/candidate.json
+          evalwatch score runs/candidate.json "$DATASET" \
+            -s recall@5 -s judge:evals/correct.yaml --judge-model anthropic:claude-sonnet-5-5 \
+            --judge-samples 3
+
+      - name: Compare with baseline
+        id: gate
+        run: |
+          set +e
+          evalwatch compare "$BASELINE" runs/candidate.scores.json \
+            --markdown comment.md --json comparison.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or update the PR comment
+        if: always() && steps.gate.outputs.code != '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          marker='<!-- evalwatch-compare -->'
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+                 --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@comment.md
+          else
+            gh pr comment "$PR" --body-file comment.md
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evalwatch
+          path: |
+            runs/
+            comparison.json
+
+      - name: Fail on regression
+        if: steps.gate.outputs.code != '0'
+        run: exit ${{ steps.gate.outputs.code }}
