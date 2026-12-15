@@ -18,8 +18,8 @@ You changed a prompt, swapped a model, or re-chunked your documents. Did answers
 | Claim-level groundedness / hallucination check, plus a free lexical baseline | Done |
 | Regression gate for CI with paired statistics (`evalwatch compare`) and an example GitHub Actions workflow | Done |
 | Reports: single-file HTML, Markdown, JUnit XML (`evalwatch report`) | Done |
-| Production monitoring | Next |
-| Demo with published results | Planned |
+| Production monitoring: `@tracer.trace` to SQLite, `evalwatch traces summary` / `export` | Done |
+| Demo with published results | Next |
 
 ## Test sets
 
@@ -260,6 +260,33 @@ evalwatch report runs/candidate.scores.json --markdown "$GITHUB_STEP_SUMMARY" --
 - **JUnit XML**: each case becomes a test, one suite per scorer, so GitLab, Jenkins and CircleCI show results in their own test views.
 
 The run file next to the scores file is picked up automatically, for the outputs and latency.
+
+## Watching production
+
+Tests cover the questions you thought of. Decorate the function your app calls in production to record real ones:
+
+```python
+from evalwatch import Tracer, load_pricing
+
+tracer = Tracer(".evalwatch/traces.sqlite", pricing=load_pricing("prices.yaml"))
+
+@tracer.trace
+def answer(question: str) -> dict:  # same return shapes as a target; returned untouched
+    ...
+```
+
+Each call is stored in a local SQLite file with its input, output, latency, model, tokens, cost, retrieved documents and any exception (re-raised unchanged). `async def` works too. Recording can never break your app: if a trace can't be written, the call still returns and the problem is logged once. Use `redact=` to scrub inputs and outputs before they are stored, `capture_content=False` to keep only timings, tokens, cost and errors, and `sample_rate=0.1` to record one call in ten. Nothing leaves the machine.
+
+```bash
+evalwatch traces summary --since 24h
+# support.answer: 1840 calls, 3 errors, latency p50 ..., p95 ..., tokens ..., cost ...
+
+evalwatch traces export --since 24h --run runs/live.json --dataset runs/live.jsonl --sample 200
+evalwatch score runs/live.json runs/live.jsonl -s groundedness --judge-model anthropic:claude-sonnet-5-5
+evalwatch report runs/live.scores.json --dataset runs/live.jsonl
+```
+
+The export turns traffic into a run and a test set, so every scorer, report and gate works on real usage. Groundedness needs no reference answer, which makes it the natural check for live traffic. Add `expected` answers to the exported cases you care about and they become part of your golden set.
 
 ## Development
 
