@@ -17,7 +17,9 @@ functions work too. Nothing leaves the machine.
 Recording never breaks the app: if writing a trace fails, the call still returns
 normally and the problem is logged once through the ``evalwatch`` logger.
 
-Privacy: ``redact`` transforms inputs and outputs before they are stored, and
+Privacy: ``redact`` transforms the input, the output and each retrieved passage before
+they are stored (it receives whatever the function took and returned; for a text app,
+strings), and
 ``capture_content=False`` stores only timings, tokens, cost and errors. ``sample_rate``
 records a share of calls.
 
@@ -222,8 +224,8 @@ class Tracer:
                     ),
                     retrieved_ids=response.retrieved_ids if response else (),
                     retrieved_context=(
-                        tuple(self._content(list(response.retrieved_context)) or ())
-                        if response
+                        tuple(self._content(p) for p in response.retrieved_context)
+                        if response and self.capture_content
                         else ()
                     ),
                     metadata=dict(response.metadata) if response else {},

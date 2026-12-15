@@ -132,6 +132,7 @@ def test_redaction_and_metrics_only_mode(db, tmp_path):
     tracer.trace(lambda q: {"output": "secret answer", "retrieved_context": ["doc"]})("secret")
     t = load_traces(db)[0]
     assert (t.input, t.output) == ("[redacted]", "[redacted]")
+    assert t.retrieved_context == ("[redacted]",)
 
     metrics_db = tmp_path / "m.sqlite"
     quiet = Tracer(metrics_db, capture_content=False)
@@ -140,6 +141,16 @@ def test_redaction_and_metrics_only_mode(db, tmp_path):
     t = load_traces(metrics_db)[0]
     assert (t.input, t.output, t.retrieved_context) == (None, None, ())
     assert t.input_tokens == 5
+
+
+def test_a_string_only_redactor_also_scrubs_each_passage(db):
+    import re
+
+    email = re.compile(r"\S+@\S+")
+    tracer = Tracer(db, redact=lambda s: email.sub("[email]", s))
+    tracer.trace(lambda q: {"output": "mail a@b.co", "retrieved_context": ["ask c@d.co"]})("hi")
+    t = load_traces(db)[0]
+    assert (t.output, t.retrieved_context) == ("mail [email]", ("ask [email]",))
 
 
 def test_sample_rate(db, monkeypatch):

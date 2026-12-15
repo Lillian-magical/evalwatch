@@ -308,7 +308,7 @@ def answer(question: str) -> dict:  # same return shapes as a target; returned u
     ...
 ```
 
-Each call is stored in a local SQLite file with its input, output, latency, model, tokens, cost, retrieved documents and any exception (re-raised unchanged). `async def` works too. Recording can never break your app: if a trace can't be written, the call still returns and the problem is logged once. Use `redact=` to scrub inputs and outputs before they are stored, `capture_content=False` to keep only timings, tokens, cost and errors, and `sample_rate=0.1` to record one call in ten. Nothing leaves the machine.
+Each call is stored in a local SQLite file with its input, output, latency, model, tokens, cost, retrieved documents and any exception (re-raised unchanged). `async def` works too. Recording can never break your app: if a trace can't be written, the call still returns and the problem is logged once. Use `redact=` to scrub the input, the output and each retrieved passage before they are stored, `capture_content=False` to keep only timings, tokens, cost and errors, and `sample_rate=0.1` to record one call in ten. Nothing leaves the machine.
 
 ```bash
 evalwatch traces summary --since 24h
