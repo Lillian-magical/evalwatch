@@ -28,7 +28,8 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -49,6 +50,7 @@ __all__ = [
     "ScoreReport",
     "Scorer",
     "ScorerSummary",
+    "load_scores",
     "parse_scorer",
     "score",
 ]
@@ -355,6 +357,7 @@ class ScoreReport:
     scorers: tuple[str, ...]
     cases: tuple[CaseScores, ...]
     unmatched: tuple[str, ...] = ()  # case ids in the run that the dataset does not have
+    metadata: dict[str, Any] = field(default_factory=dict)  # e.g. judge usage and cost
 
     def __getitem__(self, case_id: str) -> CaseScores:
         for c in self.cases:
@@ -407,13 +410,21 @@ class ScoreReport:
 
 
 def score(
-    run: RunResult, dataset: Dataset | Sequence[TestCase], scorers: Sequence[Scorer]
+    run: RunResult,
+    dataset: Dataset | Sequence[TestCase],
+    scorers: Sequence[Scorer],
+    *,
+    concurrency: int = 1,
+    metadata: dict[str, Any] | None = None,
 ) -> ScoreReport:
     """Apply every scorer to every case of ``run``, matching cases to the dataset by id.
 
     Dataset cases missing from the run (for example, a run filtered by tag) are left out.
     Run cases missing from the dataset are listed in ``unmatched`` and not scored.
+    ``concurrency`` scores that many cases at once, which matters for LLM judges.
     """
+    if concurrency < 1:
+        raise ValueError("concurrency must be at least 1")
     if not scorers:
         raise ValueError("give at least one scorer")
     names = [s.name for s in scorers]
@@ -421,19 +432,49 @@ def score(
         raise ValueError(f"scorer names must be unique; repeated: {', '.join(dupes)}")
 
     by_id = {c.id: c for c in dataset}
-    cases, unmatched = [], []
+    pairs, unmatched = [], []
     for result in run:
         case = by_id.get(result.case_id)
         if case is None:
             unmatched.append(result.case_id)
-            continue
-        cases.append(CaseScores(case.id, tuple(s(case, result) for s in scorers)))
+        else:
+            pairs.append((case, result))
+
+    def one(pair: tuple[TestCase, CaseResult]) -> CaseScores:
+        case, result = pair
+        return CaseScores(case.id, tuple(s(case, result) for s in scorers))
+
+    if concurrency == 1:
+        cases = [one(p) for p in pairs]
+    else:
+        with ThreadPoolExecutor(max_workers=concurrency) as pool:
+            cases = list(pool.map(one, pairs))
     return ScoreReport(
         dataset=run.dataset,
         run_started_at=run.started_at,
         scorers=tuple(names),
         cases=tuple(cases),
         unmatched=tuple(unmatched),
+        metadata=dict(metadata or {}),
+    )
+
+
+def load_scores(path: str | Path) -> ScoreReport:
+    """Read a report written by :meth:`ScoreReport.save`."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    version = data.get("format_version")
+    if version != SCORES_FORMAT_VERSION:
+        raise ValueError(f"{path}: unsupported scores format version {version!r}")
+    cases = tuple(
+        CaseScores(c["case_id"], tuple(Score(**s) for s in c["scores"])) for c in data["cases"]
+    )
+    return ScoreReport(
+        dataset=data["dataset"],
+        run_started_at=data["run_started_at"],
+        scorers=tuple(data["scorers"]),
+        cases=cases,
+        unmatched=tuple(data.get("unmatched", ())),
+        metadata=dict(data.get("metadata") or {}),
     )
 
 
