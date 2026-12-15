@@ -2,7 +2,9 @@
 
 from importlib.metadata import PackageNotFoundError, version
 
+from evalwatch.agreement import Agreement, agreement, load_labels
 from evalwatch.dataset import Dataset, DatasetError, TestCase, load_dataset
+from evalwatch.judge import JudgeExample, LLMJudge, Rubric, load_rubric
 from evalwatch.llm import (
     AnthropicModel,
     CachedModel,
@@ -22,6 +24,7 @@ from evalwatch.scorers import (
     Regex,
     Score,
     ScoreReport,
+    load_scores,
     score,
 )
 from evalwatch.target import CallableTarget, HttpTarget, Response
@@ -32,6 +35,7 @@ except PackageNotFoundError:  # running from a source tree without an install
     __version__ = "0.0.0"
 
 __all__ = [
+    "Agreement",
     "AnthropicModel",
     "CachedModel",
     "CallableTarget",
@@ -44,6 +48,8 @@ __all__ = [
     "ExactMatch",
     "HttpTarget",
     "JsonValid",
+    "JudgeExample",
+    "LLMJudge",
     "ModelError",
     "ModelPrice",
     "OpenAIModel",
@@ -52,14 +58,19 @@ __all__ = [
     "ReciprocalRank",
     "Regex",
     "Response",
+    "Rubric",
     "RunResult",
     "Score",
     "ScoreReport",
     "TestCase",
     "__version__",
+    "agreement",
     "load_dataset",
+    "load_labels",
     "load_pricing",
+    "load_rubric",
     "load_run",
+    "load_scores",
     "run",
     "score",
 ]
