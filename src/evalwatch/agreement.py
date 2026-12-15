@@ -10,8 +10,13 @@ Accuracy alone flatters a judge when most cases pass, so the result also reports
 * **TPR**: of the cases a human passed, the share the judge passed too;
 * **TNR**: of the cases a human failed, the share the judge failed too. A judge with a
   low TNR waves bad answers through, which is the failure that matters for a quality gate;
+* **balanced accuracy**: the mean of TPR and TNR, which a judge can't game by always
+  saying "pass";
 * **Cohen's kappa**: agreement corrected for chance. Rough reading: above 0.8 strong,
   0.6-0.8 substantial, below 0.4 the judge or the rubric needs work.
+
+TPR and TNR come with 95% Wilson intervals. With fewer than 30 labels of either kind
+the intervals are wide, and the report says so.
 
 Every disagreement is listed, because reading them is how a rubric gets better.
 """
@@ -19,6 +24,7 @@ Every disagreement is listed, because reading them is how a rubric gets better.
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -64,6 +70,20 @@ class Agreement:
         return self.true_neg / negatives if negatives else None
 
     @property
+    def balanced_accuracy(self) -> float | None:
+        if self.tpr is None or self.tnr is None:
+            return None
+        return (self.tpr + self.tnr) / 2
+
+    @property
+    def tpr_interval(self) -> tuple[float, float] | None:
+        return _wilson(self.true_pos, self.true_pos + self.false_neg)
+
+    @property
+    def tnr_interval(self) -> tuple[float, float] | None:
+        return _wilson(self.true_neg, self.true_neg + self.false_pos)
+
+    @property
     def kappa(self) -> float | None:
         """Cohen's kappa; ``None`` when undefined (both raters gave one label only)."""
         n = self.n
@@ -88,6 +108,9 @@ class Agreement:
             "accuracy": self.accuracy,
             "tpr": self.tpr,
             "tnr": self.tnr,
+            "tpr_interval": self.tpr_interval,
+            "tnr_interval": self.tnr_interval,
+            "balanced_accuracy": self.balanced_accuracy,
             "kappa": self.kappa,
             "unlabelled": self.unlabelled,
             "unjudged": self.unjudged,
@@ -101,15 +124,25 @@ class Agreement:
         def pct(v: float | None) -> str:
             return "n/a" if v is None else f"{v:.0%}"
 
+        def interval(ci: tuple[float, float] | None) -> str:
+            return "" if ci is None else f" [{ci[0]:.0%}-{ci[1]:.0%}]"
+
         kappa = "n/a" if self.kappa is None else f"{self.kappa:.2f}"
         lines = [
             f"{self.scorer} vs human labels on {self.n} cases",
-            f"accuracy {pct(self.accuracy)}, TPR {pct(self.tpr)}, TNR {pct(self.tnr)}, "
-            f"kappa {kappa}",
+            f"accuracy {pct(self.accuracy)}, balanced {pct(self.balanced_accuracy)}, kappa {kappa}",
+            f"TPR {pct(self.tpr)}{interval(self.tpr_interval)}, "
+            f"TNR {pct(self.tnr)}{interval(self.tnr_interval)} (95% intervals)",
             "                judge pass  judge fail",
             f"human pass  {self.true_pos:>12}  {self.false_neg:>10}",
             f"human fail  {self.false_pos:>12}  {self.true_neg:>10}",
         ]
+        positives, negatives = self.true_pos + self.false_neg, self.true_neg + self.false_pos
+        if self.n and min(positives, negatives) < 30:
+            lines.append(
+                f"note: {positives} human passes and {negatives} human fails; label at least "
+                "30 of each before relying on these numbers"
+            )
         if self.unlabelled or self.unjudged:
             lines.append(
                 f"not compared: {self.unlabelled} without a label, "
@@ -149,6 +182,17 @@ def agreement(report: ScoreReport, labels: Mapping[str, bool], scorer: str) -> A
         unlabelled=unlabelled,
         unjudged=len(set(labels) - judged),
     )
+
+
+def _wilson(successes: int, total: int, z: float = 1.96) -> tuple[float, float] | None:
+    """95% Wilson score interval for a proportion; sensible even for tiny samples."""
+    if total == 0:
+        return None
+    p = successes / total
+    denom = 1 + z * z / total
+    centre = (p + z * z / (2 * total)) / denom
+    half = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / denom
+    return max(0.0, centre - half), min(1.0, centre + half)
 
 
 def load_labels(path: str | Path) -> dict[str, bool]:
