@@ -185,7 +185,8 @@ class Comparison:
                 )
             notes.append(("note", text))
         for key, (before, after) in self.run_deltas.items():
-            notes.append(("run", f"{key}: {_fmt(key, before)} -> {_fmt(key, after)}"))
+            if _fmt(key, before) != _fmt(key, after):  # hide changes too small to show
+                notes.append(("run", f"{key}: {_fmt(key, before)} -> {_fmt(key, after)}"))
         if self.only_in_baseline:
             notes.append(("warn", f"{len(self.only_in_baseline)} cases only in the baseline"))
         if self.only_in_candidate:

@@ -215,3 +215,9 @@ def test_tiny_sets_say_plainly_that_nothing_can_be_significant():
     text = compare(*flips(4, regress=1, improve=0)).format()
     assert "with 4 paired cases no drop can be statistically significant" in text
     assert "use --gate any" in text
+
+
+def test_run_changes_too_small_to_show_are_hidden():
+    a = report({"a": True}, run={"latency_p50_ms": 0.04, "cost_usd": 0.1})
+    b = report({"a": True}, run={"latency_p50_ms": 0.06, "cost_usd": 0.1})
+    assert "latency" not in compare(a, b).format()
