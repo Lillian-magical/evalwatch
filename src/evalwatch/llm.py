@@ -202,7 +202,7 @@ class CachedModel:
 
     The cache assumes a fixed reply per question. That is the point for re-scoring a saved
     run, but it hides the judge's own randomness: to measure self-consistency, pass
-    ``sample`` to the scorer, which adds the sample number to the key.
+    ``samples`` to the judge, which adds the sample number to the key.
     """
 
     def __init__(self, model: ChatModel, path: str | Path = ".evalwatch/cache.sqlite") -> None:
@@ -222,16 +222,22 @@ class CachedModel:
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path, timeout=30)
 
-    def key(self, system: str, prompt: str, schema: Mapping[str, Any]) -> str:
-        payload = json.dumps(
-            {"model": self.model.name, "system": system, "prompt": prompt, "schema": schema},
-            sort_keys=True,
-            ensure_ascii=False,
-        )
+    def key(self, system: str, prompt: str, schema: Mapping[str, Any], *, sample: int = 0) -> str:
+        request = {"model": self.model.name, "system": system, "prompt": prompt, "schema": schema}
+        if sample:
+            request["sample"] = sample  # sample 0 shares its entry with a plain call
+        payload = json.dumps(request, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
-    def complete(self, system: str, prompt: str, schema: Mapping[str, Any]) -> Completion:
-        key = self.key(system, prompt, schema)
+    def complete(
+        self, system: str, prompt: str, schema: Mapping[str, Any], *, sample: int = 0
+    ) -> Completion:
+        """Return the stored reply, or call the model and store it.
+
+        ``sample`` gives repeated questions their own entries, so asking a judge three
+        times gets three independent replies the first time and the same three afterwards.
+        """
+        key = self.key(system, prompt, schema, sample=sample)
         with self._lock, self._connect() as db:
             row = db.execute("SELECT reply FROM completions WHERE key = ?", (key,)).fetchone()
         if row is not None:
