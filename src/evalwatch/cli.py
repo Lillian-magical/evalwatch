@@ -460,6 +460,9 @@ def _traces(args: argparse.Namespace) -> int:
             )
             print(f"       {row['first']} to {row['last']}")
         return 0
+    if args.sample is not None and args.sample < 1:
+        print("error: --sample must be at least 1", file=sys.stderr)
+        return 2
     if args.sample is not None and args.sample < len(found):
         found = sorted(
             random.Random(args.seed).sample(found, args.sample), key=lambda t: t.started_at

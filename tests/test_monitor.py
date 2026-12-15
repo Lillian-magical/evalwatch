@@ -242,6 +242,7 @@ def test_cli_summary_and_export(db, tmp_path, capsys: pytest.CaptureFixture[str]
     run_file, ds_file = tmp_path / "live.json", tmp_path / "live.jsonl"
     args = ["traces", "export", "--db", str(db), "--run", str(run_file)]
     assert main([*args, "--dataset", str(ds_file), "--sample", "3"]) == 0
+    assert main([*args, "--sample", "-1"]) == 2
     assert len(load_run(run_file)) == 3
     lines = [json.loads(line) for line in ds_file.read_text().splitlines()]
     assert len(lines) == 3 and lines[0]["tags"] == ["support.answer"]
