@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sqlite3
 import sys
 from collections.abc import Sequence
 from dataclasses import asdict
@@ -17,6 +18,7 @@ from evalwatch.dataset import DatasetError, load_dataset
 from evalwatch.groundedness import Groundedness
 from evalwatch.judge import LLMJudge, load_rubric
 from evalwatch.llm import AnthropicModel, CachedModel, ChatModel, OpenAIModel
+from evalwatch.monitor import load_traces, parse_since, summarize, traces_to_dataset, traces_to_run
 from evalwatch.pricing import PricingError, PricingTable, load_pricing
 from evalwatch.report import build_report
 from evalwatch.runner import load_run, run
@@ -185,6 +187,32 @@ def build_parser() -> argparse.ArgumentParser:
     )
     rep.add_argument("--junit", metavar="FILE", help="JUnit XML")
     rep.add_argument("--title", help="report title")
+
+    traces = commands.add_parser(
+        "traces",
+        help="look at production calls recorded with @tracer.trace",
+        description="Summarize or export calls recorded by evalwatch.Tracer.",
+    )
+    traces_cmds = traces.add_subparsers(dest="traces_command", metavar="<action>", required=True)
+    for action, text in (
+        ("summary", "calls, errors, latency p50/p95, tokens and cost per traced function"),
+        ("export", "write traces as a run and a test set, to score them like any run"),
+    ):
+        sub = traces_cmds.add_parser(action, help=text, description=text[0].upper() + text[1:])
+        sub.add_argument(
+            "--db", default=".evalwatch/traces.sqlite", help="trace database (default %(default)s)"
+        )
+        sub.add_argument("--since", help="only traces since 24h, 7d, 30m or an ISO date")
+        sub.add_argument("--name", help="only traces of this function")
+        if action == "export":
+            sub.add_argument("--run", metavar="FILE", required=True, help="run file to write")
+            sub.add_argument(
+                "--dataset", metavar="FILE", help="test set to write (.jsonl), inputs only"
+            )
+            sub.add_argument(
+                "--sample", type=int, metavar="N", help="export a random N traces, for review"
+            )
+            sub.add_argument("--seed", type=int, default=0, help="seed for --sample")
     return parser
 
 
@@ -203,6 +231,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _compare(args)
     if args.command == "report":
         return _report(args)
+    if args.command == "traces":
+        return _traces(args)
     parser.print_help()
     return 0
 
@@ -400,6 +430,47 @@ def _report(args: argparse.Namespace) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(report.to_html(), encoding="utf-8")
         print(f"saved  {out}")
+    return 0
+
+
+def _traces(args: argparse.Namespace) -> int:
+    import random
+
+    try:
+        since = parse_since(args.since) if args.since else None
+        found = load_traces(args.db, since=since, name=args.name)
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not found:
+        print("no traces match", file=sys.stderr)
+        return 1
+    if args.traces_command == "summary":
+        for row in summarize(found):
+            p50, p95, cost = row["latency_p50_ms"], row["latency_p95_ms"], row["cost_usd"]
+            print(
+                f"{row['name']}: {row['calls']} calls, {row['errors']} errors, "
+                + (f"latency p50 {p50:.0f} ms, p95 {p95:.0f} ms, " if p50 is not None else "")
+                + f"tokens in {row['input_tokens']}, out {row['output_tokens']}, "
+                + ("cost n/a" if cost is None else f"cost ${cost:.4f}")
+            )
+            print(f"       {row['first']} to {row['last']}")
+        return 0
+    if args.sample is not None and args.sample < len(found):
+        found = sorted(
+            random.Random(args.seed).sample(found, args.sample), key=lambda t: t.started_at
+        )
+    run_path = traces_to_run(found).save(args.run)
+    print(f"saved  {run_path} ({len(found)} traces)")
+    if args.dataset:
+        dataset = traces_to_dataset(found)
+        out = Path(args.dataset)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with out.open("w", encoding="utf-8") as f:
+            for c in dataset:
+                item = {"id": c.id, "input": c.input, "tags": list(c.tags), "metadata": c.metadata}
+                f.write(json.dumps(item, ensure_ascii=False) + "\n")
+        print(f"saved  {out} ({len(dataset)} cases; add 'expected' to make them golden)")
     return 0
 
 
