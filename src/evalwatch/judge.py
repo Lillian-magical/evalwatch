@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -42,7 +42,7 @@ from evalwatch.dataset import TestCase
 from evalwatch.llm import CachedModel, ChatModel, Completion, ModelError
 from evalwatch.pricing import PricingTable
 from evalwatch.runner import CaseResult
-from evalwatch.scorers import _as_text, _Base
+from evalwatch.scorers import Score, _as_text, _Base
 
 __all__ = ["JudgeExample", "JudgeUsage", "LLMJudge", "Rubric", "load_rubric"]
 
@@ -193,7 +193,8 @@ class LLMJudge(_Base):
     The judge sees the case input, the output, and (unless turned off) the case's
     ``expected`` answer as a reference and its ``context`` passages. With ``samples > 1``
     it asks several times; the value is the share of "pass" verdicts and the case passes
-    when that share reaches ``threshold`` (0.5 by default, a majority).
+    on a strict majority, so an even split fails (judges lean lenient, so a tie is not
+    good enough). Set ``threshold`` to pass at a different share instead.
 
     A judge call that fails (network error, refusal, malformed reply) is reported as a
     skipped case with the error as its reason, never as a pass. ``usage`` keeps totals.
@@ -208,9 +209,10 @@ class LLMJudge(_Base):
         use_expected: bool = True,
         use_context: bool = True,
         samples: int = 1,
-        threshold: float = 0.5,
+        threshold: float | None = None,
     ) -> None:
-        super().__init__(threshold=threshold)
+        super().__init__(threshold=0.5 if threshold is None else threshold)
+        self._strict_majority = threshold is None
         if samples < 1:
             raise ValueError("samples must be at least 1")
         self.rubric = rubric
@@ -245,6 +247,12 @@ class LLMJudge(_Base):
         parts.append("Grade the output against the criteria.")
         return "\n\n".join(parts)
 
+    def __call__(self, case: TestCase, result: CaseResult) -> Score:
+        s = super().__call__(case, result)
+        if self._strict_majority and s.value == 0.5:
+            return replace(s, passed=False)
+        return s
+
     def _ask(self, prompt: str, sample: int) -> Completion:
         if isinstance(self.model, CachedModel):
             return self.model.complete(JUDGE_SYSTEM, prompt, VERDICT_SCHEMA, sample=sample)
@@ -272,7 +280,7 @@ class LLMJudge(_Base):
         passes = sum(1 for ok, _ in verdicts if ok)
         value = passes / len(verdicts)
         # Explain with the reasoning of a sample that agrees with the outcome.
-        outcome = value >= self.threshold
+        outcome = value > 0.5 if self._strict_majority else value >= self.threshold
         reasoning = next((r for ok, r in verdicts if ok == outcome), verdicts[0][1])
         if len(verdicts) > 1:
             reasoning = f"{passes}/{len(verdicts)} samples pass. {reasoning}"
