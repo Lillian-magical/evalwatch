@@ -208,3 +208,9 @@ def test_cli_compare_exit_codes_and_outputs(tmp_path: Path, capsys: pytest.Captu
     assert main(["compare", str(b), str(b)]) == 0
     assert main(["compare", str(b), str(c), "--gate", "max-drop", "--max-drop", "20"]) == 0
     assert main(["compare", str(b), str(tmp_path / "missing.json")]) == 2
+
+
+def test_tiny_sets_say_plainly_that_nothing_can_be_significant():
+    text = compare(*flips(4, regress=1, improve=0)).format()
+    assert "with 4 paired cases no drop can be statistically significant" in text
+    assert "use --gate any" in text

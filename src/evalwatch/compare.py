@@ -171,14 +171,19 @@ class Comparison:
         notes = []
         drop = self.detectable_drop()
         if drop is not None and self.gate == "significant":
-            notes.append(
-                (
-                    "note",
-                    f"with {self.paired_cases} paired cases, a drop needs at least "
-                    f"{self.min_detectable_flips} more regressions than improvements to "
-                    f"count (about {drop:.0%} of the set) at alpha {self.alpha}",
+            n, k = self.paired_cases, self.min_detectable_flips
+            if k > n:
+                text = (
+                    f"with {n} paired cases no drop can be statistically significant (it takes "
+                    f"{k} more regressions than improvements); add cases, or use --gate any "
+                    "for checks that never flip by chance"
                 )
-            )
+            else:
+                text = (
+                    f"with {n} paired cases, a drop needs at least {k} more regressions than "
+                    f"improvements to count (about {drop:.0%} of the set) at alpha {self.alpha}"
+                )
+            notes.append(("note", text))
         for key, (before, after) in self.run_deltas.items():
             notes.append(("run", f"{key}: {_fmt(key, before)} -> {_fmt(key, after)}"))
         if self.only_in_baseline:
