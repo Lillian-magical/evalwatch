@@ -3,6 +3,7 @@
 from importlib.metadata import PackageNotFoundError, version
 
 from evalwatch.agreement import Agreement, agreement, load_labels
+from evalwatch.compare import Comparison, compare
 from evalwatch.dataset import Dataset, DatasetError, TestCase, load_dataset
 from evalwatch.groundedness import Groundedness, LexicalGroundedness
 from evalwatch.judge import JudgeExample, LLMJudge, Rubric, load_rubric
@@ -42,6 +43,7 @@ __all__ = [
     "CallableTarget",
     "CaseResult",
     "ChatModel",
+    "Comparison",
     "Completion",
     "Contains",
     "Dataset",
@@ -68,6 +70,7 @@ __all__ = [
     "TestCase",
     "__version__",
     "agreement",
+    "compare",
     "load_dataset",
     "load_labels",
     "load_pricing",
