@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -51,6 +52,50 @@ def test_validate_reports_failures_and_exits_1(
     assert "ok   " in captured.out
     assert "FAIL " in captured.err
     assert "'id' is required" in captured.err
+
+
+def test_validate_json_ok_is_empty_list(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["validate", "--json", str(EXAMPLES / "support_faq.yaml")]) == 0
+    assert json.loads(capsys.readouterr().out) == []
+
+
+def test_validate_json_reports_problems_and_exits_1(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    bad = tmp_path / "bad.jsonl"
+    bad.write_text('{"input": "x"}\n', encoding="utf-8")
+    assert main(["validate", "--json", str(bad)]) == 1
+    records = json.loads(capsys.readouterr().out)
+    assert len(records) == 1
+    assert records[0]["file"] == str(bad)
+    assert records[0]["line"] == 1
+    assert records[0]["case_id"] is None
+    assert "'id' is required" in records[0]["message"]
+
+
+def test_validate_json_includes_case_id(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    bad = tmp_path / "bad.jsonl"
+    bad.write_text('{"id": "a", "input": "x", "expcted": "y"}\n', encoding="utf-8")
+    assert main(["validate", "--json", str(bad)]) == 1
+    records = json.loads(capsys.readouterr().out)
+    assert records[0]["case_id"] == "a"
+    assert records[0]["line"] == 1
+    assert "unknown field" in records[0]["message"]
+
+
+def test_validate_json_missing_file_has_null_location(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["validate", "--json", str(tmp_path / "nope.jsonl")]) == 1
+    records = json.loads(capsys.readouterr().out)
+    assert records == [
+        {
+            "file": str(tmp_path / "nope.jsonl"),
+            "line": None,
+            "case_id": None,
+            "message": "file not found",
+        }
+    ]
 
 
 def test_run_with_callable_target(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
