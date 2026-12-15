@@ -4,6 +4,7 @@ from importlib.metadata import PackageNotFoundError, version
 
 from evalwatch.agreement import Agreement, agreement, load_labels
 from evalwatch.dataset import Dataset, DatasetError, TestCase, load_dataset
+from evalwatch.groundedness import Groundedness, LexicalGroundedness
 from evalwatch.judge import JudgeExample, LLMJudge, Rubric, load_rubric
 from evalwatch.llm import (
     AnthropicModel,
@@ -46,10 +47,12 @@ __all__ = [
     "Dataset",
     "DatasetError",
     "ExactMatch",
+    "Groundedness",
     "HttpTarget",
     "JsonValid",
     "JudgeExample",
     "LLMJudge",
+    "LexicalGroundedness",
     "ModelError",
     "ModelPrice",
     "OpenAIModel",
