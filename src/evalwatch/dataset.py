@@ -226,7 +226,7 @@ def _validate_case(where: str, item: Any, problems: list[str]) -> TestCase | Non
     if len(problems) > before:
         return None
     return TestCase(
-        id=case_id,
+        id=str(case_id),
         input=item["input"] if isinstance(item["input"], str) else dict(item["input"]),
         expected=dict(expected) if isinstance(expected, Mapping) else expected,
         context=tuple(item.get("context", ())),

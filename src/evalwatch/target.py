@@ -136,7 +136,8 @@ def to_response(value: Any) -> Response:
     if "output" not in value:
         raise TargetError("target returned a mapping without an 'output' key")
 
-    usage = value.get("usage") if isinstance(value.get("usage"), Mapping) else {}
+    raw_usage = value.get("usage")
+    usage: Mapping[str, Any] = raw_usage if isinstance(raw_usage, Mapping) else {}
     input_tokens = _first_int(value, usage, "input_tokens", "prompt_tokens")
     output_tokens = _first_int(value, usage, "output_tokens", "completion_tokens")
     return Response(

@@ -109,9 +109,9 @@ class Report:
             out += ["", f"<details><summary>{len(failures)} failing cases</summary>", ""]
             out += ["| case | scorer | reason |", "|---|---|---|"]
             for c in failures[:max_failures]:
-                for s in c.scores:
-                    if s.passed is False:
-                        out.append(f"| `{c.case_id}` | `{s.scorer}` | {_cell(s.reason)} |")
+                for sc in c.scores:
+                    if sc.passed is False:
+                        out.append(f"| `{c.case_id}` | `{sc.scorer}` | {_cell(sc.reason)} |")
             if len(failures) > max_failures:
                 out.append(f"\n... and {len(failures) - max_failures} more")
             out += ["", "</details>"]

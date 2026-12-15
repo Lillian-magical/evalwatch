@@ -162,13 +162,14 @@ class Groundedness(_Base):
             self.usage.add_error()
             return None, f"judge error: {exc}"
 
+        supported = sum(v.label == "supported" for v in verdicts)
         details = {
             "claims": [vars(v) for v in verdicts],
-            "supported": sum(v.label == "supported" for v in verdicts),
+            "supported": supported,
             "contradicted": sum(v.label == "contradicted" for v in verdicts),
             "not_mentioned": sum(v.label == "not_mentioned" for v in verdicts),
         }
-        return details["supported"] / len(verdicts), _explain(verdicts), details
+        return supported / len(verdicts), _explain(verdicts), details
 
     def _ask(self, system: str, prompt: str, schema: dict[str, Any]) -> Completion:
         completion = self.model.complete(system, prompt, schema)
@@ -199,7 +200,10 @@ class Groundedness(_Base):
             if not isinstance(v, dict) or v.get("label") not in LABELS:
                 raise ModelError(f"verifier returned an invalid verdict: {v!r}")
             label, evidence = v["label"], str(v.get("evidence") or "")
-            passage = v.get("passage") if isinstance(v.get("passage"), int) else 0
+            raw_passage = v.get("passage")
+            passage = 0
+            if isinstance(raw_passage, int) and not isinstance(raw_passage, bool):
+                passage = raw_passage
             downgraded = False
             if label == "supported" and not _quoted_in(evidence, passages, passage):
                 label, downgraded = "not_mentioned", True
