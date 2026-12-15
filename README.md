@@ -14,9 +14,9 @@ You changed a prompt, swapped a model, or re-chunked your documents. Did answers
 | Golden test-set format and `evalwatch validate` | Done |
 | Runner with per-request latency, tokens and cost (`evalwatch run`) | Done |
 | Deterministic scorers: exact, contains, regex, JSON / JSON Schema, recall@k, MRR (`evalwatch score`) | Done |
-| LLM-as-judge scoring | Next |
-| Groundedness / hallucination checks | Planned |
-| Regression gate for CI | Planned |
+| LLM-as-judge scoring with a judge-vs-human agreement check (`evalwatch agreement`) | Done |
+| Claim-level groundedness / hallucination check, plus a free lexical baseline | Done |
+| Regression gate for CI | Next |
 | Reports and production monitoring | Planned |
 | Demo with published results | Planned |
 
@@ -136,7 +136,7 @@ regex:\d+ (business )?days       5        0        80%   0.80
 saved  runs/baseline.scores.json
 ```
 
-Scores are saved as JSON next to the run. Free-text answers like "Yes, within 14 days, if all accessories are included." need a judge rather than string matching; that's the next step. `json-schema` needs `pip install 'evalwatch[jsonschema]'`.
+Scores are saved as JSON next to the run. `json-schema` needs `pip install 'evalwatch[jsonschema]'`.
 
 In Python, scorers take parameters the CLI doesn't expose, such as a pass threshold:
 
@@ -153,15 +153,71 @@ for case_id, s in report.failures():
     print(case_id, s.scorer, s.reason)
 ```
 
+## Judging free-text answers
+
+"Yes, within 14 days, if all accessories are included." and "You can, as long as it's within two weeks and nothing is missing." say the same thing, and no regex will tell you so. An LLM judge can, if you write down what "good" means. A rubric is a short YAML file:
+
+```yaml
+name: correct
+criteria: |
+  The output answers the question with the same facts as the reference answer:
+  numbers, deadlines, conditions and yes/no must all agree. Different wording is fine.
+  Fail if any fact in the reference is missing or contradicted.
+examples:            # optional, labelled by you
+  - output: Yes, opened headphones can be returned.
+    verdict: fail
+    reasoning: Drops the 14-day limit and the accessories condition.
+```
+
+```bash
+pip install 'evalwatch[anthropic]'     # or 'evalwatch[openai]'
+evalwatch score runs/baseline.json golden.yaml \
+    -s judge:examples/rubrics/correct.yaml --judge-model anthropic:claude-sonnet-5-5
+```
+
+How the judge works, and why:
+
+- **Pass or fail, never 1-10.** Binary verdicts are easier to define, to label and to check; judges are poorly calibrated on fine scales.
+- **Reasoning first, verdict last**, and the answer under test is wrapped in tags the judge is told never to take instructions from.
+- **`--judge-samples 3`** asks three times and passes on a strict majority. A tie fails, because judges lean lenient.
+- **Cached.** Replies are stored in `.evalwatch/cache.sqlite`, keyed on the model, the full prompt (rubric included) and the sample number, so re-scoring costs nothing and any rubric edit is a fresh call. `--no-cache` turns it off.
+- **Costed.** Judge tokens and, with `--pricing`, judge cost are printed and saved with the scores.
+- A failed judge call marks the case as skipped with the error, never as a pass.
+
+`--judge-model openai:MODEL --judge-base-url http://localhost:11434/v1` uses any OpenAI-compatible server, such as a local model. Keys come from `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`.
+
+**Check the judge before you trust it.** Label 30 to 100 cases by hand as pass or fail, then:
+
+```bash
+evalwatch agreement runs/baseline.scores.json labels.yaml
+```
+
+It prints every case where you and the judge disagree, with the judge's reasoning, then accuracy, balanced accuracy, Cohen's kappa, and the true positive and true negative rates with 95% intervals. TNR is the number to watch: the share of bad answers the judge catches. With fewer than 30 labels of either kind it warns that the intervals are too wide to rely on. Fix the rubric using the disagreements, then measure again. Measured agreement numbers for a real judge come with the demo.
+
+## Checking answers against the retrieved context
+
+`-s groundedness` checks that the answer only says what the retrieved passages support, claim by claim. Each failing case is listed with the claims that were contradicted or not found in the context.
+
+1. A model splits the answer into short, self-contained claims ("Returns are free within 30 days" is two).
+2. It checks them all at once against the numbered passages your app returned in `retrieved_context`, labelling each **supported**, **contradicted** (a real hallucination) or **not mentioned** (an unsupported leap).
+3. evalwatch then checks in code that every "supported" claim quotes its evidence word for word from the cited passage, and downgrades it if not. Judges lean lenient; this keeps them honest for free.
+
+The score is the share of supported claims; a case passes when all are supported. An answer with no factual claims, such as a refusal, is skipped rather than scored as perfect. Per-claim verdicts are saved in the scores file. Use `groundedness:reference` to check against the test case's own `context` instead.
+
+`-s lexical-groundedness` is a free baseline with no model call: the share of each sentence's content words found in the context. It can't see that "cannot be returned" contradicts "can be returned", so use it as a cheap smoke test, not a hallucination detector.
+
 ## Development
 
 ```bash
 git clone https://github.com/noora-ekramy/evalwatch.git
 cd evalwatch
 uv sync
-uv run pytest
+uv run pytest                 # never calls a paid API
+uv run pytest -m live         # optional: real judge calls, needs a provider key
 uv run evalwatch --version
 ```
+
+evalwatch sends no telemetry. The only network calls are to your app and, if you use a judge, to the model provider you choose.
 
 ## License
 
