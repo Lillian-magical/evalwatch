@@ -49,3 +49,31 @@ def answer(question: str) -> dict:
         "retrieved_ids": hits,
         "retrieved_context": context,
     }
+
+
+# A "cheaper" version, as a pull request might propose: keep only the single best keyword
+# match, checking the broad returns policy first. It answers one question confidently and
+# wrongly, which is what `evalwatch compare` is for:
+#
+#     evalwatch run examples/datasets/support_faq.yaml \
+#         --target examples.support_bot:answer_top1 --out runs/candidate.json
+CHEAP_ORDER = ["policy-returns", "policy-refunds", "policy-shipping", "policy-electronics"]
+
+
+def answer_top1(question: str) -> dict:
+    time.sleep(0.01)
+    q = question.lower()
+    hits = [doc for doc in CHEAP_ORDER if any(w in q for w in KEYWORDS[doc])][:1]
+    context = [POLICIES[d] for d in hits]
+    output = context[0] if context else "Sorry, I can only help with orders, returns and shipping."
+    prompt_words = len(question.split()) + sum(len(c.split()) for c in context) + 40
+    return {
+        "output": output,
+        "model": "example-small",
+        "usage": {
+            "input_tokens": round(prompt_words * 1.3),
+            "output_tokens": round(len(output.split()) * 1.3),
+        },
+        "retrieved_ids": hits,
+        "retrieved_context": context,
+    }
