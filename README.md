@@ -338,6 +338,7 @@ evalwatch fits when you want a pip-installable gate that runs in your CI, keeps 
 - Judges and groundedness are only as good as the model and the rubric. Measure agreement with your own labels before relying on them; the verbatim-evidence check catches some lenient "supported" verdicts, not all.
 - The lexical groundedness baseline can't see negations or swapped numbers.
 - Multi-turn conversations and agent trajectories are scored on the final output only, for now.
+- In async apps, recording a trace is a short synchronous SQLite write on the event loop; use `sample_rate` on very hot paths.
 
 ## Development
 
