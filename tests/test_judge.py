@@ -93,9 +93,45 @@ def test_partial_judge_errors_use_the_remaining_samples():
 
 
 def test_unknown_verdict_counts_as_judge_error():
-    s = LLMJudge(RUBRIC, ScriptedModel("maybe"))(case(), result())
+    judge = LLMJudge(RUBRIC, ScriptedModel("maybe"))
+    s = judge(case(), result())
     assert s.skipped
     assert "'maybe'" in s.reason
+    assert judge.usage.input_tokens == 100  # the unusable answer still cost tokens
+
+
+class CrashingModel:
+    name = "fake:crash"
+
+    def complete(self, system: str, prompt: str, schema: Any) -> Completion:
+        raise ConnectionError("network down")
+
+
+def test_sdk_errors_skip_the_case_instead_of_crashing_the_run():
+    from evalwatch import Dataset, Groundedness
+
+    data = RunResult("ds", "t0", (CaseResult("c1", "x"), CaseResult("c2", "y")))
+    cases = [case(context=["passage"]), case(id="c2", context=["passage"])]
+
+    report = score(
+        data,
+        Dataset("ds", tuple(cases)),
+        [LLMJudge(RUBRIC, CrashingModel()), Groundedness(CrashingModel(), source="reference")],
+        concurrency=2,
+    )
+    judged = [s for c in report.cases for s in c.scores]
+    assert len(judged) == 4
+    assert all(s.skipped and "ConnectionError: network down" in s.reason for s in judged)
+
+
+def test_malformed_reply_is_not_cached(tmp_path):
+    model = ScriptedModel("maybe", "pass")
+    cached = CachedModel(model, tmp_path / "c.sqlite")
+    first = LLMJudge(RUBRIC, cached)(case(), result())
+    second = LLMJudge(RUBRIC, cached)(case(), result())
+    assert first.skipped
+    assert second.passed is True
+    assert len(model.prompts) == 2
 
 
 def test_errored_case_fails_without_calling_the_judge():

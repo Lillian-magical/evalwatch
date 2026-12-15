@@ -33,7 +33,7 @@ from typing import Any
 
 from evalwatch.dataset import TestCase
 from evalwatch.judge import JudgeUsage
-from evalwatch.llm import ChatModel, Completion, ModelError
+from evalwatch.llm import ChatModel, Check, Completion, ModelError, ask
 from evalwatch.runner import CaseResult
 from evalwatch.scorers import _as_text, _Base, _short
 
@@ -159,6 +159,8 @@ class Groundedness(_Base):
                 return None, "answer makes no factual claims"
             verdicts = self._verify(claims, passages)
         except ModelError as exc:
+            if exc.completion is not None:
+                self.usage.add(exc.completion)
             self.usage.add_error()
             return None, f"judge error: {exc}"
 
@@ -171,18 +173,15 @@ class Groundedness(_Base):
         }
         return supported / len(verdicts), _explain(verdicts), details
 
-    def _ask(self, system: str, prompt: str, schema: dict[str, Any]) -> Completion:
-        completion = self.model.complete(system, prompt, schema)
+    def _ask(self, system: str, prompt: str, schema: dict[str, Any], check: Check) -> Completion:
+        completion = ask(self.model, system, prompt, schema, check=check)
         self.usage.add(completion)
         return completion
 
     def _extract(self, question: str, answer: str) -> list[str]:
         prompt = f"<question>\n{question}\n</question>\n\n<answer>\n{answer}\n</answer>"
-        data = self._ask(EXTRACT_SYSTEM, prompt, CLAIMS_SCHEMA).data
-        claims = data.get("claims")
-        if not isinstance(claims, list) or not all(isinstance(c, str) for c in claims):
-            raise ModelError("claim extraction did not return a list of strings")
-        return [c.strip() for c in claims if c.strip()]
+        data = self._ask(EXTRACT_SYSTEM, prompt, CLAIMS_SCHEMA, _check_claims).data
+        return [c.strip() for c in data["claims"] if c.strip()]
 
     def _verify(self, claims: list[str], passages: Sequence[str]) -> list[ClaimVerdict]:
         numbered = "\n".join(
@@ -190,15 +189,19 @@ class Groundedness(_Base):
         )
         listed = "\n".join(f"{i}. {c}" for i, c in enumerate(claims, start=1))
         prompt = f"<context>\n{numbered}\n</context>\n\n<claims>\n{listed}\n</claims>"
-        raw = self._ask(VERIFY_SYSTEM, prompt, VERDICTS_SCHEMA).data.get("verdicts")
-        if not isinstance(raw, list) or len(raw) != len(claims):
-            got = len(raw) if isinstance(raw, list) else "no"
-            raise ModelError(f"verifier returned {got} verdicts for {len(claims)} claims")
 
+        def check(data: dict[str, Any]) -> None:
+            raw = data.get("verdicts")
+            if not isinstance(raw, list) or len(raw) != len(claims):
+                got = len(raw) if isinstance(raw, list) else "no"
+                raise ModelError(f"verifier returned {got} verdicts for {len(claims)} claims")
+            for v in raw:
+                if not isinstance(v, dict) or v.get("label") not in LABELS:
+                    raise ModelError(f"verifier returned an invalid verdict: {v!r}")
+
+        raw = self._ask(VERIFY_SYSTEM, prompt, VERDICTS_SCHEMA, check).data["verdicts"]
         out = []
         for claim, v in zip(claims, raw, strict=True):
-            if not isinstance(v, dict) or v.get("label") not in LABELS:
-                raise ModelError(f"verifier returned an invalid verdict: {v!r}")
             label, evidence = v["label"], str(v.get("evidence") or "")
             raw_passage = v.get("passage")
             passage = 0
@@ -218,6 +221,12 @@ class Groundedness(_Base):
                 )
             )
         return out
+
+
+def _check_claims(data: dict[str, Any]) -> None:
+    claims = data.get("claims")
+    if not isinstance(claims, list) or not all(isinstance(c, str) for c in claims):
+        raise ModelError("claim extraction did not return a list of strings")
 
 
 def _quoted_in(evidence: str, passages: Sequence[str], number: int) -> bool:

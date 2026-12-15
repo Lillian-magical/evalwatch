@@ -117,7 +117,7 @@ def test_openai_sends_strict_json_schema_and_reads_usage():
     model = OpenAIModel("gpt-test", max_tokens=300, client=client)
     out = model.complete("be strict", "grade this", SCHEMA)
 
-    assert out == Completion({"verdict": "fail"}, "gpt-test-2026", 90, 7)
+    assert out == Completion({"verdict": "fail"}, "gpt-test", 90, 7)
     call = client.calls[0]
     assert call["messages"][0] == {"role": "system", "content": "be strict"}
     assert call["response_format"]["json_schema"]["strict"] is True

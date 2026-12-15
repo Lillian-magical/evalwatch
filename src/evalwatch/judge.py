@@ -39,7 +39,7 @@ from typing import Any
 import yaml
 
 from evalwatch.dataset import TestCase
-from evalwatch.llm import CachedModel, ChatModel, Completion, ModelError
+from evalwatch.llm import ChatModel, Completion, ModelError, ask
 from evalwatch.pricing import PricingTable
 from evalwatch.runner import CaseResult
 from evalwatch.scorers import Score, _as_text, _Base
@@ -254,9 +254,9 @@ class LLMJudge(_Base):
         return s
 
     def _ask(self, prompt: str, sample: int) -> Completion:
-        if isinstance(self.model, CachedModel):
-            return self.model.complete(JUDGE_SYSTEM, prompt, VERDICT_SCHEMA, sample=sample)
-        return self.model.complete(JUDGE_SYSTEM, prompt, VERDICT_SCHEMA)
+        return ask(
+            self.model, JUDGE_SYSTEM, prompt, VERDICT_SCHEMA, sample=sample, check=_check_verdict
+        )
 
     def _score(self, case: TestCase, result: CaseResult) -> tuple[float | None, str]:
         prompt = self.build_prompt(case, result)
@@ -265,14 +265,14 @@ class LLMJudge(_Base):
         for sample in range(self.samples):
             try:
                 completion = self._ask(prompt, sample)
-                verdict = completion.data.get("verdict")
-                if verdict not in ("pass", "fail"):
-                    raise ModelError(f"judge returned verdict {verdict!r}")
             except ModelError as exc:
+                if exc.completion is not None:
+                    self.usage.add(exc.completion)  # it answered, unusably: count the tokens
                 self.usage.add_error()
                 errors.append(str(exc))
                 continue
             self.usage.add(completion)
+            verdict = completion.data["verdict"]
             verdicts.append((verdict == "pass", str(completion.data.get("reasoning", "")).strip()))
 
         if not verdicts:
@@ -287,6 +287,11 @@ class LLMJudge(_Base):
         if errors:
             reasoning += f" ({len(errors)} judge errors)"
         return value, reasoning
+
+
+def _check_verdict(data: dict[str, Any]) -> None:
+    if data.get("verdict") not in ("pass", "fail"):
+        raise ModelError(f"judge returned verdict {data.get('verdict')!r}")
 
 
 def _format_expected(expected: str | Sequence[str] | Mapping[str, Any]) -> str:

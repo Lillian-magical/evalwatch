@@ -25,7 +25,7 @@ import hashlib
 import json
 import sqlite3
 import threading
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -37,6 +37,7 @@ __all__ = [
     "Completion",
     "ModelError",
     "OpenAIModel",
+    "ask",
 ]
 
 
@@ -45,7 +46,55 @@ CACHE_VERSION = 1
 
 
 class ModelError(RuntimeError):
-    """The model call failed or returned something that is not the requested JSON."""
+    """The model call failed or returned something that is not the requested JSON.
+
+    ``completion`` is set when the model did answer but the answer was unusable, so the
+    tokens it cost can still be counted.
+    """
+
+    def __init__(self, message: str, *, completion: Completion | None = None) -> None:
+        super().__init__(message)
+        self.completion = completion
+
+
+Check = Callable[[dict[str, Any]], None]
+"""Validates a reply's data; raises ModelError when the reply is unusable."""
+
+
+def ask(
+    model: ChatModel,
+    system: str,
+    prompt: str,
+    schema: Mapping[str, Any],
+    *,
+    sample: int = 0,
+    check: Check | None = None,
+) -> Completion:
+    """Call ``model`` the way scorers should: any failure becomes a ModelError.
+
+    SDK errors (network, rate limits, server errors) and exceptions from custom models are
+    wrapped, so a scorer can record a skipped case instead of crashing the whole run. A
+    reply that fails ``check`` raises ModelError and, with a CachedModel, is not stored.
+    """
+    try:
+        if isinstance(model, CachedModel):
+            return model.complete(system, prompt, schema, sample=sample, check=check)
+        completion = model.complete(system, prompt, schema)
+    except ModelError:
+        raise
+    except Exception as exc:
+        raise ModelError(f"{type(exc).__name__}: {exc}") from exc
+    _check(check, completion)
+    return completion
+
+
+def _check(check: Check | None, completion: Completion) -> None:
+    if check is None:
+        return
+    try:
+        check(completion.data)
+    except ModelError as exc:
+        raise ModelError(str(exc), completion=completion) from None
 
 
 @dataclass(frozen=True)
@@ -190,7 +239,7 @@ class OpenAIModel:
         usage = response.usage
         return Completion(
             data=_parse_json(choice.message.content or "", self.model),
-            model=getattr(response, "model", None) or self.model,
+            model=self.model,  # the requested name, so pricing tables match it
             input_tokens=getattr(usage, "prompt_tokens", None),
             output_tokens=getattr(usage, "completion_tokens", None),
         )
@@ -240,27 +289,43 @@ class CachedModel:
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     def complete(
-        self, system: str, prompt: str, schema: Mapping[str, Any], *, sample: int = 0
+        self,
+        system: str,
+        prompt: str,
+        schema: Mapping[str, Any],
+        *,
+        sample: int = 0,
+        check: Check | None = None,
     ) -> Completion:
         """Return the stored reply, or call the model and store it.
 
         ``sample`` gives repeated questions their own entries, so asking a judge three
         times gets three independent replies the first time and the same three afterwards.
+        A reply that fails ``check`` is never stored, and a stored one that fails it is
+        asked again, so one malformed answer is not replayed forever.
         """
         key = self.key(system, prompt, schema, sample=sample)
         with self._lock, self._connect() as db:
             row = db.execute("SELECT reply FROM completions WHERE key = ?", (key,)).fetchone()
         if row is not None:
             stored = json.loads(row[0])
-            self.hits += 1
-            return Completion(
+            cached = Completion(
                 data=stored["data"],
                 model=stored["model"],
                 input_tokens=stored.get("input_tokens"),
                 output_tokens=stored.get("output_tokens"),
                 cached=True,
             )
+            try:
+                _check(check, cached)
+            except ModelError:
+                pass  # stored before validation existed, or the check changed: ask again
+            else:
+                with self._lock:
+                    self.hits += 1
+                return cached
         completion = self.model.complete(system, prompt, schema)
+        _check(check, completion)
         reply = json.dumps(
             {
                 "data": completion.data,
@@ -275,5 +340,5 @@ class CachedModel:
                 "INSERT OR REPLACE INTO completions (key, model, reply) VALUES (?, ?, ?)",
                 (key, self.model.name, reply),
             )
-        self.misses += 1
+            self.misses += 1
         return completion
