@@ -247,6 +247,8 @@ evalwatch compare evals/baseline.scores.json runs/candidate.scores.json --markdo
 
 Comparing two averages is how eval gates cry wolf: a judge that scores the same answer 0.83 today and 0.78 tomorrow blocks a release that changed nothing. So evalwatch pairs each case with itself. A case that passed in the baseline and fails now is a **regression**, the reverse is an **improvement**, and an exact McNemar test on those flips says whether the change is bigger than chance. It also tells you how small a drop your test set can detect at all.
 
+A check can't pass by disappearing: a case that passed in the baseline and is now skipped (say, retrieval came back empty, or every judge call failed) or missing from the candidate run counts as a regression, and so does a scorer that no longer runs at all, unless you choose the scorers with `-s`.
+
 Pick a gate with `--gate`:
 
 | Gate | Fails when | Use for |

@@ -111,11 +111,46 @@ def test_unchanged_and_improved():
     assert result.scorers[0].status == "improved"
 
 
-def test_skipped_cases_are_not_paired():
+def test_skips_pair_only_when_a_passing_case_is_lost():
+    # a: pass->fail, b: skip->pass (no baseline), c: pass->skip (lost), d: fail->skip
     result = compare(
-        report({"a": True, "b": None, "c": True}), report({"a": False, "b": True, "c": None})
+        report({"a": True, "b": None, "c": True, "d": False}),
+        report({"a": False, "b": True, "c": None, "d": None}),
     )
-    assert result.scorers[0].paired == 1
+    diff = result.scorers[0]
+    assert diff.paired == 2
+    assert [f.case_id for f in diff.regressions] == ["a", "c"]
+    assert diff.regressions[1].after.startswith("now skipped")
+
+
+def test_a_candidate_that_skips_everything_fails_the_gate():
+    base = report({f"c{i}": True for i in range(20)})
+    cand = report({f"c{i}": None for i in range(20)})
+    for gate in ("significant", "any", "max-drop"):
+        assert not compare(base, cand, gate=gate).passed
+
+
+def test_cases_missing_from_the_candidate_count_as_regressions():
+    base = report({f"c{i}": True for i in range(10)})
+    cand = report({"c0": True})
+    result = compare(base, cand, gate="any")
+    assert not result.passed
+    assert len(result.scorers[0].regressions) == 9
+    assert result.scorers[0].regressions[0].after == "missing from the candidate run"
+
+
+def test_a_scorer_missing_from_the_candidate_fails_unless_scorers_are_chosen():
+    base = ScoreReport(
+        "ds",
+        "t0",
+        ("judge:correct", "exact"),
+        (CaseScores("a", (Score("judge:correct", 1.0, True), Score("exact", 1.0, True))),),
+    )
+    cand = report({"a": True})
+    result = compare(base, cand, gate="any")
+    assert not result.passed
+    assert "exact missing from the candidate" in result.headline()
+    assert compare(base, cand, gate="any", scorers=["judge:correct"]).passed
 
 
 def test_case_and_scorer_mismatches_are_reported():

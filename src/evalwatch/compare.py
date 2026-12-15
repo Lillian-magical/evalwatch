@@ -34,7 +34,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from evalwatch.runner import format_ms
-from evalwatch.scorers import ScoreReport
+from evalwatch.scorers import Score, ScoreReport
 
 __all__ = ["GATES", "CaseFlip", "Comparison", "ScorerDiff", "compare", "mcnemar_exact"]
 
@@ -109,10 +109,11 @@ class Comparison:
     only_in_candidate: tuple[str, ...] = ()
     warnings: tuple[str, ...] = ()
     run_deltas: dict[str, tuple[Any, Any]] = field(default_factory=dict)
+    missing_scorers: tuple[str, ...] = ()
 
     @property
     def passed(self) -> bool:
-        return not any(s.failed for s in self.scorers)
+        return not any(s.failed for s in self.scorers) and not self.missing_scorers
 
     @property
     def paired_cases(self) -> int:
@@ -122,10 +123,12 @@ class Comparison:
         regressed = [s for s in self.scorers if s.failed]
         flips = sum(len(s.regressions) for s in self.scorers)
         gains = sum(len(s.improvements) for s in self.scorers)
-        verdict = "FAIL" if regressed else "PASS"
+        verdict = "PASS" if self.passed else "FAIL"
         text = f"{verdict}: {_n(flips, 'regression')}, {_n(gains, 'improvement')}"
-        if regressed:
-            text += " (" + ", ".join(f"{s.scorer} {s.status}" for s in regressed) + ")"
+        reasons = [f"{s.scorer} {s.status}" for s in regressed]
+        reasons += [f"{name} missing from the candidate" for name in self.missing_scorers]
+        if reasons:
+            text += " (" + ", ".join(reasons) + ")"
         return text + f"; gate '{self.gate}'"
 
     def detectable_drop(self) -> float | None:
@@ -287,8 +290,13 @@ def compare(
     if not shared:
         raise ValueError("the two reports have no scorer in common")
     warnings = []
+    # A scorer that ran on the baseline but not on the candidate fails the gate, unless the
+    # caller chose the scorers to compare: a check that silently stops running is not a pass.
+    missing_scorers = tuple(
+        name for name in baseline.scorers if name not in candidate.scorers and scorers is None
+    )
     for name in baseline.scorers:
-        if name not in candidate.scorers:
+        if name not in candidate.scorers and scorers is not None:
             warnings.append(f"scorer {name} is only in the baseline; not compared")
     for name in candidate.scorers:
         if name not in baseline.scorers:
@@ -307,19 +315,32 @@ def compare(
         b_values, c_values = [], []
         down: list[CaseFlip] = []
         up: list[CaseFlip] = []
-        for cid in common:
-            b, c = before[cid][name], after[cid][name]
-            if b.passed is None or c.passed is None:
+        for cid in before:
+            b = before[cid][name]
+            if b.passed is None:
+                continue  # nothing to compare against
+            if cid in after:
+                c = after[cid][name]
+                if c.passed is None:
+                    c = replace(c, reason=f"now skipped: {c.reason}")
+            else:
+                c = Score(name, None, None, "missing from the candidate run")
+            # A case that passed and is now skipped or missing counts as a regression: a
+            # change that stops a check from running (empty retrieval, a failing judge)
+            # must not pass the gate by making the cases disappear. A case that failed and
+            # is now skipped tells us nothing, so it is left out.
+            if c.passed is None and not b.passed:
                 continue
+            c_passed = bool(c.passed)
             paired += 1
             b_pass += b.passed
-            c_pass += c.passed
+            c_pass += c_passed
             if b.value is not None and c.value is not None:
                 b_values.append(b.value)
                 c_values.append(c.value)
-            if b.passed and not c.passed:
+            if b.passed and not c_passed:
                 down.append(CaseFlip(cid, name, b.reason, c.reason))
-            elif c.passed and not b.passed:
+            elif c_passed and not b.passed:
                 up.append(CaseFlip(cid, name, b.reason, c.reason))
         regressions, improvements = len(down), len(up)
         p = mcnemar_exact(regressions, improvements)
@@ -346,6 +367,7 @@ def compare(
         only_in_baseline=tuple(cid for cid in before if cid not in after),
         only_in_candidate=tuple(cid for cid in after if cid not in before),
         warnings=tuple(warnings),
+        missing_scorers=missing_scorers,
         run_deltas=_run_deltas(baseline.metadata.get("run"), candidate.metadata.get("run")),
     )
 
