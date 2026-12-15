@@ -18,6 +18,7 @@ from evalwatch.groundedness import Groundedness
 from evalwatch.judge import LLMJudge, load_rubric
 from evalwatch.llm import AnthropicModel, CachedModel, ChatModel, OpenAIModel
 from evalwatch.pricing import PricingError, PricingTable, load_pricing
+from evalwatch.report import build_report
 from evalwatch.runner import load_run, run
 from evalwatch.scorers import Scorer, load_scores, parse_scorer, score
 from evalwatch.target import CallableTarget, HttpTarget, Target, TargetError, load_callable
@@ -165,6 +166,25 @@ def build_parser() -> argparse.ArgumentParser:
         "--markdown", metavar="FILE", help="also write Markdown, e.g. $GITHUB_STEP_SUMMARY"
     )
     cmp.add_argument("--json", metavar="FILE", help="also write the comparison as JSON")
+
+    rep = commands.add_parser(
+        "report",
+        help="write an HTML, Markdown or JUnit report of a scored run",
+        description=(
+            "Turn a scores file into a single-file HTML report (default), Markdown for a "
+            "job summary, or JUnit XML for CI test views. The run file next to the scores "
+            "file is picked up automatically for outputs and latency."
+        ),
+    )
+    rep.add_argument("scores_file", metavar="SCORES", help="file from `evalwatch score`")
+    rep.add_argument("--dataset", metavar="FILE", help="test set, for inputs, references, tags")
+    rep.add_argument("--run", metavar="FILE", help="run file (default: next to SCORES)")
+    rep.add_argument("--html", metavar="FILE", help="HTML report (default <SCORES>.html)")
+    rep.add_argument(
+        "--markdown", metavar="FILE", help="append Markdown, e.g. $GITHUB_STEP_SUMMARY"
+    )
+    rep.add_argument("--junit", metavar="FILE", help="JUnit XML")
+    rep.add_argument("--title", help="report title")
     return parser
 
 
@@ -181,6 +201,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _agreement(args)
     if args.command == "compare":
         return _compare(args)
+    if args.command == "report":
+        return _report(args)
     parser.print_help()
     return 0
 
@@ -354,6 +376,41 @@ def _compare(args: argparse.Namespace) -> int:
     if args.json:
         Path(args.json).write_text(json.dumps(result.as_dict(), indent=2) + "\n")
     return 0 if result.passed else 1
+
+
+def _report(args: argparse.Namespace) -> int:
+    scores_path = Path(args.scores_file)
+    run_path = Path(args.run) if args.run else _run_next_to(scores_path)
+    try:
+        scores = load_scores(scores_path)
+        run_result = load_run(run_path) if run_path else None
+        dataset = load_dataset(args.dataset) if args.dataset else None
+    except (DatasetError, ValueError, OSError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    report = build_report(scores, run=run_result, dataset=dataset, title=args.title)
+    if args.markdown:
+        with open(args.markdown, "a", encoding="utf-8") as f:
+            f.write(report.to_markdown())
+    if args.junit:
+        Path(args.junit).write_text(report.to_junit(), encoding="utf-8")
+        print(f"saved  {args.junit}")
+    if args.html or not (args.markdown or args.junit):
+        out = Path(args.html) if args.html else scores_path.with_suffix(".html")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(report.to_html(), encoding="utf-8")
+        print(f"saved  {out}")
+    return 0
+
+
+def _run_next_to(scores_path: Path) -> Path | None:
+    """``runs/x.scores.json`` was scored from ``runs/x.json``; use it if it is there."""
+    name = scores_path.name
+    if name.endswith(".scores.json"):
+        candidate = scores_path.with_name(name.removesuffix(".scores.json") + ".json")
+        if candidate.exists():
+            return candidate
+    return None
 
 
 def _make_target(args: argparse.Namespace) -> Target:
