@@ -40,6 +40,10 @@ __all__ = [
 ]
 
 
+#: Bumped when the cache layout or key changes, so old entries are never misread.
+CACHE_VERSION = 1
+
+
 class ModelError(RuntimeError):
     """The model call failed or returned something that is not the requested JSON."""
 
@@ -223,7 +227,13 @@ class CachedModel:
         return sqlite3.connect(self.path, timeout=30)
 
     def key(self, system: str, prompt: str, schema: Mapping[str, Any], *, sample: int = 0) -> str:
-        request = {"model": self.model.name, "system": system, "prompt": prompt, "schema": schema}
+        request = {
+            "v": CACHE_VERSION,
+            "model": self.model.name,
+            "system": system,
+            "prompt": prompt,
+            "schema": schema,
+        }
         if sample:
             request["sample"] = sample  # sample 0 shares its entry with a plain call
         payload = json.dumps(request, sort_keys=True, ensure_ascii=False)
