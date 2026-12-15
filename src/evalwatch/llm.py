@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import threading
 from collections.abc import Callable, Mapping
@@ -189,8 +190,8 @@ class OpenAIModel:
     """OpenAI, or any OpenAI-compatible server, through the official ``openai`` SDK.
 
     Uses Chat Completions with a strict JSON Schema ``response_format``, which most
-    compatible servers (vLLM, Ollama, LiteLLM) also accept. Point ``base_url`` at one to
-    judge with a local model.
+    compatible servers (llama.cpp, Ollama, vLLM, LiteLLM) also accept. Point ``base_url``
+    at one to judge with a free local model; no API key is needed then.
     """
 
     def __init__(
@@ -211,7 +212,13 @@ class OpenAIModel:
                 raise ImportError(
                     "OpenAIModel needs the openai package: pip install 'evalwatch[openai]'"
                 ) from None
-            client = openai.OpenAI(base_url=base_url) if base_url else openai.OpenAI()
+            if base_url:
+                # Local servers (llama.cpp, Ollama, vLLM) need no key, but the SDK insists
+                # on one: use the real key if set, else a placeholder the server ignores.
+                key = os.environ.get("OPENAI_API_KEY") or "not-needed"
+                client = openai.OpenAI(base_url=base_url, api_key=key)
+            else:
+                client = openai.OpenAI()
         self.client = client
 
     def complete(self, system: str, prompt: str, schema: Mapping[str, Any]) -> Completion:

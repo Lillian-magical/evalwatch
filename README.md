@@ -47,7 +47,7 @@ For your own app, write a few cases (below), point `evalwatch run` at your funct
 | Reports: single-file HTML, Markdown, JUnit XML (`evalwatch report`) | Done |
 | Production monitoring: `@tracer.trace` to SQLite, `evalwatch traces summary` / `export` | Done |
 | Demo with published results (deterministic scorers) | Done |
-| Demo results for the LLM judge and groundedness | Not yet run: needs an API key |
+| Demo results for the LLM judge and groundedness, with a free local model | Next |
 | Contributor guide, changelog, issue templates | Done |
 | Release 0.1.0 on PyPI | Next |
 
@@ -215,7 +215,7 @@ How the judge works, and why:
 - **Costed.** Judge tokens and, with `--pricing`, judge cost are printed and saved with the scores.
 - A failed judge call marks the case as skipped with the error, never as a pass.
 
-`--judge-model openai:MODEL --judge-base-url http://localhost:11434/v1` uses any OpenAI-compatible server, such as a local model. Keys come from `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`.
+Judging can be free. `--judge-model openai:MODEL --judge-base-url URL` uses any OpenAI-compatible server, such as a local model under llama.cpp (`llama-server -m model.gguf`, then `--judge-base-url http://127.0.0.1:8080/v1`) or Ollama (`http://localhost:11434/v1`); no API key is needed for a local server. For hosted models, keys come from `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`. Whatever the model, check it against your own labels with `evalwatch agreement` before trusting it: small local models are cheaper and usually less reliable judges.
 
 **Check the judge before you trust it.** Label 30 to 100 cases by hand as pass or fail, then:
 

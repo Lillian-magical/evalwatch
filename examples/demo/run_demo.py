@@ -48,13 +48,18 @@ TITLES = {"main": "Help bot: main branch", "pr": "Help bot: pull request"}
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--judge-model", help="anthropic:MODEL or openai:MODEL (optional)")
+    parser.add_argument(
+        "--judge-base-url", help="OpenAI-compatible server for openai:MODEL, e.g. a local model"
+    )
     args = parser.parse_args()
 
     dataset = load_dataset(DEMO / "golden.yaml")
     OUT.mkdir(exist_ok=True)
     scorers = [RecallAtK(3), ReciprocalRank(), Contains(mode="any")]
     if args.judge_model:
-        model = CachedModel(_model(args.judge_model), ROOT / ".evalwatch" / "cache.sqlite")
+        model = CachedModel(
+            _model(args.judge_model, args.judge_base_url), ROOT / ".evalwatch" / "cache.sqlite"
+        )
         scorers += [
             LLMJudge(load_rubric(ROOT / "examples" / "rubrics" / "correct.yaml"), model),
             Groundedness(model),
@@ -81,7 +86,7 @@ def main() -> int:
     return 0
 
 
-def _model(spec: str):  # type: ignore[no-untyped-def]
+def _model(spec: str, base_url: str | None = None):  # type: ignore[no-untyped-def]
     provider, _, name = spec.partition(":")
     if provider == "anthropic":
         from evalwatch import AnthropicModel
@@ -90,7 +95,7 @@ def _model(spec: str):  # type: ignore[no-untyped-def]
     if provider == "openai":
         from evalwatch import OpenAIModel
 
-        return OpenAIModel(name)
+        return OpenAIModel(name, base_url=base_url)
     raise SystemExit(f"unknown provider {provider!r}")
 
 

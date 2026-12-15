@@ -216,3 +216,10 @@ def test_cache_is_safe_across_threads(tmp_path):
     with_cache = [model.complete("s", f"p{i}", SCHEMA) for i in range(5)]
     assert all(c.cached for c in with_cache)
     assert json.loads(json.dumps(with_cache[0].data))["verdict"] == "pass"
+
+
+def test_openai_compatible_local_server_needs_no_key(monkeypatch):
+    pytest.importorskip("openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    model = OpenAIModel("local", base_url="http://127.0.0.1:8080/v1")
+    assert model.client.api_key == "not-needed"
