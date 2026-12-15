@@ -15,6 +15,7 @@ from evalwatch.llm import (
     ModelError,
     OpenAIModel,
 )
+from evalwatch.monitor import Trace, Tracer, load_traces, traces_to_dataset, traces_to_run
 from evalwatch.pricing import ModelPrice, PricingTable, load_pricing
 from evalwatch.report import Report, build_report
 from evalwatch.runner import CaseResult, RunResult, load_run, run
@@ -70,6 +71,8 @@ __all__ = [
     "Score",
     "ScoreReport",
     "TestCase",
+    "Trace",
+    "Tracer",
     "__version__",
     "agreement",
     "build_report",
@@ -80,6 +83,9 @@ __all__ = [
     "load_rubric",
     "load_run",
     "load_scores",
+    "load_traces",
     "run",
     "score",
+    "traces_to_dataset",
+    "traces_to_run",
 ]
