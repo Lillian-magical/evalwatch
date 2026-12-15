@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sqlite3
 import sys
 from collections.abc import Sequence
@@ -40,6 +41,11 @@ def build_parser() -> argparse.ArgumentParser:
         description="Check that test-set files are well formed. Exits 1 if any file has problems.",
     )
     validate.add_argument("paths", nargs="+", metavar="FILE", help=".jsonl, .json, .yaml or .yml")
+    validate.add_argument(
+        "--json",
+        action="store_true",
+        help="print problems as a JSON list instead of text",
+    )
 
     run_cmd = commands.add_parser(
         "run",
@@ -220,7 +226,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "validate":
-        return _validate(args.paths)
+        return _validate(args.paths, as_json=args.json)
     if args.command == "run":
         return _run(args)
     if args.command == "score":
@@ -237,18 +243,50 @@ def main(argv: Sequence[str] | None = None) -> int:
     return 0
 
 
-def _validate(paths: Sequence[str]) -> int:
+_PROBLEM_RE = re.compile(
+    r"^(?:line (?P<line>\d+)|case (?P<case>\d+)|top level)"
+    r"(?: \(id=(?P<case_id>.*?)\))?: (?P<message>.*)$"
+)
+
+
+def _problem_record(path: str, problem: str) -> dict[str, object]:
+    """Split one ``DatasetError.problems`` entry into fields tools can parse.
+
+    Problems without a known location (e.g. ``file not found``) keep the whole text
+    in ``message`` and use ``None`` for the location fields.
+    """
+    match = _PROBLEM_RE.match(problem)
+    if match is None:
+        return {"file": path, "line": None, "case_id": None, "message": problem}
+    raw_id = match.group("case_id")
+    return {
+        "file": path,
+        "line": int(match.group("line")) if match.group("line") else None,
+        "case_id": raw_id.strip("'\"") if raw_id is not None else None,
+        "message": match.group("message"),
+    }
+
+
+def _validate(paths: Sequence[str], *, as_json: bool = False) -> int:
     failed = 0
+    problems: list[dict[str, object]] = []
     for path in paths:
         try:
             dataset = load_dataset(path)
         except DatasetError as exc:
             failed += 1
-            print(f"FAIL {exc}", file=sys.stderr)
+            if as_json:
+                problems.extend(_problem_record(path, p) for p in exc.problems)
+            else:
+                print(f"FAIL {exc}", file=sys.stderr)
+            continue
+        if as_json:
             continue
         tags = ", ".join(f"{t} ({n})" for t, n in sorted(dataset.tag_counts().items()))
         summary = f"ok   {path}: {len(dataset)} cases"
         print(f"{summary}; tags: {tags}" if tags else summary)
+    if as_json:
+        print(json.dumps(problems, indent=2))
     return 1 if failed else 0
 
 
