@@ -11,6 +11,7 @@ from pathlib import Path
 from evalwatch import __version__
 from evalwatch.agreement import agreement, load_labels
 from evalwatch.dataset import DatasetError, load_dataset
+from evalwatch.groundedness import Groundedness
 from evalwatch.judge import LLMJudge, load_rubric
 from evalwatch.llm import AnthropicModel, CachedModel, ChatModel, OpenAIModel
 from evalwatch.pricing import PricingError, PricingTable, load_pricing
@@ -82,13 +83,14 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="SPEC",
         help=(
             "exact, contains, contains-any, regex:PATTERN, json, json-schema:FILE, "
-            "recall@K, mrr, mrr@K, judge:RUBRIC_FILE (repeatable)"
+            "recall@K, mrr, mrr@K, lexical-groundedness, judge:RUBRIC_FILE, "
+            "groundedness, groundedness:reference (repeatable)"
         ),
     )
     score_cmd.add_argument(
         "--out", metavar="FILE", help="where to save scores (default <RUN>.scores.json)"
     )
-    judge = score_cmd.add_argument_group("LLM judge (for judge:RUBRIC_FILE scorers)")
+    judge = score_cmd.add_argument_group("model-graded scorers (judge:RUBRIC_FILE, groundedness)")
     judge.add_argument(
         "--judge-model",
         metavar="PROVIDER:MODEL",
@@ -207,9 +209,14 @@ def _score(args: argparse.Namespace) -> int:
                         samples=args.judge_samples,
                     )
                 )
+            elif spec in ("groundedness", "groundedness:reference", "groundedness:retrieved"):
+                judge_model = judge_model or _judge_model(args)
+                source = spec.partition(":")[2] or "retrieved"
+                name = "groundedness" if source == "retrieved" else spec
+                scorers.append(Groundedness(judge_model, source=source, name=name))
             else:
                 scorers.append(parse_scorer(spec))
-        judges = [s for s in scorers if isinstance(s, LLMJudge)]
+        judges = [s for s in scorers if isinstance(s, LLMJudge | Groundedness)]
         report = score(run_result, dataset, scorers, concurrency=args.concurrency)
     except (DatasetError, PricingError, ValueError, ImportError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -220,7 +227,7 @@ def _score(args: argparse.Namespace) -> int:
     for j in judges:
         report.metadata.setdefault("judges", {})[j.name] = {
             "model": j.model.name,
-            "samples": j.samples,
+            "samples": getattr(j, "samples", 1),
             **j.usage.as_dict(),
             "cost_usd": j.usage.cost(pricing) if pricing else None,
         }
@@ -244,8 +251,8 @@ def _judge_model(args: argparse.Namespace) -> ChatModel:
     spec = args.judge_model
     if not spec:
         raise ValueError(
-            "judge scorers need a model: pass --judge-model anthropic:MODEL or openai:MODEL, "
-            "or set EVALWATCH_JUDGE_MODEL"
+            "judge and groundedness scorers need a model: pass --judge-model "
+            "anthropic:MODEL or openai:MODEL, or set EVALWATCH_JUDGE_MODEL"
         )
     provider, sep, name = spec.partition(":")
     if not sep or not name:

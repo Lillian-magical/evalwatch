@@ -192,7 +192,7 @@ def test_judge_without_model_exits_2(
         ]
     )
     assert code == 2
-    assert "judge scorers need a model" in capsys.readouterr().err
+    assert "scorers need a model" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
@@ -226,3 +226,39 @@ def test_agreement_needs_a_judge(
     capsys.readouterr()
     assert main(["agreement", str(scores), str(ROOT / "labels.example.yaml")]) == 2
     assert "no judge" in capsys.readouterr().err
+
+
+def test_groundedness_and_lexical_baseline_from_the_cli(
+    example_run: Path, capsys: pytest.CaptureFixture[str], monkeypatch
+) -> None:
+    from evalwatch.groundedness import EXTRACT_SYSTEM
+
+    class Grounded:
+        name = "fake:grounded"
+
+        def complete(self, system, prompt, schema):
+            from evalwatch import Completion
+
+            if system == EXTRACT_SYSTEM:
+                return Completion({"claims": ["one claim"]}, "m")
+            verdict = {"reasoning": "r", "label": "not_mentioned", "evidence": "", "passage": 0}
+            return Completion({"verdicts": [verdict]}, "m")
+
+    monkeypatch.setattr("evalwatch.cli._judge_model", lambda args: Grounded())
+    capsys.readouterr()
+    code = main(
+        [
+            "score",
+            str(example_run),
+            str(ROOT / "datasets" / "support_faq.yaml"),
+            "-s",
+            "groundedness",
+            "-s",
+            "lexical-groundedness",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "fail   groundedness  return-window: 0/1 claims supported" in out
+    assert "lexical-groundedness" in out
+    assert "judge  groundedness: 8 calls" in out  # 4 cases with context x 2 calls
