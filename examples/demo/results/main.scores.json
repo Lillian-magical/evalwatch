@@ -1,0 +1,1351 @@
+{
+  "format_version": 1,
+  "dataset": "cedar-trail-help",
+  "run_started_at": "2026-12-15T05:54:38+00:00",
+  "scorers": [
+    "recall@3",
+    "mrr",
+    "contains-any"
+  ],
+  "cases": [
+    {
+      "case_id": "q01",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-window)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q02",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing returns-window",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q03",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-window)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q04",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing returns-used-gear",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q05",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-used-gear)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q06",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-final-sale)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q07",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (returns-final-sale)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q08",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (refund-timing)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q09",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing refund-timing",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q10",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (refund-timing)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q11",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (exchanges)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q12",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.3333333333333333,
+          "passed": false,
+          "reason": "first relevant at rank 3 (exchanges)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q13",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-domestic)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q14",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing shipping-domestic",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 2 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q15",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-domestic)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q16",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing shipping-domestic",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q17",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-international)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q18",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing shipping-international",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q19",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-international)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q20",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-international)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q21",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (order-tracking)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q22",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (order-tracking)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q23",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (order-tracking)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q24",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (order-changes)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q25",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (order-changes)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q26",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (price-match)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q27",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (price-match)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q28",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (warranty-general)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q29",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (warranty-general)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q30",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (warranty-general)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q31",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (repairs)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q32",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing repairs",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 2 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q33",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (repairs)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q34",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (trail-club)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q35",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (trail-club)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q36",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.3333333333333333,
+          "passed": false,
+          "reason": "first relevant at rank 3 (trail-club)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q37",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (gift-cards)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q38",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (gift-cards)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q39",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (rentals)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q40",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (rentals)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q41",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (tent-care)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q42",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing tent-care",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q43",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (down-care)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q44",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (down-care)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q45",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (boot-fit)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q46",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (sleeping-bag-ratings)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q47",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (stove-fuel)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q48",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (store-hours)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q49",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (pickup-in-store)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q50",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (payment-methods)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        }
+      ]
+    }
+  ],
+  "unmatched": [],
+  "metadata": {
+    "run": {
+      "cases": 50,
+      "errors": 0,
+      "latency_p50_ms": 0.05925004370510578,
+      "latency_p95_ms": 0.08233310654759407,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "unpriced_cases": 50
+    }
+  },
+  "summary": [
+    {
+      "scorer": "recall@3",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 42,
+      "mean": 0.84,
+      "pass_rate": 0.84
+    },
+    {
+      "scorer": "mrr",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 37,
+      "mean": 0.7833333333333333,
+      "pass_rate": 0.74
+    },
+    {
+      "scorer": "contains-any",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 26,
+      "mean": 0.52,
+      "pass_rate": 0.52
+    }
+  ]
+}

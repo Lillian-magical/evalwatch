@@ -1,0 +1,1020 @@
+{
+  "format_version": 1,
+  "dataset": "cedar-trail-help",
+  "started_at": "2026-12-15T05:54:38+00:00",
+  "results": [
+    {
+      "case_id": "q01",
+      "output": "You can return most items within 60 days of delivery for a full refund.",
+      "latency_ms": 0.912124989554286,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-window",
+        "returns-final-sale"
+      ],
+      "retrieved_context": [
+        "You can return most items within 60 days of delivery for a full refund. Items must be unused, with original tags attached.",
+        "Items marked Final Sale cannot be returned or exchanged. This includes clearance items with a price ending in .97, gift cards, and opened fuel canisters.",
+        "Start a return from the Orders page in your account. Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q02",
+      "output": "Final sale items can still be repaired under warranty.",
+      "latency_ms": 0.0783340074121952,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-final-sale",
+        "down-care",
+        "price-match"
+      ],
+      "retrieved_context": [
+        "Final sale items can still be repaired under warranty.",
+        "Drying can take up to three hours; the down must be completely dry before storage.",
+        "We match the price of an identical item sold new by a major retailer within 14 days of your purchase. Send us a link to the lower price and we refund the difference to your original payment method."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q03",
+      "output": "Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
+      "latency_ms": 0.06766710430383682,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-window",
+        "gift-cards",
+        "exchanges"
+      ],
+      "retrieved_context": [
+        "Start a return from the Orders page in your account. Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
+        "A lost gift card can be replaced only if you have the original receipt or the card number.",
+        "Exchanges for a different size or color of the same item are free, including shipping both ways. If the new size costs more, you pay the difference; if it costs less, we refund the difference."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q04",
+      "output": "Most hiking boots need 10 to 20 miles of walking to break in.",
+      "latency_ms": 0.08841697126626968,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "boot-fit",
+        "repairs",
+        "store-hours"
+      ],
+      "retrieved_context": [
+        "Most hiking boots need 10 to 20 miles of walking to break in.",
+        "Other repairs are quoted before any work starts and typically cost between 15 and 60 dollars. Repairs take 2 to 4 weeks, not including shipping.",
+        "Our stores are open Monday to Saturday from 9 am to 8 pm, and on Sunday from 11 am to 6 pm. Hours on public holidays are posted on each store's page two weeks in advance."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q05",
+      "output": "Gear damaged by misuse, such as a tent burned by a stove, is not covered.",
+      "latency_ms": 0.05516689270734787,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-used-gear",
+        "stove-fuel"
+      ],
+      "retrieved_context": [
+        "Gear damaged by misuse, such as a tent burned by a stove, is not covered.",
+        "Never use a stove inside a closed tent: it can cause carbon monoxide poisoning.",
+        "Canister stoves use isobutane-propane fuel canisters, which lose pressure in cold weather below about minus 5 degrees Celsius. Liquid fuel stoves burn white gas and work well in the cold."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q06",
+      "output": "This includes clearance items with a price ending in .97, gift cards, and opened fuel canisters.",
+      "latency_ms": 0.07275003008544445,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-final-sale",
+        "price-match",
+        "returns-window"
+      ],
+      "retrieved_context": [
+        "Items marked Final Sale cannot be returned or exchanged. This includes clearance items with a price ending in .97, gift cards, and opened fuel canisters.",
+        "We match the price of an identical item sold new by a major retailer within 14 days of your purchase. Send us a link to the lower price and we refund the difference to your original payment method.",
+        "You can return most items within 60 days of delivery for a full refund. Items must be unused, with original tags attached."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q07",
+      "output": "Canister stoves use isobutane-propane fuel canisters, which lose pressure in cold weather below about minus 5 degrees Celsius.",
+      "latency_ms": 0.08233310654759407,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "stove-fuel",
+        "returns-final-sale",
+        "store-hours"
+      ],
+      "retrieved_context": [
+        "Canister stoves use isobutane-propane fuel canisters, which lose pressure in cold weather below about minus 5 degrees Celsius. Liquid fuel stoves burn white gas and work well in the cold.",
+        "Items marked Final Sale cannot be returned or exchanged. This includes clearance items with a price ending in .97, gift cards, and opened fuel canisters.",
+        "Our stores are open Monday to Saturday from 9 am to 8 pm, and on Sunday from 11 am to 6 pm. Hours on public holidays are posted on each store's page two weeks in advance."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q08",
+      "output": "Refunds are issued to the original payment method within 7 business days after the warehouse receives your return.",
+      "latency_ms": 0.05475012585520744,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "refund-timing",
+        "trail-club"
+      ],
+      "retrieved_context": [
+        "Refunds are issued to the original payment method within 7 business days after the warehouse receives your return. Your bank may take another 3 to 5 days to show it.",
+        "Store credit refunds appear in your account immediately.",
+        "Members also get free return shipping and early access to sales. Points expire after 24 months without a purchase."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q09",
+      "output": "Final sale items can still be repaired under warranty.",
+      "latency_ms": 0.07779104635119438,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-final-sale",
+        "order-tracking",
+        "repairs"
+      ],
+      "retrieved_context": [
+        "Final sale items can still be repaired under warranty.",
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday.",
+        "Other repairs are quoted before any work starts and typically cost between 15 and 60 dollars. Repairs take 2 to 4 weeks, not including shipping."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q10",
+      "output": "Store credit refunds appear in your account immediately.",
+      "latency_ms": 0.04645809531211853,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "refund-timing",
+        "pickup-in-store",
+        "stove-fuel"
+      ],
+      "retrieved_context": [
+        "Store credit refunds appear in your account immediately.",
+        "Choose Pick Up In Store at checkout and your order is free of shipping charges. We email you when it is ready, usually within 4 hours.",
+        "Never use a stove inside a closed tent: it can cause carbon monoxide poisoning."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q11",
+      "output": "Exchanges for a different size or color of the same item are free, including shipping both ways.",
+      "latency_ms": 0.05083298310637474,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "exchanges",
+        "boot-fit"
+      ],
+      "retrieved_context": [
+        "Exchanges for a different size or color of the same item are free, including shipping both ways. If the new size costs more, you pay the difference; if it costs less, we refund the difference.",
+        "Exchanges must be started within 60 days of delivery.",
+        "Most hiking boots need 10 to 20 miles of walking to break in."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q12",
+      "output": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+      "latency_ms": 0.07312488742172718,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "rentals",
+        "order-changes",
+        "exchanges"
+      ],
+      "retrieved_context": [
+        "Our larger stores rent tents, sleeping bags, backpacks and snowshoes. Rentals are priced per day, with a weekend rate covering Friday to Monday.",
+        "You can change or cancel an order within 1 hour of placing it, from the Orders page. After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+        "Exchanges for a different size or color of the same item are free, including shipping both ways. If the new size costs more, you pay the difference; if it costs less, we refund the difference."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q13",
+      "output": "Standard shipping takes 3 to 6 business days and is free on orders over 75 dollars.",
+      "latency_ms": 0.06266613490879536,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "shipping-domestic",
+        "shipping-international",
+        "repairs"
+      ],
+      "retrieved_context": [
+        "Standard shipping takes 3 to 6 business days and is free on orders over 75 dollars. Below that, standard shipping costs 7 dollars.",
+        "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates. International orders take 7 to 14 business days.",
+        "Other repairs are quoted before any work starts and typically cost between 15 and 60 dollars. Repairs take 2 to 4 weeks, not including shipping."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q14",
+      "output": "We accept credit and debit cards, PayPal, Apple Pay, Google Pay and gift cards.",
+      "latency_ms": 0.0613329466432333,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "payment-methods",
+        "returns-window"
+      ],
+      "retrieved_context": [
+        "We accept credit and debit cards, PayPal, Apple Pay, Google Pay and gift cards. Orders over 150 dollars can be split into 4 interest-free payments.",
+        "Start a return from the Orders page in your account. Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
+        "We do not accept cash on delivery or cheques."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q15",
+      "output": "Express shipping takes 1 to 2 business days and costs 18 dollars on any order.",
+      "latency_ms": 0.05795806646347046,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "shipping-domestic",
+        "exchanges"
+      ],
+      "retrieved_context": [
+        "Express shipping takes 1 to 2 business days and costs 18 dollars on any order.",
+        "Standard shipping takes 3 to 6 business days and is free on orders over 75 dollars. Below that, standard shipping costs 7 dollars.",
+        "Exchanges for a different size or color of the same item are free, including shipping both ways. If the new size costs more, you pay the difference; if it costs less, we refund the difference."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q16",
+      "output": "After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+      "latency_ms": 0.07120799273252487,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "order-changes",
+        "order-tracking",
+        "pickup-in-store"
+      ],
+      "retrieved_context": [
+        "You can change or cancel an order within 1 hour of placing it, from the Orders page. After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q17",
+      "output": "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates.",
+      "latency_ms": 0.03837491385638714,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "shipping-international",
+        "order-tracking"
+      ],
+      "retrieved_context": [
+        "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates. International orders take 7 to 14 business days.",
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q18",
+      "output": "After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+      "latency_ms": 0.06341608241200447,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "order-changes",
+        "returns-window",
+        "pickup-in-store"
+      ],
+      "retrieved_context": [
+        "You can change or cancel an order within 1 hour of placing it, from the Orders page. After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+        "Start a return from the Orders page in your account. Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q19",
+      "output": "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates.",
+      "latency_ms": 0.05149981006979942,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "shipping-international",
+        "price-match"
+      ],
+      "retrieved_context": [
+        "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates. International orders take 7 to 14 business days.",
+        "We match the price of an identical item sold new by a major retailer within 14 days of your purchase. Send us a link to the lower price and we refund the difference to your original payment method."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q20",
+      "output": "International orders take 7 to 14 business days.",
+      "latency_ms": 0.04900014027953148,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "shipping-international",
+        "pickup-in-store"
+      ],
+      "retrieved_context": [
+        "We ship to Canada, the United Kingdom, the European Union, Egypt, Saudi Arabia and the United Arab Emirates. International orders take 7 to 14 business days.",
+        "Import duties and taxes are paid by the customer on delivery. Fuel canisters and knives cannot be shipped internationally.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q21",
+      "output": "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays.",
+      "latency_ms": 0.05337502807378769,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "order-tracking",
+        "account-security"
+      ],
+      "retrieved_context": [
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday.",
+        "If tracking has not updated for 5 days, contact support and we will open a carrier investigation.",
+        "To reset your password, use the Forgot Password link on the sign-in page; the reset link is valid for 30 minutes. Support staff will never ask for your password."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q22",
+      "output": "Orders placed after 2 pm on Friday ship on Monday.",
+      "latency_ms": 0.06583309732377529,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "order-tracking",
+        "rentals",
+        "pickup-in-store"
+      ],
+      "retrieved_context": [
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday.",
+        "Our larger stores rent tents, sleeping bags, backpacks and snowshoes. Rentals are priced per day, with a weekend rate covering Friday to Monday.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q23",
+      "output": "You should be able to slide one finger behind your heel when your toes touch the front.",
+      "latency_ms": 0.07062498480081558,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "boot-fit",
+        "order-tracking",
+        "exchanges"
+      ],
+      "retrieved_context": [
+        "Try boots on in the afternoon, when your feet are slightly swollen, and wear the socks you will hike in. You should be able to slide one finger behind your heel when your toes touch the front.",
+        "If tracking has not updated for 5 days, contact support and we will open a carrier investigation.",
+        "Exchanges for a different size or color of the same item are free, including shipping both ways. If the new size costs more, you pay the difference; if it costs less, we refund the difference."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q24",
+      "output": "You can change or cancel an order within 1 hour of placing it, from the Orders page.",
+      "latency_ms": 0.04820781759917736,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "order-changes",
+        "pickup-in-store",
+        "order-tracking"
+      ],
+      "retrieved_context": [
+        "You can change or cancel an order within 1 hour of placing it, from the Orders page. After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded.",
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q25",
+      "output": "You can change or cancel an order within 1 hour of placing it, from the Orders page.",
+      "latency_ms": 0.0642088707536459,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "order-changes",
+        "order-tracking",
+        "pickup-in-store"
+      ],
+      "retrieved_context": [
+        "You can change or cancel an order within 1 hour of placing it, from the Orders page. After that the order is being packed and cannot be changed; you can return it once it arrives instead.",
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q26",
+      "output": "We match the price of an identical item sold new by a major retailer within 14 days of your purchase.",
+      "latency_ms": 0.047582900151610374,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "price-match",
+        "returns-final-sale"
+      ],
+      "retrieved_context": [
+        "We do not match marketplace sellers, auctions or coupon prices.",
+        "We match the price of an identical item sold new by a major retailer within 14 days of your purchase. Send us a link to the lower price and we refund the difference to your original payment method.",
+        "Items marked Final Sale cannot be returned or exchanged. This includes clearance items with a price ending in .97, gift cards, and opened fuel canisters."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q27",
+      "output": "If the new size costs more, you pay the difference; if it costs less, we refund the difference.",
+      "latency_ms": 0.06970902904868126,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "exchanges",
+        "price-match"
+      ],
+      "retrieved_context": [
+        "Exchanges for a different size or color of the same item are free, including shipping both ways. If the new size costs more, you pay the difference; if it costs less, we refund the difference.",
+        "We do not match marketplace sellers, auctions or coupon prices.",
+        "We match the price of an identical item sold new by a major retailer within 14 days of your purchase. Send us a link to the lower price and we refund the difference to your original payment method."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q28",
+      "output": "The warranty does not cover normal wear, accidents or misuse.",
+      "latency_ms": 0.039207981899380684,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "warranty-general",
+        "returns-final-sale"
+      ],
+      "retrieved_context": [
+        "The warranty does not cover normal wear, accidents or misuse.",
+        "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship. Products from other brands are covered by their manufacturer's warranty.",
+        "Final sale items can still be repaired under warranty."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q29",
+      "output": "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship.",
+      "latency_ms": 0.05887518636882305,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "warranty-general",
+        "trail-club"
+      ],
+      "retrieved_context": [
+        "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship. Products from other brands are covered by their manufacturer's warranty.",
+        "Trail Club is our free membership program. Members earn 1 point per dollar spent, and every 100 points becomes a 5 dollar reward.",
+        "Members also get free return shipping and early access to sales. Points expire after 24 months without a purchase."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q30",
+      "output": "Products from other brands are covered by their manufacturer's warranty.",
+      "latency_ms": 0.06250012665987015,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "warranty-general",
+        "refund-timing"
+      ],
+      "retrieved_context": [
+        "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship. Products from other brands are covered by their manufacturer's warranty.",
+        "Refunds are issued to the original payment method within 7 business days after the warehouse receives your return. Your bank may take another 3 to 5 days to show it.",
+        "The warranty does not cover normal wear, accidents or misuse."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q31",
+      "output": "We repair zippers, seams and tent poles at our repair center.",
+      "latency_ms": 0.04437495954334736,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "repairs",
+        "returns-final-sale"
+      ],
+      "retrieved_context": [
+        "We repair zippers, seams and tent poles at our repair center. Repairs under warranty are free.",
+        "Other repairs are quoted before any work starts and typically cost between 15 and 60 dollars. Repairs take 2 to 4 weeks, not including shipping.",
+        "Final sale items can still be repaired under warranty."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q32",
+      "output": "Always dry your tent completely before storing it, to prevent mildew.",
+      "latency_ms": 0.052165938541293144,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "tent-care",
+        "down-care"
+      ],
+      "retrieved_context": [
+        "Always dry your tent completely before storing it, to prevent mildew. Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer.",
+        "Drying can take up to three hours; the down must be completely dry before storage.",
+        "Store it loosely in a cool, dry place rather than tightly in its stuff sack."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q33",
+      "output": "Repairs under warranty are free.",
+      "latency_ms": 0.058125006034970284,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "repairs",
+        "returns-final-sale"
+      ],
+      "retrieved_context": [
+        "We repair zippers, seams and tent poles at our repair center. Repairs under warranty are free.",
+        "Final sale items can still be repaired under warranty.",
+        "Other repairs are quoted before any work starts and typically cost between 15 and 60 dollars. Repairs take 2 to 4 weeks, not including shipping."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q34",
+      "output": "Trail Club is our free membership program.",
+      "latency_ms": 0.06445799954235554,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "trail-club",
+        "returns-window"
+      ],
+      "retrieved_context": [
+        "Trail Club is our free membership program. Members earn 1 point per dollar spent, and every 100 points becomes a 5 dollar reward.",
+        "Members also get free return shipping and early access to sales. Points expire after 24 months without a purchase.",
+        "Start a return from the Orders page in your account. Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q35",
+      "output": "Members earn 1 point per dollar spent, and every 100 points becomes a 5 dollar reward.",
+      "latency_ms": 0.04987488500773907,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "trail-club",
+        "boot-fit"
+      ],
+      "retrieved_context": [
+        "Trail Club is our free membership program. Members earn 1 point per dollar spent, and every 100 points becomes a 5 dollar reward.",
+        "Most hiking boots need 10 to 20 miles of walking to break in.",
+        "Members also get free return shipping and early access to sales. Points expire after 24 months without a purchase."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q36",
+      "output": "Final sale items can still be repaired under warranty.",
+      "latency_ms": 0.062167178839445114,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "returns-final-sale",
+        "gift-cards",
+        "trail-club"
+      ],
+      "retrieved_context": [
+        "Final sale items can still be repaired under warranty.",
+        "A lost gift card can be replaced only if you have the original receipt or the card number.",
+        "Trail Club is our free membership program. Members earn 1 point per dollar spent, and every 100 points becomes a 5 dollar reward."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q37",
+      "output": "Gift cards are sold in amounts from 25 to 500 dollars and never expire.",
+      "latency_ms": 0.05070911720395088,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "gift-cards",
+        "payment-methods"
+      ],
+      "retrieved_context": [
+        "Gift cards are sold in amounts from 25 to 500 dollars and never expire. They can be used online and in stores, but cannot be exchanged for cash.",
+        "A lost gift card can be replaced only if you have the original receipt or the card number.",
+        "We accept credit and debit cards, PayPal, Apple Pay, Google Pay and gift cards. Orders over 150 dollars can be split into 4 interest-free payments."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q38",
+      "output": "A lost gift card can be replaced only if you have the original receipt or the card number.",
+      "latency_ms": 0.03129197284579277,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "gift-cards"
+      ],
+      "retrieved_context": [
+        "A lost gift card can be replaced only if you have the original receipt or the card number."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q39",
+      "output": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+      "latency_ms": 0.038499943912029266,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "rentals"
+      ],
+      "retrieved_context": [
+        "Our larger stores rent tents, sleeping bags, backpacks and snowshoes. Rentals are priced per day, with a weekend rate covering Friday to Monday.",
+        "A credit card hold of 200 dollars is placed when you pick up rental gear. Late returns are charged at the daily rate."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q40",
+      "output": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+      "latency_ms": 0.06025005131959915,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "rentals",
+        "gift-cards",
+        "tent-care"
+      ],
+      "retrieved_context": [
+        "Our larger stores rent tents, sleeping bags, backpacks and snowshoes. Rentals are priced per day, with a weekend rate covering Friday to Monday.",
+        "A lost gift card can be replaced only if you have the original receipt or the card number.",
+        "Always dry your tent completely before storing it, to prevent mildew. Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q41",
+      "output": "Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer.",
+      "latency_ms": 0.05725002847611904,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "tent-care",
+        "down-care"
+      ],
+      "retrieved_context": [
+        "Always dry your tent completely before storing it, to prevent mildew. Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer.",
+        "Wash down gear in a front-loading machine on a gentle cycle with a down-specific detergent. Tumble dry on low heat with two or three clean tennis balls to break up clumps.",
+        "Drying can take up to three hours; the down must be completely dry before storage."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q42",
+      "output": "Points expire after 24 months without a purchase.",
+      "latency_ms": 0.06929086521267891,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "trail-club",
+        "order-tracking",
+        "order-changes"
+      ],
+      "retrieved_context": [
+        "Members also get free return shipping and early access to sales. Points expire after 24 months without a purchase.",
+        "A tracking link is emailed as soon as your order leaves the warehouse, usually within 24 hours on weekdays. Orders placed after 2 pm on Friday ship on Monday.",
+        "You can change or cancel an order within 1 hour of placing it, from the Orders page. After that the order is being packed and cannot be changed; you can return it once it arrives instead."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q43",
+      "output": "Wash down gear in a front-loading machine on a gentle cycle with a down-specific detergent.",
+      "latency_ms": 0.0512909609824419,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "down-care",
+        "tent-care"
+      ],
+      "retrieved_context": [
+        "Drying can take up to three hours; the down must be completely dry before storage.",
+        "Wash down gear in a front-loading machine on a gentle cycle with a down-specific detergent. Tumble dry on low heat with two or three clean tennis balls to break up clumps.",
+        "Always dry your tent completely before storing it, to prevent mildew. Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q44",
+      "output": "Wash down gear in a front-loading machine on a gentle cycle with a down-specific detergent.",
+      "latency_ms": 0.06366684101521969,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "down-care",
+        "tent-care"
+      ],
+      "retrieved_context": [
+        "Wash down gear in a front-loading machine on a gentle cycle with a down-specific detergent. Tumble dry on low heat with two or three clean tennis balls to break up clumps.",
+        "Drying can take up to three hours; the down must be completely dry before storage.",
+        "Always dry your tent completely before storing it, to prevent mildew. Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q45",
+      "output": "Most hiking boots need 10 to 20 miles of walking to break in.",
+      "latency_ms": 0.04029180854558945,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "boot-fit"
+      ],
+      "retrieved_context": [
+        "Most hiking boots need 10 to 20 miles of walking to break in.",
+        "Try boots on in the afternoon, when your feet are slightly swollen, and wear the socks you will hike in. You should be able to slide one finger behind your heel when your toes touch the front."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q46",
+      "output": "Choose a bag with a comfort rating at least 5 degrees below the coldest night you expect.",
+      "latency_ms": 0.05925004370510578,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "sleeping-bag-ratings",
+        "down-care"
+      ],
+      "retrieved_context": [
+        "Our sleeping bags show two ratings. The comfort rating is the lowest temperature at which an average sleeper stays comfortable.",
+        "The limit rating is the lowest temperature for a warm sleeper curled up, and is not a comfortable night. Choose a bag with a comfort rating at least 5 degrees below the coldest night you expect.",
+        "Drying can take up to three hours; the down must be completely dry before storage."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q47",
+      "output": "Never use a stove inside a closed tent: it can cause carbon monoxide poisoning.",
+      "latency_ms": 0.05220901221036911,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "stove-fuel",
+        "returns-used-gear"
+      ],
+      "retrieved_context": [
+        "Never use a stove inside a closed tent: it can cause carbon monoxide poisoning.",
+        "Canister stoves use isobutane-propane fuel canisters, which lose pressure in cold weather below about minus 5 degrees Celsius. Liquid fuel stoves burn white gas and work well in the cold.",
+        "Gear damaged by misuse, such as a tent burned by a stove, is not covered."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q48",
+      "output": "Our stores are open Monday to Saturday from 9 am to 8 pm, and on Sunday from 11 am to 6 pm.",
+      "latency_ms": 0.06079208105802536,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "store-hours",
+        "gift-cards",
+        "rentals"
+      ],
+      "retrieved_context": [
+        "Our stores are open Monday to Saturday from 9 am to 8 pm, and on Sunday from 11 am to 6 pm. Hours on public holidays are posted on each store's page two weeks in advance.",
+        "Gift cards are sold in amounts from 25 to 500 dollars and never expire. They can be used online and in stores, but cannot be exchanged for cash.",
+        "Our larger stores rent tents, sleeping bags, backpacks and snowshoes. Rentals are priced per day, with a weekend rate covering Friday to Monday."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q49",
+      "output": "Choose Pick Up In Store at checkout and your order is free of shipping charges.",
+      "latency_ms": 0.060582999140024185,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "pickup-in-store",
+        "rentals"
+      ],
+      "retrieved_context": [
+        "Choose Pick Up In Store at checkout and your order is free of shipping charges. We email you when it is ready, usually within 4 hours.",
+        "Orders are held for 7 days; unclaimed orders are cancelled and refunded.",
+        "A credit card hold of 200 dollars is placed when you pick up rental gear. Late returns are charged at the daily rate."
+      ],
+      "metadata": {},
+      "error": null
+    },
+    {
+      "case_id": "q50",
+      "output": "Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
+      "latency_ms": 0.0686252024024725,
+      "model": "bm25-extractive-main",
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "retrieved_ids": [
+        "payment-methods",
+        "returns-window",
+        "tent-care"
+      ],
+      "retrieved_context": [
+        "We accept credit and debit cards, PayPal, Apple Pay, Google Pay and gift cards. Orders over 150 dollars can be split into 4 interest-free payments.",
+        "Start a return from the Orders page in your account. Return shipping is free for members of the Trail Club; other customers pay a flat 6 dollar return fee, deducted from the refund.",
+        "Always dry your tent completely before storing it, to prevent mildew. Clean it with cold water and a mild soap; never put a tent in a washing machine or dryer."
+      ],
+      "metadata": {},
+      "error": null
+    }
+  ],
+  "duration_s": 0.0038769999518990517,
+  "metadata": {}
+}
