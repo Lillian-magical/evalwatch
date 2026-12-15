@@ -31,3 +31,6 @@ checkpoints/
 # Notebooks and OS
 .ipynb_checkpoints/
 .DS_Store
+
+# evalwatch cache
+.evalwatch/

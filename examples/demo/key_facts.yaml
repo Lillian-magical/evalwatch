@@ -1,0 +1,21 @@
+# For golden sets whose `expected` lists key facts rather than a full answer.
+name: key-facts
+criteria: |
+  The reference lists the key fact(s) a correct answer must state. It is not a complete
+  answer, so the output may add other details: do not fail an output for details the
+  reference does not mention.
+  Pass if the output states every key fact, in any wording, and answers the question.
+  Fail if a key fact is missing, contradicted, or changed (a different number, deadline,
+  amount or yes/no), or if the output answers a different question.
+examples:
+  # Deliberately unrelated to the golden set, so the examples leak no answers.
+  - input: When does the library close on Saturdays?
+    output: On Saturdays the library closes at 5 pm; the cafe closes an hour earlier.
+    verdict: pass
+    reasoning: >-
+      States the key fact (5 pm). The cafe hours are an extra detail the reference does
+      not mention, which is fine.
+  - input: How long can I keep a borrowed book?
+    output: You can borrow up to 10 books at a time.
+    verdict: fail
+    reasoning: Answers a different question; the key fact (3 weeks) is missing.
