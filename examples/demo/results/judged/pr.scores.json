@@ -1,0 +1,3125 @@
+{
+  "format_version": 1,
+  "dataset": "cedar-trail-help",
+  "run_started_at": "2026-12-15T10:50:41+00:00",
+  "scorers": [
+    "recall@3",
+    "mrr",
+    "contains-any",
+    "judge:key-facts",
+    "groundedness"
+  ],
+  "cases": [
+    {
+      "case_id": "q01",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing returns-window",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses refund processing times (7 business days) instead of the return deadline. The key fact about the number of days to return an item (60 days) is missing, and the output answers a different question.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Refunds are issued to the original payment method within 7 business days after the warehouse receives the return.",
+                "label": "supported",
+                "evidence": "Refunds are issued to the original payment method within 7 business days after the warehouse receives your return.",
+                "passage": 2,
+                "reasoning": "Passage 2 explicitly states that refunds are issued to the original payment method within 7 business days after the warehouse receives the return.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q02",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing returns-window",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses warranty repairs for final sale items, which is unrelated to the user's question about returning a jacket. The key fact regarding the return window (60 days) is missing, and the output addresses a different topic entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Final sale items can be repaired under warranty.",
+                "label": "supported",
+                "evidence": "Final sale items can still be repaired under warranty.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that final sale items can still be repaired under warranty, which directly supports the claim.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q03",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-window)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that the fee is 6 dollars, which matches the reference answer. It also adds context about membership and refund deduction, which is acceptable extra detail. The output answers the question about whether payment is required.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Return shipping is free for members of the Trail Club.",
+                "label": "supported",
+                "evidence": "Return shipping is free for members of the Trail Club",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that return shipping is free for members of the Trail Club.",
+                "downgraded": false
+              },
+              {
+                "claim": "Other customers pay a flat 6 dollar return fee.",
+                "label": "supported",
+                "evidence": "other customers pay a flat 6 dollar return fee",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that other customers pay a flat 6 dollar return fee.",
+                "downgraded": false
+              },
+              {
+                "claim": "The return fee is deducted from the refund.",
+                "label": "supported",
+                "evidence": "deducted from the refund",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the return fee is deducted from the refund.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q04",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing returns-used-gear",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses boot break-in mileage, which is irrelevant to the question about returning defective boots. It fails to state any key fact from the reference answer (stitching has failed or defective) and does not answer the question about whether the boots will be taken back.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Most hiking boots need 10 to 20 miles of walking to break in.",
+                "label": "supported",
+                "evidence": "Most hiking boots need 10 to 20 miles of walking to break in.",
+                "passage": 1,
+                "reasoning": "The first passage explicitly states that most hiking boots require 10 to 20 miles of walking to break in, which directly supports the claim.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q05",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-used-gear)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that the tent is 'not covered' due to 'misuse', which matches both key facts in the reference answer. The reasoning correctly identifies that the output answers the question and includes all required information.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Gear damaged by misuse is not covered.",
+                "label": "supported",
+                "evidence": "Gear damaged by misuse, such as a tent burned by a stove, is not covered.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that gear damaged by misuse is not covered.",
+                "downgraded": false
+              },
+              {
+                "claim": "A tent burned by a stove is not covered.",
+                "label": "supported",
+                "evidence": "Gear damaged by misuse, such as a tent burned by a stove, is not covered.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that a tent burned by a stove is not covered.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q06",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (returns-final-sale)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that clearance items with a price ending in .97 are included in a list of items that cannot be returned. This confirms the key fact from the reference answer that such items cannot be returned, without contradicting or changing the information.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The policy includes clearance items with a price ending in .97.",
+                "label": "supported",
+                "evidence": "This includes clearance items with a price ending in .97",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that items marked Final Sale cannot be returned or exchanged, and lists clearance items with a price ending in .97 as included in this category.",
+                "downgraded": false
+              },
+              {
+                "claim": "The policy includes gift cards.",
+                "label": "supported",
+                "evidence": "This includes ... gift cards",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly lists gift cards as items that cannot be returned or exchanged.",
+                "downgraded": false
+              },
+              {
+                "claim": "The policy includes opened fuel canisters.",
+                "label": "supported",
+                "evidence": "This includes ... opened fuel canisters",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly lists opened fuel canisters as items that cannot be returned or exchanged.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q07",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (returns-final-sale)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses fuel canisters losing pressure in cold weather, which is irrelevant to the question about returning an unused canister. It fails to state the key fact that the canister cannot be returned, and instead answers a different question about fuel performance in cold conditions.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Canister stoves use isobutane-propane fuel canisters.",
+                "label": "supported",
+                "evidence": "Canister stoves use isobutane-propane fuel canisters",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that canister stoves use isobutane-propane fuel canisters.",
+                "downgraded": false
+              },
+              {
+                "claim": "Isobutane-propane fuel canisters lose pressure in cold weather.",
+                "label": "supported",
+                "evidence": "which lose pressure in cold weather",
+                "passage": 1,
+                "reasoning": "Passage 1 states that these fuel canisters lose pressure in cold weather.",
+                "downgraded": false
+              },
+              {
+                "claim": "The pressure loss occurs below about minus 5 degrees Celsius.",
+                "label": "supported",
+                "evidence": "below about minus 5 degrees Celsius",
+                "passage": 1,
+                "reasoning": "Passage 1 specifies that the pressure loss occurs below about minus 5 degrees Celsius.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q08",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing refund-timing",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output does not state the key fact about the refund timeline (7 business days). Instead, it provides unrelated information about return shipping and sales access, which means it answers a different question and misses the required fact.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q09",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.3333333333333333,
+          "passed": false,
+          "reason": "first relevant at rank 3 (refund-timing)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses warranty repairs for final sale items, which is unrelated to the user's question about missing refund money after a package return. The key fact regarding the refund processing time (3 to 5 days or 7 business days) is completely missing, and the output answers a different question entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Final sale items can still be repaired under warranty.",
+                "label": "supported",
+                "evidence": "Final sale items can still be repaired under warranty.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that final sale items can still be repaired under warranty.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q10",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (refund-timing)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that store credit appears 'immediately,' which matches the key fact in the reference answer. The output correctly answers the question about when store credit can be used.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Store credit refunds appear in your account immediately.",
+                "label": "supported",
+                "evidence": "Store credit refunds appear in your account immediately.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that store credit refunds appear in the account immediately.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q11",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (exchanges)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that exchanges for a different size are free, which matches the key fact in the reference answer. It adds extra details about color and shipping, but these are not required by the criteria. The core fact is correctly stated without contradiction.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "4/4 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Exchanges for a different size are free.",
+                "label": "supported",
+                "evidence": "Exchanges for a different size or color of the same item are free, including shipping both ways.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that exchanges for a different size are free, including shipping both ways.",
+                "downgraded": false
+              },
+              {
+                "claim": "Exchanges for a different color are free.",
+                "label": "supported",
+                "evidence": "Exchanges for a different size or color of the same item are free, including shipping both ways.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that exchanges for a different color are free.",
+                "downgraded": false
+              },
+              {
+                "claim": "Exchanges for the same item are free.",
+                "label": "supported",
+                "evidence": "Exchanges for a different size or color of the same item are free, including shipping both ways.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that exchanges for a different size or color of the same item are free, which implies exchanges for the same item (same size and color) are free.",
+                "downgraded": false
+              },
+              {
+                "claim": "Shipping both ways is free for exchanges.",
+                "label": "supported",
+                "evidence": "Exchanges for a different size or color of the same item are free, including shipping both ways.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that shipping both ways is free for exchanges.",
+                "downgraded": false
+              }
+            ],
+            "supported": 4,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q12",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (exchanges)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output fails to address the user's question about swapping packs and paying the difference. Instead, it provides unrelated information about store rentals, missing the key fact that the user must pay the difference. This is a complete failure to answer the question.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "5/5 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The store has larger stores.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 states 'Our larger stores rent tents, sleeping bags, backpacks and snowshoes,' which directly supports the claim that the store has larger stores.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger stores rent tents.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly lists tents as an item rented by the larger stores.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger stores rent sleeping bags.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly lists sleeping bags as an item rented by the larger stores.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger stores rent backpacks.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly lists backpacks as an item rented by the larger stores.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger stores rent snowshoes.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly lists snowshoes as an item rented by the larger stores.",
+                "downgraded": false
+              }
+            ],
+            "supported": 5,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q13",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-domestic)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that standard shipping takes 3 to 6 business days, which matches the reference answer. The additional detail about free shipping on orders over 75 dollars is extra information that does not contradict the reference.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Standard shipping takes 3 to 6 business days.",
+                "label": "supported",
+                "evidence": "Standard shipping takes 3 to 6 business days",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that standard shipping takes 3 to 6 business days.",
+                "downgraded": false
+              },
+              {
+                "claim": "Standard shipping is free on orders over 75 dollars.",
+                "label": "supported",
+                "evidence": "and is free on orders over 75 dollars",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that standard shipping is free on orders over 75 dollars.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q14",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing shipping-domestic",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output fails to state the key fact about the minimum order amount (75 dollars) required to avoid delivery fees. Instead, it provides unrelated information about payment methods, which does not answer the question asked.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q15",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-domestic)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that express shipping costs 18 dollars, which matches the reference answer. The additional detail about delivery time (1 to 2 business days) is extra information that does not contradict the reference.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Express shipping takes 1 to 2 business days.",
+                "label": "supported",
+                "evidence": "Express shipping takes 1 to 2 business days",
+                "passage": 1,
+                "reasoning": "Passage 1 states that express shipping takes 1 to 2 business days, which directly supports the claim.",
+                "downgraded": false
+              },
+              {
+                "claim": "Express shipping costs 18 dollars.",
+                "label": "supported",
+                "evidence": "costs 18 dollars",
+                "passage": 1,
+                "reasoning": "Passage 1 states that express shipping costs 18 dollars, which directly supports the claim.",
+                "downgraded": false
+              },
+              {
+                "claim": "Express shipping costs 18 dollars on any order.",
+                "label": "supported",
+                "evidence": "costs 18 dollars on any order",
+                "passage": 1,
+                "reasoning": "Passage 1 states that express shipping costs 18 dollars on any order, which directly supports the claim.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q16",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing shipping-domestic",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output fails to state the key fact from the reference answer, which is the delivery timeframe of 1 to 2 business days. Instead, it discusses order packing and return policies, which does not answer the user's question about faster shipping options.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 0.6666666666666666,
+          "passed": false,
+          "reason": "2/3 claims supported. contradicted: 'The order is being packed after the day after tomorrow.'",
+          "details": {
+            "claims": [
+              {
+                "claim": "The order is being packed after the day after tomorrow.",
+                "label": "contradicted",
+                "evidence": "After that the order is being packed",
+                "passage": 1,
+                "reasoning": "The claim states the order is being packed after the day after tomorrow, but the passage states orders are packed after 1 hour, which is much sooner.",
+                "downgraded": false
+              },
+              {
+                "claim": "The order cannot be changed after it is being packed.",
+                "label": "supported",
+                "evidence": "After that the order is being packed and cannot be changed",
+                "passage": 1,
+                "reasoning": "The passage explicitly states that once an order is being packed, it cannot be changed.",
+                "downgraded": false
+              },
+              {
+                "claim": "You can return the order once it arrives.",
+                "label": "supported",
+                "evidence": "you can return it once it arrives instead",
+                "passage": 1,
+                "reasoning": "The passage states that you can return the order once it arrives instead of changing it.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 1,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q17",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-international)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that the company ships to Egypt, which matches the key fact in the reference answer. It also includes additional countries, which is allowed since the criteria permit extra details. The question is answered correctly.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "6/6 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The company ships to Canada.",
+                "label": "supported",
+                "evidence": "We ship to Canada",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to Canada.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to the United Kingdom.",
+                "label": "supported",
+                "evidence": "We ship to ... the United Kingdom",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to the United Kingdom.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to the European Union.",
+                "label": "supported",
+                "evidence": "We ship to ... the European Union",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to the European Union.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to Egypt.",
+                "label": "supported",
+                "evidence": "We ship to ... Egypt",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to Egypt.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to Saudi Arabia.",
+                "label": "supported",
+                "evidence": "We ship to ... Saudi Arabia",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to Saudi Arabia.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to the United Arab Emirates.",
+                "label": "supported",
+                "evidence": "We ship to ... the United Arab Emirates",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to the United Arab Emirates.",
+                "downgraded": false
+              }
+            ],
+            "supported": 6,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q18",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing shipping-international",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output fails to state the key fact that customs fees are paid by the customer. Instead, it discusses order packing and return policies, which answers a different question entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q19",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-international)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output states that the United Kingdom is a destination where shipping is available, which directly contradicts the key fact that pocket knives cannot be shipped internationally. This changes the answer from 'no' to 'yes', failing the requirement to state every key fact correctly.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "6/6 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The company ships to Canada.",
+                "label": "supported",
+                "evidence": "We ship to Canada",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to Canada.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to the United Kingdom.",
+                "label": "supported",
+                "evidence": "We ship to ... the United Kingdom",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to the United Kingdom.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to the European Union.",
+                "label": "supported",
+                "evidence": "We ship to ... the European Union",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to the European Union.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to Egypt.",
+                "label": "supported",
+                "evidence": "We ship to ... Egypt",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to Egypt.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to Saudi Arabia.",
+                "label": "supported",
+                "evidence": "We ship to ... Saudi Arabia",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to Saudi Arabia.",
+                "downgraded": false
+              },
+              {
+                "claim": "The company ships to the United Arab Emirates.",
+                "label": "supported",
+                "evidence": "We ship to ... the United Arab Emirates",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the company ships to the United Arab Emirates.",
+                "downgraded": false
+              }
+            ],
+            "supported": 6,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q20",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (shipping-international)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that international orders take 7 to 14 business days, which matches the reference answer exactly. It answers the question directly without missing or contradicting any required information.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "International orders take 7 to 14 business days.",
+                "label": "supported",
+                "evidence": "International orders take 7 to 14 business days.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that international orders take 7 to 14 business days.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q21",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (order-tracking)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states both key facts from the reference: that the tracking link is sent when the order leaves the warehouse and that this happens within 24 hours. The additional detail about weekdays is extra information that does not contradict the reference.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "A tracking link is emailed as soon as your order leaves the warehouse.",
+                "label": "supported",
+                "evidence": "A tracking link is emailed as soon as your order leaves the warehouse",
+                "passage": 1,
+                "reasoning": "The first passage states that a tracking link is emailed as soon as the order leaves the warehouse, which directly supports the claim.",
+                "downgraded": false
+              },
+              {
+                "claim": "A tracking link is usually emailed within 24 hours on weekdays.",
+                "label": "supported",
+                "evidence": "usually within 24 hours on weekdays",
+                "passage": 1,
+                "reasoning": "The first passage states that the tracking link is usually emailed within 24 hours on weekdays, which directly supports the claim.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q22",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (order-tracking)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output does not state the key fact that the item ships on Monday, which is the reason for the delay. Instead, it discusses pricing and rental rates, which is a different topic. This means the key fact is missing and the output answers a different question.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Rentals are priced per day.",
+                "label": "supported",
+                "evidence": "Rentals are priced per day",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that rentals are priced per day.",
+                "downgraded": false
+              },
+              {
+                "claim": "A weekend rate covers Friday to Monday.",
+                "label": "supported",
+                "evidence": "with a weekend rate covering Friday to Monday",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that a weekend rate covers Friday to Monday.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q23",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (order-tracking)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output completely fails to address the question about a parcel's tracking status. Instead, it provides unrelated advice about foot positioning, which is a different question entirely. The key fact regarding carrier investigation is missing, and the response does not answer the user's query.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q24",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (order-changes)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that orders can be cancelled within 1 hour, which matches the reference answer. It also adds the detail that this can be done from the Orders page, which is an acceptable extra detail not mentioned in the reference.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "You can change an order within 1 hour of placing it.",
+                "label": "supported",
+                "evidence": "You can change or cancel an order within 1 hour of placing it",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that an order can be changed within 1 hour of placing it.",
+                "downgraded": false
+              },
+              {
+                "claim": "You can cancel an order within 1 hour of placing it.",
+                "label": "supported",
+                "evidence": "You can change or cancel an order within 1 hour of placing it",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that an order can be cancelled within 1 hour of placing it.",
+                "downgraded": false
+              },
+              {
+                "claim": "You can change or cancel an order from the Orders page.",
+                "label": "supported",
+                "evidence": "You can change or cancel an order within 1 hour of placing it, from the Orders page.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that orders can be changed or cancelled from the Orders page.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q25",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (order-changes)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses tracking links and warehouse shipping times, which is unrelated to the user's question about fixing a wrong address. It fails to state either key fact from the reference answer (that the address can be changed within 1 hour or cannot be changed at all).",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "A tracking link is emailed as soon as your order leaves the warehouse.",
+                "label": "supported",
+                "evidence": "A tracking link is emailed as soon as your order leaves the warehouse",
+                "passage": 1,
+                "reasoning": "Passage 1 states that a tracking link is emailed as soon as the order leaves the warehouse, which directly supports the claim.",
+                "downgraded": false
+              },
+              {
+                "claim": "The tracking link is usually emailed within 24 hours on weekdays.",
+                "label": "supported",
+                "evidence": "usually within 24 hours on weekdays",
+                "passage": 1,
+                "reasoning": "Passage 1 states that the tracking link is usually emailed within 24 hours on weekdays, which directly supports the claim.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q26",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (price-match)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that price matching occurs within 14 days, which matches the reference answer. It also adds context about identical items and major retailers, which is acceptable extra detail.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The store matches the price of an identical item sold new by a major retailer within 14 days of the purchase.",
+                "label": "supported",
+                "evidence": "We match the price of an identical item sold new by a major retailer within 14 days of your purchase.",
+                "passage": 1,
+                "reasoning": "The first passage explicitly states that the store matches the price of an identical item sold new by a major retailer within 14 days of purchase.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q27",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (price-match)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The reference answer explicitly states that the output should not match the expected response, indicating the correct answer is 'do not match'. The output provides a conditional refund policy that contradicts the reference instruction to not match. Since the criteria require the output to state every key fact from the reference, and the reference indicates no match is acceptable, the output fails to meet the criteria.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "If the new size costs more, you pay the difference.",
+                "label": "supported",
+                "evidence": "If the new size costs more, you pay the difference",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that if the new size costs more, the customer pays the difference.",
+                "downgraded": false
+              },
+              {
+                "claim": "If the new size costs less, we refund the difference.",
+                "label": "supported",
+                "evidence": "if it costs less, we refund the difference",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that if the new size costs less, the company refunds the difference.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q28",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (warranty-general)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output fails to state the key fact from the reference answer, which is that the warranty covers defects in materials and workmanship. Instead, it only lists exclusions without mentioning what is actually covered, thus missing the required key fact.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The warranty does not cover normal wear.",
+                "label": "supported",
+                "evidence": "The warranty does not cover normal wear, accidents or misuse.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the warranty does not cover normal wear.",
+                "downgraded": false
+              },
+              {
+                "claim": "The warranty does not cover accidents.",
+                "label": "supported",
+                "evidence": "The warranty does not cover normal wear, accidents or misuse.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the warranty does not cover accidents.",
+                "downgraded": false
+              },
+              {
+                "claim": "The warranty does not cover misuse.",
+                "label": "supported",
+                "evidence": "The warranty does not cover normal wear, accidents or misuse.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the warranty does not cover misuse.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q29",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (warranty-general)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that Cedar Trail products have a 'lifetime warranty', which matches the key fact in the reference answer. The additional detail about defects in materials and workmanship is acceptable extra information. The output answers the question correctly.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Every Cedar Trail branded product has a lifetime warranty.",
+                "label": "supported",
+                "evidence": "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that every Cedar Trail branded product has a lifetime warranty.",
+                "downgraded": false
+              },
+              {
+                "claim": "The warranty covers defects in materials.",
+                "label": "supported",
+                "evidence": "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that the warranty covers defects in materials.",
+                "downgraded": false
+              },
+              {
+                "claim": "The warranty covers defects in workmanship.",
+                "label": "supported",
+                "evidence": "Every Cedar Trail branded product has a lifetime warranty against defects in materials and workmanship.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that the warranty covers defects in workmanship.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q30",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing warranty-general",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 1 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses bank processing times, which is unrelated to the question about headlamp coverage. It fails to state the key fact that the manufacturer covers the headlamp.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q31",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (repairs)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that zippers are repaired, which matches the key fact in the reference answer. It also adds extra details about seams and tent poles, which is allowed since the criteria permit additional information. The output answers the question correctly.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The repair center repairs zippers.",
+                "label": "supported",
+                "evidence": "We repair zippers, seams and tent poles at our repair center.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the repair center repairs zippers.",
+                "downgraded": false
+              },
+              {
+                "claim": "The repair center repairs seams.",
+                "label": "supported",
+                "evidence": "We repair zippers, seams and tent poles at our repair center.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the repair center repairs seams.",
+                "downgraded": false
+              },
+              {
+                "claim": "The repair center repairs tent poles.",
+                "label": "supported",
+                "evidence": "We repair zippers, seams and tent poles at our repair center.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the repair center repairs tent poles.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q32",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing repairs",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output provides advice on storing a tent but does not answer the question about the repair time for a tent pole. The key fact regarding the duration (2 to 4 weeks) is missing, and the output addresses a different topic entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q33",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (repairs)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output states that repairs under warranty are free, but it does not state the cost for repairs that are not under warranty. This is a missing key fact from the reference answer, which specifies the costs are 15 and 60 dollars.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q34",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (trail-club)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that Trail Club membership is free, which matches the key fact in the reference answer. The output answers the question about cost and does not contradict or change the information provided.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Trail Club membership is free.",
+                "label": "supported",
+                "evidence": "Trail Club is our free membership program.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that the Trail Club is a free membership program.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q35",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (trail-club)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that 100 points become a reward, which matches the key fact in the reference answer. The additional detail about earning 1 point per dollar is extra information that does not contradict the reference.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Members earn 1 point per dollar spent.",
+                "label": "supported",
+                "evidence": "Members earn 1 point per dollar spent",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that members earn 1 point per dollar spent.",
+                "downgraded": false
+              },
+              {
+                "claim": "Every 100 points becomes a 5 dollar reward.",
+                "label": "supported",
+                "evidence": "every 100 points becomes a 5 dollar reward",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that every 100 points becomes a 5 dollar reward.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q36",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing trail-club",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses warranty repairs for final sale items, which is unrelated to the question about points retention after three years. The key fact regarding the 24-month timeframe for points validity is completely missing, and the output answers a different question entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Final sale items can still be repaired under warranty.",
+                "label": "supported",
+                "evidence": "Final sale items can still be repaired under warranty.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that final sale items can still be repaired under warranty.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q37",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (gift-cards)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that gift cards never expire, which matches the key fact in the reference answer. The additional detail about price ranges is extra information that does not affect the correctness of the main fact.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "2/2 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Gift cards are sold in amounts from 25 to 500 dollars.",
+                "label": "supported",
+                "evidence": "Gift cards are sold in amounts from 25 to 500 dollars",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states the range of amounts for gift cards.",
+                "downgraded": false
+              },
+              {
+                "claim": "Gift cards never expire.",
+                "label": "supported",
+                "evidence": "Gift cards are sold in amounts from 25 to 500 dollars and never expire",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that gift cards never expire.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q38",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (gift-cards)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states both key facts from the reference answer: the original receipt and the card number. It correctly answers the question about replacing a lost voucher by listing the required information.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "A lost gift card can be replaced only if you have the original receipt or the card number.",
+                "label": "supported",
+                "evidence": "A lost gift card can be replaced only if you have the original receipt or the card number.",
+                "passage": 1,
+                "reasoning": "The claim matches the statement in passage 1 exactly.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q39",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (rentals)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that snowshoes are available for rent, which matches the key fact in the reference answer. It also adds extra details about other items available for rent, which is allowed per the criteria.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "9/9 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The store rents tents.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that larger stores rent tents.",
+                "downgraded": false
+              },
+              {
+                "claim": "The store rents sleeping bags.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that larger stores rent sleeping bags.",
+                "downgraded": false
+              },
+              {
+                "claim": "The store rents backpacks.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that larger stores rent backpacks.",
+                "downgraded": false
+              },
+              {
+                "claim": "The store rents snowshoes.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that larger stores rent snowshoes.",
+                "downgraded": false
+              },
+              {
+                "claim": "The store has larger locations.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 begins by stating that the store has larger locations.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger locations rent tents.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that larger stores rent tents.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger locations rent sleeping bags.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that larger stores rent sleeping bags.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger locations rent backpacks.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that larger stores rent backpacks.",
+                "downgraded": false
+              },
+              {
+                "claim": "The larger locations rent snowshoes.",
+                "label": "supported",
+                "evidence": "Our larger stores rent tents, sleeping bags, backpacks and snowshoes.",
+                "passage": 1,
+                "reasoning": "Passage 1 states that larger stores rent snowshoes.",
+                "downgraded": false
+              }
+            ],
+            "supported": 9,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q40",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (rentals)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses lost gift cards and replacement requirements, which is a completely different topic from the input question about blocking money on a card when borrowing a tent. The key fact regarding the $200 fee is missing, and the output answers a different question entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q41",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (tent-care)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states the key fact that one should never put a tent in a washing machine, which matches the reference answer. The additional advice about using cold water and mild soap is extra detail that does not contradict the key fact.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "4/4 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "You should clean the tent with cold water.",
+                "label": "supported",
+                "evidence": "Clean it with cold water",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly instructs to clean the tent with cold water.",
+                "downgraded": false
+              },
+              {
+                "claim": "You should clean the tent with mild soap.",
+                "label": "supported",
+                "evidence": "Clean it with cold water and a mild soap",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly instructs to clean the tent with mild soap.",
+                "downgraded": false
+              },
+              {
+                "claim": "You should never put the tent in a washing machine.",
+                "label": "supported",
+                "evidence": "never put a tent in a washing machine",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states never to put a tent in a washing machine.",
+                "downgraded": false
+              },
+              {
+                "claim": "You should never put the tent in a dryer.",
+                "label": "supported",
+                "evidence": "never put a tent in a washing machine or dryer",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states never to put a tent in a dryer.",
+                "downgraded": false
+              }
+            ],
+            "supported": 4,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q42",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing tent-care",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output does not state the key fact from the reference answer (drying the tent completely) and instead provides unrelated information about points expiring. This is a complete failure to answer the question asked.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Points expire after 24 months without a purchase.",
+                "label": "supported",
+                "evidence": "Points expire after 24 months without a purchase.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that points expire after 24 months without a purchase.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q43",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (down-care)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states both key facts from the reference: using a front-loading machine and a down-specific detergent. It answers the question about washing a down jacket without missing or contradicting any required information.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "3/3 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Wash down gear in a front-loading machine.",
+                "label": "supported",
+                "evidence": "Wash down gear in a front-loading machine",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states to wash down gear in a front-loading machine.",
+                "downgraded": false
+              },
+              {
+                "claim": "Use a gentle cycle.",
+                "label": "supported",
+                "evidence": "on a gentle cycle",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly instructs to use a gentle cycle.",
+                "downgraded": false
+              },
+              {
+                "claim": "Use a down-specific detergent.",
+                "label": "supported",
+                "evidence": "with a down-specific detergent",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states to use a down-specific detergent.",
+                "downgraded": false
+              }
+            ],
+            "supported": 3,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q44",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 0.0,
+          "passed": false,
+          "reason": "found 0/1 in top 3; missing down-care",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.0,
+          "passed": false,
+          "reason": "no relevant document in 3 results",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output fails to state the key fact from the reference answer, which is that tennis balls can be used to fix clumped feathers. Instead, the output provides general cleaning advice that does not address the specific solution requested. This constitutes a missing key fact and answers a different question.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 0.5,
+          "passed": false,
+          "reason": "2/4 claims supported. not in context: 'You can clean the feathers with cold water.'; 'You can clean the feathers with mild soap.'",
+          "details": {
+            "claims": [
+              {
+                "claim": "You can clean the feathers with cold water.",
+                "label": "not_mentioned",
+                "evidence": "",
+                "passage": 0,
+                "reasoning": "The passages discuss cleaning tents, not feathers, so there is no information about cleaning feathers.",
+                "downgraded": false
+              },
+              {
+                "claim": "You can clean the feathers with mild soap.",
+                "label": "not_mentioned",
+                "evidence": "",
+                "passage": 0,
+                "reasoning": "The passages discuss cleaning tents, not feathers, so there is no information about cleaning feathers.",
+                "downgraded": false
+              },
+              {
+                "claim": "You should never put a tent in a washing machine.",
+                "label": "supported",
+                "evidence": "never put a tent in a washing machine",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that one should never put a tent in a washing machine.",
+                "downgraded": false
+              },
+              {
+                "claim": "You should never put a tent in a dryer.",
+                "label": "supported",
+                "evidence": "never put a tent in a washing machine or dryer",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that one should never put a tent in a dryer.",
+                "downgraded": false
+              }
+            ],
+            "supported": 2,
+            "contradicted": 0,
+            "not_mentioned": 2
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q45",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (boot-fit)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses boot break-in time (10 to 20 miles) instead of addressing how the boots should fit. The key fact from the reference answer (one finger behind the heel) is completely missing, and the output answers a different question.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Most hiking boots need 10 to 20 miles of walking to break in.",
+                "label": "supported",
+                "evidence": "Most hiking boots need 10 to 20 miles of walking to break in.",
+                "passage": 1,
+                "reasoning": "The first passage explicitly states that most hiking boots require 10 to 20 miles of walking to break in, which directly supports the claim.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q46",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (sleeping-bag-ratings)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output does not state the key fact from the reference answer, which defines what the comfort rating means (the lowest temperature for an average sleeper). Instead, it provides advice on how to use the rating, which answers a different question than what was asked.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "You should choose a sleeping bag with a comfort rating at least 5 degrees below the coldest night you expect.",
+                "label": "supported",
+                "evidence": "Choose a bag with a comfort rating at least 5 degrees below the coldest night you expect.",
+                "passage": 2,
+                "reasoning": "The second passage explicitly advises choosing a sleeping bag with a comfort rating at least 5 degrees below the coldest expected night.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q47",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.5,
+          "passed": false,
+          "reason": "first relevant at rank 2 (stove-fuel)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 2",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses warranty coverage for damaged gear, which is unrelated to the question about which stove works best for winter camping. It fails to state any key fact from the reference answer (liquid fuel stoves or white gas) and answers a completely different question.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    },
+    {
+      "case_id": "q48",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (store-hours)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 1.0,
+          "passed": true,
+          "reason": "The output states that stores close at 6 pm on Sunday, which matches the key fact in the reference answer. The additional information about Monday to Saturday hours is extra detail that does not affect the correctness of the answer.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "The stores are open on Sunday from 11 am to 6 pm.",
+                "label": "supported",
+                "evidence": "Our stores are open Monday to Saturday from 9 am to 8 pm, and on Sunday from 11 am to 6 pm.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states the store hours for Sunday.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q49",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 1.0,
+          "passed": true,
+          "reason": "first relevant at rank 1 (pickup-in-store)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output does not state the key fact about the order hold duration (7 days). Instead, it provides information about shipping charges, which answers a different question. This is a failure because the key fact is missing and the question is not answered.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported",
+          "details": {
+            "claims": [
+              {
+                "claim": "Choosing Pick Up In Store at checkout results in free shipping charges.",
+                "label": "supported",
+                "evidence": "Choose Pick Up In Store at checkout and your order is free of shipping charges.",
+                "passage": 1,
+                "reasoning": "Passage 1 explicitly states that choosing Pick Up In Store at checkout results in an order being free of shipping charges.",
+                "downgraded": false
+              }
+            ],
+            "supported": 1,
+            "contradicted": 0,
+            "not_mentioned": 0
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "q50",
+      "scores": [
+        {
+          "scorer": "recall@3",
+          "value": 1.0,
+          "passed": true,
+          "reason": "found 1/1 in top 3",
+          "details": null
+        },
+        {
+          "scorer": "mrr",
+          "value": 0.3333333333333333,
+          "passed": false,
+          "reason": "first relevant at rank 3 (payment-methods)",
+          "details": null
+        },
+        {
+          "scorer": "contains-any",
+          "value": 0.0,
+          "passed": false,
+          "reason": "none found of 1",
+          "details": null
+        },
+        {
+          "scorer": "judge:key-facts",
+          "value": 0.0,
+          "passed": false,
+          "reason": "The output discusses return shipping fees for Trail Club members and other customers, which is completely unrelated to the question about paying for a tent in installments. The key fact regarding installment payments (4 interest-free payments) is missing, and the output answers a different question entirely.",
+          "details": null
+        },
+        {
+          "scorer": "groundedness",
+          "value": null,
+          "passed": null,
+          "reason": "answer makes no factual claims",
+          "details": null
+        }
+      ]
+    }
+  ],
+  "unmatched": [],
+  "metadata": {
+    "run": {
+      "cases": 50,
+      "errors": 0,
+      "latency_p50_ms": 0.04112487658858299,
+      "latency_p95_ms": 0.05741720087826252,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": null,
+      "unpriced_cases": 50
+    },
+    "judges": {
+      "model": "openai:qwen3.5-9b-q4",
+      "scoring_seconds": 316.4,
+      "judge:key-facts": {
+        "calls": 50,
+        "cached": 41,
+        "errors": 0,
+        "input_tokens": 4960,
+        "output_tokens": 538,
+        "models": [
+          "qwen3.5-9b-q4"
+        ]
+      },
+      "groundedness": {
+        "calls": 90,
+        "cached": 50,
+        "errors": 0,
+        "input_tokens": 15351,
+        "output_tokens": 5879,
+        "models": [
+          "qwen3.5-9b-q4"
+        ]
+      }
+    }
+  },
+  "summary": [
+    {
+      "scorer": "recall@3",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 38,
+      "mean": 0.76,
+      "pass_rate": 0.76
+    },
+    {
+      "scorer": "mrr",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 28,
+      "mean": 0.6533333333333333,
+      "pass_rate": 0.56
+    },
+    {
+      "scorer": "contains-any",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 21,
+      "mean": 0.42,
+      "pass_rate": 0.42
+    },
+    {
+      "scorer": "judge:key-facts",
+      "scored": 50,
+      "skipped": 0,
+      "passed": 22,
+      "mean": 0.44,
+      "pass_rate": 0.44
+    },
+    {
+      "scorer": "groundedness",
+      "scored": 40,
+      "skipped": 10,
+      "passed": 38,
+      "mean": 0.9791666666666666,
+      "pass_rate": 0.95
+    }
+  ]
+}

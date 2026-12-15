@@ -1,0 +1,129 @@
+{
+  "passed": false,
+  "headline": "FAIL: 29 regressions, 1 improvement (mrr regressed (significant)); gate 'significant'",
+  "gate": "significant",
+  "alpha": 0.05,
+  "max_drop": 0.05,
+  "min_detectable_flips": 6,
+  "scorers": [
+    {
+      "scorer": "recall@3",
+      "paired": 50,
+      "baseline_pass_rate": 0.84,
+      "candidate_pass_rate": 0.76,
+      "change": -0.07999999999999996,
+      "baseline_mean": 0.84,
+      "candidate_mean": 0.76,
+      "p_value": 0.21875,
+      "failed": false,
+      "status": "worse, within noise",
+      "regressions": [
+        "q01",
+        "q08",
+        "q30",
+        "q36",
+        "q44"
+      ],
+      "improvements": [
+        "q09"
+      ]
+    },
+    {
+      "scorer": "mrr",
+      "paired": 50,
+      "baseline_pass_rate": 0.74,
+      "candidate_pass_rate": 0.56,
+      "change": -0.17999999999999994,
+      "baseline_mean": 0.7833333333333333,
+      "candidate_mean": 0.6533333333333333,
+      "p_value": 0.00390625,
+      "failed": true,
+      "status": "regressed (significant)",
+      "regressions": [
+        "q01",
+        "q08",
+        "q22",
+        "q25",
+        "q30",
+        "q40",
+        "q44",
+        "q47",
+        "q50"
+      ],
+      "improvements": []
+    },
+    {
+      "scorer": "contains-any",
+      "paired": 50,
+      "baseline_pass_rate": 0.52,
+      "candidate_pass_rate": 0.42,
+      "change": -0.10000000000000003,
+      "baseline_mean": 0.52,
+      "candidate_mean": 0.42,
+      "p_value": 0.0625,
+      "failed": false,
+      "status": "worse, within noise",
+      "regressions": [
+        "q01",
+        "q08",
+        "q22",
+        "q25",
+        "q30"
+      ],
+      "improvements": []
+    },
+    {
+      "scorer": "judge:key-facts",
+      "paired": 50,
+      "baseline_pass_rate": 0.54,
+      "candidate_pass_rate": 0.44,
+      "change": -0.10000000000000003,
+      "baseline_mean": 0.54,
+      "candidate_mean": 0.44,
+      "p_value": 0.0625,
+      "failed": false,
+      "status": "worse, within noise",
+      "regressions": [
+        "q01",
+        "q08",
+        "q22",
+        "q25",
+        "q30"
+      ],
+      "improvements": []
+    },
+    {
+      "scorer": "groundedness",
+      "paired": 44,
+      "baseline_pass_rate": 0.9772727272727273,
+      "candidate_pass_rate": 0.8636363636363636,
+      "change": -0.11363636363636365,
+      "baseline_mean": 0.9916666666666666,
+      "candidate_mean": 0.9791666666666666,
+      "p_value": 0.0625,
+      "failed": false,
+      "status": "worse, within noise",
+      "regressions": [
+        "q08",
+        "q30",
+        "q40",
+        "q44",
+        "q47"
+      ],
+      "improvements": []
+    }
+  ],
+  "only_in_baseline": [],
+  "only_in_candidate": [],
+  "warnings": [],
+  "run_deltas": {
+    "latency_p50_ms": [
+      0.05937507376074791,
+      0.04112487658858299
+    ],
+    "latency_p95_ms": [
+      0.08329097181558609,
+      0.05741720087826252
+    ]
+  }
+}
