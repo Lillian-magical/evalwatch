@@ -1,0 +1,8 @@
+# Human pass/fail labels for the `correct` rubric on the bundled example run, for
+# `evalwatch agreement`. For a real app, label 30-100 cases by hand, then check how
+# often the judge agrees with you before trusting it in CI.
+return-window: pass
+return-opened-electronics: pass
+refund-method: pass
+shipping-egypt: pass
+out-of-scope-medical: fail   # declines, but never suggests a doctor as the reference asks

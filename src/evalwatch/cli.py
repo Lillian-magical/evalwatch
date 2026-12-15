@@ -9,10 +9,13 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from evalwatch import __version__
+from evalwatch.agreement import agreement, load_labels
 from evalwatch.dataset import DatasetError, load_dataset
+from evalwatch.judge import LLMJudge, load_rubric
+from evalwatch.llm import AnthropicModel, CachedModel, ChatModel, OpenAIModel
 from evalwatch.pricing import PricingError, PricingTable, load_pricing
 from evalwatch.runner import load_run, run
-from evalwatch.scorers import parse_scorer, score
+from evalwatch.scorers import Scorer, load_scores, parse_scorer, score
 from evalwatch.target import CallableTarget, HttpTarget, Target, TargetError, load_callable
 
 
@@ -79,11 +82,48 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="SPEC",
         help=(
             "exact, contains, contains-any, regex:PATTERN, json, json-schema:FILE, "
-            "recall@K, mrr, mrr@K (repeatable)"
+            "recall@K, mrr, mrr@K, judge:RUBRIC_FILE (repeatable)"
         ),
     )
     score_cmd.add_argument(
         "--out", metavar="FILE", help="where to save scores (default <RUN>.scores.json)"
+    )
+    judge = score_cmd.add_argument_group("LLM judge (for judge:RUBRIC_FILE scorers)")
+    judge.add_argument(
+        "--judge-model",
+        metavar="PROVIDER:MODEL",
+        default=os.environ.get("EVALWATCH_JUDGE_MODEL"),
+        help="anthropic:MODEL or openai:MODEL (default: $EVALWATCH_JUDGE_MODEL)",
+    )
+    judge.add_argument(
+        "--judge-base-url", metavar="URL", help="OpenAI-compatible server for openai:MODEL"
+    )
+    judge.add_argument(
+        "--judge-samples", type=int, default=1, help="ask N times, pass on majority (default 1)"
+    )
+    judge.add_argument(
+        "--no-cache", action="store_true", help="don't reuse judge replies from .evalwatch/"
+    )
+    judge.add_argument("--pricing", metavar="FILE", help="model prices, to show judge cost")
+    judge.add_argument(
+        "--concurrency", type=int, default=4, help="cases scored at once (default 4)"
+    )
+
+    agree = commands.add_parser(
+        "agreement",
+        help="check how often a judge agrees with human pass/fail labels",
+        description=(
+            "Compare a scorer's verdicts in a saved score report with human labels: "
+            "accuracy, true positive and negative rates, Cohen's kappa, and every "
+            "disagreement."
+        ),
+    )
+    agree.add_argument("scores_file", metavar="SCORES", help="file from `evalwatch score`")
+    agree.add_argument(
+        "labels", metavar="LABELS", help="case id -> pass/fail, as YAML, JSON or JSONL"
+    )
+    agree.add_argument(
+        "-s", "--scorer", help="scorer to check (default: the only judge in the report)"
     )
     return parser
 
@@ -97,6 +137,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run(args)
     if args.command == "score":
         return _score(args)
+    if args.command == "agreement":
+        return _agreement(args)
     parser.print_help()
     return 0
 
@@ -146,26 +188,100 @@ def _run(args: argparse.Namespace) -> int:
 
 
 def _score(args: argparse.Namespace) -> int:
+    if args.concurrency < 1 or args.judge_samples < 1:
+        print("error: --concurrency and --judge-samples must be at least 1", file=sys.stderr)
+        return 2
     try:
         run_result = load_run(args.run_file)
         dataset = load_dataset(args.dataset)
-        scorers = [parse_scorer(spec) for spec in args.scorer]
-        report = score(run_result, dataset, scorers)
-    except (DatasetError, ValueError, ImportError, OSError) as exc:
+        pricing = load_pricing(args.pricing) if args.pricing else None
+        judge_model = None
+        scorers: list[Scorer] = []
+        for spec in args.scorer:
+            if spec.startswith("judge:"):
+                judge_model = judge_model or _judge_model(args)
+                scorers.append(
+                    LLMJudge(
+                        load_rubric(spec.removeprefix("judge:")),
+                        judge_model,
+                        samples=args.judge_samples,
+                    )
+                )
+            else:
+                scorers.append(parse_scorer(spec))
+        judges = [s for s in scorers if isinstance(s, LLMJudge)]
+        report = score(run_result, dataset, scorers, concurrency=args.concurrency)
+    except (DatasetError, PricingError, ValueError, ImportError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     if not report.cases:
         print("error: no case in the run has an id from this test set", file=sys.stderr)
         return 2
+    for j in judges:
+        report.metadata.setdefault("judges", {})[j.name] = {
+            "model": j.model.name,
+            "samples": j.samples,
+            **j.usage.as_dict(),
+            "cost_usd": j.usage.cost(pricing) if pricing else None,
+        }
 
     for case_id, s in report.failures():
         print(f"fail   {s.scorer}  {case_id}: {s.reason}")
     if report.unmatched:
         print(f"note   {len(report.unmatched)} cases in the run are not in the test set")
     print(report.format())
+    for j in judges:
+        print(f"judge  {j.name}: {j.usage.format(pricing)}")
+        if j.usage.errors:
+            print(f"warn   {j.name}: {j.usage.errors} judge calls failed; those cases are skipped")
     run_path = Path(args.run_file)
     out = args.out or run_path.with_name(f"{run_path.stem}.scores.json")
     print(f"saved  {report.save(out)}")
+    return 0
+
+
+def _judge_model(args: argparse.Namespace) -> ChatModel:
+    spec = args.judge_model
+    if not spec:
+        raise ValueError(
+            "judge scorers need a model: pass --judge-model anthropic:MODEL or openai:MODEL, "
+            "or set EVALWATCH_JUDGE_MODEL"
+        )
+    provider, sep, name = spec.partition(":")
+    if not sep or not name:
+        raise ValueError(f"--judge-model must look like 'provider:model', got {spec!r}")
+    model: ChatModel
+    if provider == "anthropic":
+        model = AnthropicModel(name)
+    elif provider == "openai":
+        model = OpenAIModel(name, base_url=args.judge_base_url)
+    else:
+        raise ValueError(f"unknown judge provider {provider!r}; use anthropic or openai")
+    return model if args.no_cache else CachedModel(model)
+
+
+def _agreement(args: argparse.Namespace) -> int:
+    try:
+        report = load_scores(args.scores_file)
+        labels = load_labels(args.labels)
+        name = args.scorer
+        if name is None:
+            judges = [s for s in report.scorers if s.startswith("judge:")]
+            if len(judges) != 1:
+                raise ValueError(
+                    "the report has "
+                    + (f"{len(judges)} judges" if judges else "no judge")
+                    + "; pick a scorer with --scorer"
+                )
+            name = judges[0]
+        result = agreement(report, labels, name)
+    except (ValueError, OSError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for case_id, human, judge, reason in result.disagreements:
+        h, j = ("pass" if human else "fail"), ("pass" if judge else "fail")
+        print(f"differ {case_id}: human {h}, judge {j}. {reason}")
+    print(result.format())
     return 0
 
 

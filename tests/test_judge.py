@@ -326,3 +326,27 @@ def test_load_labels_formats(tmp_path):
     (tmp_path / "bad.jsonl").write_text('{"id": "a"}\n')
     with pytest.raises(ValueError, match="line 1"):
         load_labels(tmp_path / "bad.jsonl")
+
+
+def test_even_split_fails_by_default_because_judges_lean_lenient():
+    s = LLMJudge(RUBRIC, ScriptedModel("pass", "fail"), samples=2)(case(), result())
+    assert s.value == 0.5
+    assert s.passed is False
+    assert "1/2 samples pass" in s.reason
+
+
+def test_explicit_threshold_accepts_a_tie():
+    judge = LLMJudge(RUBRIC, ScriptedModel("pass", "fail"), samples=2, threshold=0.5)
+    assert judge(case(), result()).passed is True
+
+
+def test_wilson_intervals_and_balanced_accuracy():
+    from evalwatch.agreement import Agreement, _wilson
+
+    lo, hi = _wilson(8, 10)
+    assert (round(lo, 3), round(hi, 3)) == (0.49, 0.943)  # standard textbook values
+    assert _wilson(0, 0) is None
+    a = Agreement("j", true_pos=40, true_neg=30, false_pos=10, false_neg=0, disagreements=())
+    assert a.balanced_accuracy == pytest.approx((1.0 + 0.75) / 2)
+    assert a.tpr_interval[1] == 1.0
+    assert "label at least 30" not in a.format()

@@ -1,0 +1,19 @@
+# Judges whether an answer says the same thing as the case's `expected` reference answer.
+name: correct
+criteria: |
+  The output answers the question with the same facts as the reference answer:
+  numbers, deadlines, conditions and yes/no must all agree. Different wording is fine,
+  and so is extra detail that does not contradict the reference.
+  Fail if any fact in the reference is missing or contradicted, or if the output
+  adds a condition or promise the reference does not support.
+examples:
+  - input: Can I return headphones I already opened?
+    output: Yes, opened headphones can be returned.
+    verdict: fail
+    reasoning: >-
+      The reference limits this to 14 days and requires all accessories; the output
+      drops both conditions.
+  - input: Will I get my refund as store credit?
+    output: No, the refund goes back to the card or account you paid with.
+    verdict: pass
+    reasoning: Same fact as the reference (original payment method) in different words.

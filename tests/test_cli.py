@@ -105,3 +105,124 @@ def test_run_usage_errors_exit_2(
 ) -> None:
     assert main(["run", str(EXAMPLES / "support_faq.yaml"), *extra]) == 2
     assert message in capsys.readouterr().err
+
+
+# --- LLM judge and agreement ----------------------------------------------------------------
+
+ROOT = Path(__file__).parent.parent / "examples"
+
+
+class _FakeJudgeModel:
+    """Passes every output except the out-of-scope answer, like a sensible judge."""
+
+    name = "fake:judge"
+
+    def complete(self, system, prompt, schema):
+        from evalwatch import Completion
+
+        verdict = "fail" if "Sorry, I can only help" in prompt else "pass"
+        return Completion({"reasoning": "checked", "verdict": verdict}, "fake-judge", 50, 10)
+
+
+@pytest.fixture
+def example_run(tmp_path: Path) -> Path:
+    out = tmp_path / "run.json"
+    code = main(
+        [
+            "run",
+            str(ROOT / "datasets" / "support_faq.yaml"),
+            "--target",
+            "examples.support_bot:answer",
+            "--out",
+            str(out),
+        ]
+    )
+    assert code == 0
+    return out
+
+
+def test_score_with_judge_then_check_agreement(
+    example_run: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch
+) -> None:
+    monkeypatch.setattr("evalwatch.cli._judge_model", lambda args: _FakeJudgeModel())
+    prices = tmp_path / "prices.yaml"
+    prices.write_text("fake-judge: {input: 2.0, output: 4.0}\n")
+    scores = tmp_path / "scores.json"
+    capsys.readouterr()
+    code = main(
+        [
+            "score",
+            str(example_run),
+            str(ROOT / "datasets" / "support_faq.yaml"),
+            "-s",
+            f"judge:{ROOT / 'rubrics' / 'correct.yaml'}",
+            "--judge-samples",
+            "3",
+            "--pricing",
+            str(prices),
+            "--out",
+            str(scores),
+        ]
+    )
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "fail   judge:correct  out-of-scope-medical: 0/3 samples pass. checked" in out
+    assert "judge  judge:correct: 15 calls (0 cached), 0 errors" in out
+    assert "cost $0.0021" in out  # (750 * 2 + 150 * 4) per 1M tokens
+
+    code = main(["agreement", str(scores), str(ROOT / "labels.example.yaml")])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "judge:correct vs human labels on 5 cases" in out
+    assert "accuracy 100%, balanced 100%, kappa 1.00" in out
+    assert "label at least 30 of each" in out
+
+
+def test_judge_without_model_exits_2(
+    example_run: Path, capsys: pytest.CaptureFixture[str], monkeypatch
+) -> None:
+    monkeypatch.delenv("EVALWATCH_JUDGE_MODEL", raising=False)
+    code = main(
+        [
+            "score",
+            str(example_run),
+            str(ROOT / "datasets" / "support_faq.yaml"),
+            "-s",
+            f"judge:{ROOT / 'rubrics' / 'correct.yaml'}",
+        ]
+    )
+    assert code == 2
+    assert "judge scorers need a model" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("model", "message"),
+    [("gpt-x", "provider:model"), ("mistral:large", "unknown judge provider")],
+)
+def test_bad_judge_model_spec_exits_2(
+    example_run: Path, capsys: pytest.CaptureFixture[str], model: str, message: str
+) -> None:
+    code = main(
+        [
+            "score",
+            str(example_run),
+            str(ROOT / "datasets" / "support_faq.yaml"),
+            "-s",
+            f"judge:{ROOT / 'rubrics' / 'correct.yaml'}",
+            "--judge-model",
+            model,
+        ]
+    )
+    assert code == 2
+    assert message in capsys.readouterr().err
+
+
+def test_agreement_needs_a_judge(
+    example_run: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    scores = tmp_path / "scores.json"
+    main(["score", str(example_run), str(ROOT / "datasets" / "support_faq.yaml"),
+          "-s", "exact", "--out", str(scores)])  # fmt: skip
+    capsys.readouterr()
+    assert main(["agreement", str(scores), str(ROOT / "labels.example.yaml")]) == 2
+    assert "no judge" in capsys.readouterr().err
