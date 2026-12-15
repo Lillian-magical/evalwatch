@@ -16,8 +16,8 @@ You changed a prompt, swapped a model, or re-chunked your documents. Did answers
 | Deterministic scorers: exact, contains, regex, JSON / JSON Schema, recall@k, MRR (`evalwatch score`) | Done |
 | LLM-as-judge scoring with a judge-vs-human agreement check (`evalwatch agreement`) | Done |
 | Claim-level groundedness / hallucination check, plus a free lexical baseline | Done |
-| Regression gate for CI | Next |
-| Reports and production monitoring | Planned |
+| Regression gate for CI with paired statistics (`evalwatch compare`) and an example GitHub Actions workflow | Done |
+| HTML reports and production monitoring | Next |
 | Demo with published results | Planned |
 
 ## Test sets
@@ -205,6 +205,47 @@ It prints every case where you and the judge disagree, with the judge's reasonin
 The score is the share of supported claims; a case passes when all are supported. An answer with no factual claims, such as a refusal, is skipped rather than scored as perfect. Per-claim verdicts are saved in the scores file. Use `groundedness:reference` to check against the test case's own `context` instead.
 
 `-s lexical-groundedness` is a free baseline with no model call: the share of each sentence's content words found in the context. It can't see that "cannot be returned" contradicts "can be returned", so use it as a cheap smoke test, not a hallucination detector.
+
+## Blocking regressions in CI
+
+`evalwatch compare` checks a change against a baseline, case by case, and exits 1 when it made things worse:
+
+```bash
+evalwatch compare evals/baseline.scores.json runs/candidate.scores.json --markdown "$GITHUB_STEP_SUMMARY"
+```
+
+Comparing two averages is how eval gates cry wolf: a judge that scores the same answer 0.83 today and 0.78 tomorrow blocks a release that changed nothing. So evalwatch pairs each case with itself. A case that passed in the baseline and fails now is a **regression**, the reverse is an **improvement**, and an exact McNemar test on those flips says whether the change is bigger than chance. It also tells you how small a drop your test set can detect at all.
+
+Pick a gate with `--gate`:
+
+| Gate | Fails when | Use for |
+|---|---|---|
+| `significant` (default) | a scorer has more regressions than improvements, with p < 0.05 | anything a model judges, where single flips can be noise |
+| `any` | any case regresses | deterministic checks such as exact tool calls, where a flip is never noise |
+| `max-drop` | a pass rate drops by more than `--max-drop` points (default 5) | a simple tolerance |
+
+Here a pull request makes the example bot "cheaper" by keeping only its top retrieved passage ([`answer_top1`](examples/support_bot.py)). The bot now tells customers they can return opened headphones within 30 days, when the policy says 14:
+
+```text
+$ evalwatch compare runs/answer.scores.json runs/answer_top1.scores.json
+PASS: 1 regression, 0 improvements; gate 'significant'
+scorer                paired  baseline  candidate   change     p  status
+recall@2                   4      100%        75%  -25 pts  1.00  worse, within noise
+mrr                        4      100%       100%    0 pts  1.00  unchanged
+lexical-groundedness       4      100%       100%    0 pts  1.00  unchanged
+regressed  recall@2  return-opened-electronics: found 1/2 in top 2; missing policy-electronics
+note   with 4 paired cases no drop can be statistically significant (it takes 6 more regressions than improvements); add cases, or use --gate any for checks that never flip by chance
+
+$ evalwatch compare runs/answer.scores.json runs/answer_top1.scores.json --gate any
+FAIL: 1 regression, 0 improvements (recall@2 regressed (1 case)); gate 'any'
+...
+```
+
+Two things to notice. Five cases are too few for the statistical gate, and it says so instead of pretending; retrieval recall is deterministic, so `--gate any` is the right gate for it here. And `lexical-groundedness` stays at 100%: the wrong answer is copied word for word from a real, but wrong, passage. Catching that takes a judge with a reference answer. This exact comparison runs in this repo's CI on every push.
+
+Cost and latency changes are printed too, for information only; they never fail the gate. `--markdown` appends a report for a PR comment or the job summary (with a hidden marker so a bot can update one comment instead of adding new ones), and `--json` saves the comparison.
+
+A ready-to-copy GitHub Actions workflow that runs your golden set on every pull request, caches judge replies, gates, and keeps one PR comment up to date is in [`examples/ci/evalwatch.yml`](examples/ci/evalwatch.yml). To accept an intended change, commit its scores as the new baseline.
 
 ## Development
 
