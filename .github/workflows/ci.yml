@@ -20,3 +20,32 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  # The regression gate on the bundled example, end to end: the unchanged bot must pass,
+  # and the "cheaper" variant, which answers one question wrongly, must be blocked.
+  gate-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Run both versions of the example bot
+        run: |
+          for target in answer answer_top1; do
+            uv run evalwatch run examples/datasets/support_faq.yaml \
+              --target "examples.support_bot:$target" --out "runs/$target.json"
+            uv run evalwatch score "runs/$target.json" examples/datasets/support_faq.yaml \
+              -s recall@2 -s mrr -s lexical-groundedness
+          done
+      - name: Unchanged bot passes the gate
+        run: uv run evalwatch compare runs/answer.scores.json runs/answer.scores.json --gate any
+      - name: Regressed bot is blocked
+        run: |
+          set +e
+          uv run evalwatch compare runs/answer.scores.json runs/answer_top1.scores.json \
+            --gate any --markdown "$GITHUB_STEP_SUMMARY"
+          code=$?
+          set -e
+          test "$code" -eq 1 || { echo "expected the gate to exit 1, got $code"; exit 1; }

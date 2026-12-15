@@ -262,3 +262,11 @@ def test_groundedness_and_lexical_baseline_from_the_cli(
     assert "fail   groundedness  return-window: 0/1 claims supported" in out
     assert "lexical-groundedness" in out
     assert "judge  groundedness: 8 calls" in out  # 4 cases with context x 2 calls
+
+
+def test_example_workflows_are_valid_yaml() -> None:
+    import yaml
+
+    for path in (ROOT / "ci" / "evalwatch.yml", ROOT.parent / ".github" / "workflows" / "ci.yml"):
+        workflow = yaml.safe_load(path.read_text())
+        assert workflow["jobs"], path
