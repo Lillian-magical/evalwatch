@@ -270,6 +270,7 @@ from evalwatch import Tracer, load_pricing
 
 tracer = Tracer(".evalwatch/traces.sqlite", pricing=load_pricing("prices.yaml"))
 
+
 @tracer.trace
 def answer(question: str) -> dict:  # same return shapes as a target; returned untouched
     ...
