@@ -1,0 +1,260 @@
+# Golden set for the demo help-center bot. 50 questions over corpus.jsonl, a fictional
+# outdoor-gear store's help pages written for this demo (no real company or data).
+#
+# expected: the fact a correct answer must state (any of the listed forms).
+# relevant_ids: the article that answers the question.
+# tags: the topic, and "direct" (uses the article's words) or "paraphrase" (doesn't).
+name: cedar-trail-help
+description: Questions customers ask the Cedar Trail help bot.
+
+cases:
+  - id: q01
+    input: How many days do I have to return an item?
+    expected: [60 days]
+    relevant_ids: [returns-window]
+    tags: [returns, direct]
+  - id: q02
+    input: I bought a jacket six weeks ago and never wore it. Can I still send it back?
+    expected: [60 days]
+    relevant_ids: [returns-window]
+    tags: [returns, paraphrase]
+  - id: q03
+    input: Do I have to pay for return shipping?
+    expected: [6 dollar]
+    relevant_ids: [returns-window]
+    tags: [returns, direct]
+  - id: q04
+    input: My boots fell apart at the stitching after two weeks of hiking. Will you take them back?
+    expected: [stitching has failed, defective]
+    relevant_ids: [returns-used-gear]
+    tags: [returns, paraphrase]
+  - id: q05
+    input: Can I return a tent I burned with my stove?
+    expected: [misuse, not covered]
+    relevant_ids: [returns-used-gear]
+    tags: [returns, direct]
+  - id: q06
+    input: Can I return a clearance item with a price ending in .97?
+    expected: [cannot be returned]
+    relevant_ids: [returns-final-sale]
+    tags: [returns, direct]
+  - id: q07
+    input: I opened a gas canister but didn't use it. Can I bring it back?
+    expected: [cannot be returned]
+    relevant_ids: [returns-final-sale]
+    tags: [returns, paraphrase]
+  - id: q08
+    input: How long does it take to get my refund?
+    expected: [7 business days]
+    relevant_ids: [refund-timing]
+    tags: [refunds, direct]
+  - id: q09
+    input: The warehouse got my package back last week but I still don't see the money. Why?
+    expected: [3 to 5 days, 7 business days]
+    relevant_ids: [refund-timing]
+    tags: [refunds, paraphrase]
+  - id: q10
+    input: If I choose store credit, when can I use it?
+    expected: [immediately]
+    relevant_ids: [refund-timing]
+    tags: [refunds, direct]
+  - id: q11
+    input: Is it free to exchange for a different size?
+    expected: [free]
+    relevant_ids: [exchanges]
+    tags: [exchanges, direct]
+  - id: q12
+    input: The larger version of my pack is more expensive. What happens if I swap?
+    expected: [pay the difference]
+    relevant_ids: [exchanges]
+    tags: [exchanges, paraphrase]
+  - id: q13
+    input: How long does standard shipping take?
+    expected: [3 to 6 business days]
+    relevant_ids: [shipping-domestic]
+    tags: [shipping, direct]
+  - id: q14
+    input: What is the minimum order to avoid paying for delivery?
+    expected: [75 dollars]
+    relevant_ids: [shipping-domestic]
+    tags: [shipping, paraphrase]
+  - id: q15
+    input: How much does express shipping cost?
+    expected: [18 dollars]
+    relevant_ids: [shipping-domestic]
+    tags: [shipping, direct]
+  - id: q16
+    input: I need my order by the day after tomorrow. Is there a faster option?
+    expected: [1 to 2 business days]
+    relevant_ids: [shipping-domestic]
+    tags: [shipping, paraphrase]
+  - id: q17
+    input: Do you ship to Egypt?
+    expected: [Egypt]
+    relevant_ids: [shipping-international]
+    tags: [shipping, direct]
+  - id: q18
+    input: Will I owe customs fees when my order arrives in Dubai?
+    expected: [paid by the customer]
+    relevant_ids: [shipping-international]
+    tags: [shipping, paraphrase]
+  - id: q19
+    input: Can you send a pocket knife to the United Kingdom?
+    expected: [cannot be shipped internationally]
+    relevant_ids: [shipping-international]
+    tags: [shipping, direct]
+  - id: q20
+    input: How long do international orders take?
+    expected: [7 to 14 business days]
+    relevant_ids: [shipping-international]
+    tags: [shipping, direct]
+  - id: q21
+    input: When will I get a tracking link?
+    expected: [24 hours, leaves the warehouse]
+    relevant_ids: [order-tracking]
+    tags: [orders, direct]
+  - id: q22
+    input: I ordered on Friday evening. Why hasn't it left yet?
+    expected: [ship on Monday]
+    relevant_ids: [order-tracking]
+    tags: [orders, paraphrase]
+  - id: q23
+    input: My parcel has shown the same status for almost a week. What should I do?
+    expected: [carrier investigation]
+    relevant_ids: [order-tracking]
+    tags: [orders, paraphrase]
+  - id: q24
+    input: Can I cancel my order?
+    expected: [within 1 hour]
+    relevant_ids: [order-changes]
+    tags: [orders, direct]
+  - id: q25
+    input: I typed the wrong address on an order I placed this morning. Can you fix it?
+    expected: [within 1 hour, cannot be changed]
+    relevant_ids: [order-changes]
+    tags: [orders, paraphrase]
+  - id: q26
+    input: Do you price match?
+    expected: [14 days]
+    relevant_ids: [price-match]
+    tags: [pricing, direct]
+  - id: q27
+    input: I found the same stove cheaper on an auction site. Will you refund the difference?
+    expected: [do not match]
+    relevant_ids: [price-match]
+    tags: [pricing, paraphrase]
+  - id: q28
+    input: What does your warranty cover?
+    expected: [defects in materials and workmanship]
+    relevant_ids: [warranty-general]
+    tags: [warranty, direct]
+  - id: q29
+    input: How long are Cedar Trail products guaranteed for?
+    expected: [lifetime]
+    relevant_ids: [warranty-general]
+    tags: [warranty, paraphrase]
+  - id: q30
+    input: The headlamp I bought from another brand stopped working. Who covers it?
+    expected: [manufacturer]
+    relevant_ids: [warranty-general]
+    tags: [warranty, paraphrase]
+  - id: q31
+    input: Can you repair a broken zipper?
+    expected: [zippers]
+    relevant_ids: [repairs]
+    tags: [repairs, direct]
+  - id: q32
+    input: How long will it take to fix my tent pole?
+    expected: [2 to 4 weeks]
+    relevant_ids: [repairs]
+    tags: [repairs, paraphrase]
+  - id: q33
+    input: How much do repairs cost if they are not under warranty?
+    expected: [15 and 60 dollars]
+    relevant_ids: [repairs]
+    tags: [repairs, direct]
+  - id: q34
+    input: How much does Trail Club membership cost?
+    expected: [free]
+    relevant_ids: [trail-club]
+    tags: [membership, direct]
+  - id: q35
+    input: How many points do I need for a reward?
+    expected: [100 points]
+    relevant_ids: [trail-club]
+    tags: [membership, direct]
+  - id: q36
+    input: I haven't bought anything in three years. Do I still have my points?
+    expected: [24 months]
+    relevant_ids: [trail-club]
+    tags: [membership, paraphrase]
+  - id: q37
+    input: Do gift cards expire?
+    expected: [never expire]
+    relevant_ids: [gift-cards]
+    tags: [gift-cards, direct]
+  - id: q38
+    input: I lost the voucher my aunt gave me. Can you replace it?
+    expected: [original receipt, card number]
+    relevant_ids: [gift-cards]
+    tags: [gift-cards, paraphrase]
+  - id: q39
+    input: Can I rent snowshoes?
+    expected: [snowshoes]
+    relevant_ids: [rentals]
+    tags: [rentals, direct]
+  - id: q40
+    input: Will you block money on my card when I borrow a tent for the weekend?
+    expected: [200 dollars]
+    relevant_ids: [rentals]
+    tags: [rentals, paraphrase]
+  - id: q41
+    input: Can I put my tent in the washing machine?
+    expected: [never put a tent in a washing machine]
+    relevant_ids: [tent-care]
+    tags: [care, direct]
+  - id: q42
+    input: My shelter smells musty after the last trip. How do I stop that happening?
+    expected: [dry your tent completely]
+    relevant_ids: [tent-care]
+    tags: [care, paraphrase]
+  - id: q43
+    input: How do I wash a down jacket?
+    expected: [front-loading machine, down-specific detergent]
+    relevant_ids: [down-care]
+    tags: [care, direct]
+  - id: q44
+    input: The feathers in my puffy clumped together after washing. How do I fix it?
+    expected: [tennis balls]
+    relevant_ids: [down-care]
+    tags: [care, paraphrase]
+  - id: q45
+    input: How should hiking boots fit?
+    expected: [one finger behind your heel]
+    relevant_ids: [boot-fit]
+    tags: [fit, direct]
+  - id: q46
+    input: What does the comfort rating on a sleeping bag mean?
+    expected: [lowest temperature at which an average sleeper stays comfortable]
+    relevant_ids: [sleeping-bag-ratings]
+    tags: [gear-advice, direct]
+  - id: q47
+    input: Which stove works best for winter camping?
+    expected: [Liquid fuel stoves, white gas]
+    relevant_ids: [stove-fuel]
+    tags: [gear-advice, paraphrase]
+  - id: q48
+    input: What time do stores close on Sunday?
+    expected: [6 pm]
+    relevant_ids: [store-hours]
+    tags: [stores, direct]
+  - id: q49
+    input: How long will you hold my order if I pick up in store?
+    expected: [7 days]
+    relevant_ids: [pickup-in-store]
+    tags: [stores, direct]
+  - id: q50
+    input: Can I pay for a 300 dollar tent in installments?
+    expected: [4 interest-free payments]
+    relevant_ids: [payment-methods]
+    tags: [payments, paraphrase]
