@@ -111,6 +111,17 @@ def test_curly_quotes_in_evidence_still_match():
     assert Groundedness(model)(case(), result(context=context)).value == 1.0
 
 
+def test_one_word_evidence_is_not_evidence():
+    model = FakeModel(["x"], [v("supported", "days", 0)])
+    assert Groundedness(model)(case(), result()).value == 0.0
+
+
+def test_evidence_quoted_with_escapes_still_matches():
+    context = ("Orders <$75 ship for $6 & arrive in 3-6 days.",)
+    model = FakeModel(["x"], [v("supported", "Orders &lt;$75 ship for $6 &amp; arrive", 1)])
+    assert Groundedness(model)(case(), result(context=context)).value == 1.0
+
+
 def test_no_claims_is_skipped_not_perfect():
     s = Groundedness(FakeModel([]))(case(), result("Sorry, I can't help with that."))
     assert s.skipped
